@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>耳から覚える 語彙トレーニング N2 — Mimikara N2 Goi</title>
+  <style>
+    :root {
+      --bg-body: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-sidebar: #ffffff;
+      --bg-card-header: #f8fafc;
+      --bg-conn: #eef6ff;
+      --border-conn: #3b82f6;
+      --bg-note: #fffbeb;
+      --border-note: #f59e0b;
+      --bg-example: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --accent-soft: #d1fae5;
+      --accent-text: #065f46;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --tag-bg: #fee2e2;
+      --tag-text: #991b1b;
+      --topbar-h: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0b1120;
+      --bg-surface: #1e293b;
+      --bg-sidebar: #131c31;
+      --bg-card-header: #172033;
+      --bg-conn: #172554;
+      --border-conn: #60a5fa;
+      --bg-note: #2e2009;
+      --border-note: #fbbf24;
+      --bg-example: #162032;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #34d399;
+      --accent-dark: #10b981;
+      --accent-soft: #064e3b;
+      --accent-text: #a7f3d0;
+      --border-color: #334155;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4);
+      --tag-bg: #450a0a;
+      --tag-text: #fca5a5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      font-family: "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand > div {
+      min-width: 0;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #fff;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      overflow-wrap: break-word;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .search-box {
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      width: 240px;
+      min-width: 0;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: calc(100vh - var(--topbar-h));
+    }
+
+    .sidebar {
+      width: 290px;
+      flex-shrink: 0;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      padding: 1.25rem 1rem;
+      height: calc(100vh - var(--topbar-h));
+      position: sticky;
+      top: var(--topbar-h);
+      overflow-y: auto;
+    }
+
+    .sidebar-close {
+      display: none;
+      position: absolute;
+      top: 0.7rem;
+      right: 0.7rem;
+      width: 2rem;
+      height: 2rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .sidebar-close:hover {
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.5);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+      z-index: 1100;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      margin: 1rem 0 0.45rem 0.5rem;
+    }
+
+    .sidebar-section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 0.42rem 0.65rem;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      margin-bottom: 0.2rem;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    a.nav-link:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .nav-link-planned {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .nav-link-planned em {
+      font-style: normal;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      background-color: var(--bg-body);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0 0.35rem;
+      border-radius: 999px;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 1.75rem 2.25rem 3rem;
+      max-width: 1050px;
+    }
+
+    .search-status {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-color);
+      border-radius: 12px;
+    }
+
+    /* Unit groups */
+    .unit-group {
+      margin-bottom: 2.5rem;
+    }
+
+    .part-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 0.75rem;
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0 0 1.25rem 0;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+    }
+
+    .part-range {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .lesson-block {
+      scroll-margin-top: calc(var(--topbar-h) + 20px);
+    }
+
+    .lesson-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .lesson-header h2 {
+      font-size: 1.32rem;
+      color: var(--text-primary);
+    }
+
+    .lesson-count {
+      font-size: 0.8rem;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Vocabulary card */
+    .vocab-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      scroll-margin-top: calc(var(--topbar-h) + 20px);
+    }
+
+    .vocab-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-top {
+      background-color: var(--bg-card-header);
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .word-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.65rem;
+      min-width: 0;
+    }
+
+    .word-no {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.45rem;
+      border-radius: 8px;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+
+    .word-kanji {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    [data-theme="dark"] .word-kanji {
+      color: var(--accent);
+    }
+
+    .word-kana {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .tag-badge {
+      background-color: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      padding: 1.05rem 1.25rem 1.15rem;
+    }
+
+    .meaning-row {
+      margin-bottom: 0.85rem;
+    }
+
+    .meaning-vi {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .sense-block {
+      margin-bottom: 0.85rem;
+    }
+
+    .sense-title {
+      background-color: var(--bg-conn);
+      border-left: 3.5px solid var(--border-conn);
+      padding: 0.5rem 0.85rem;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .examples-list {
+      list-style: none;
+      background-color: var(--bg-example);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .examples-list li {
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .examples-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .examples-list li:first-child {
+      padding-top: 0;
+    }
+
+    .ex-ja {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .ex-ja strong {
+      color: var(--accent-dark);
+      font-weight: 800;
+    }
+
+    [data-theme="dark"] .ex-ja strong {
+      color: var(--accent);
+    }
+
+    .ex-kana {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 0.15rem;
+    }
+
+    .ex-vi {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    /* Expand box */
+    .expand-box {
+      background-color: var(--bg-example);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem 0.7rem;
+    }
+
+    .expand-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .expand-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .expand-item {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.15rem 0.45rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .expand-key {
+      flex-shrink: 0;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.55rem;
+      height: 1.55rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      background-color: #64748b;
+    }
+
+    .expand-key[data-type="類"] { background-color: #2563eb; }
+    .expand-key[data-type="対"] { background-color: #dc2626; }
+    .expand-key[data-type="連"] { background-color: #059669; }
+    .expand-key[data-type="関"] { background-color: #7c3aed; }
+    .expand-key[data-type="合"] { background-color: #d97706; }
+
+    .expand-label {
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .expand-content {
+      min-width: 0;
+    }
+
+    .expand-content strong {
+      color: var(--text-primary);
+    }
+
+    .expand-sep {
+      color: var(--text-muted);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ---------- Responsive: tablet & mobile ---------- */
+    @media (max-width: 1100px) {
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        padding: 0.55rem 0.85rem;
+        row-gap: 0.5rem;
+      }
+
+      .brand {
+        flex: 1 1 100%;
+        gap: 0.55rem;
+      }
+
+      .brand-title {
+        font-size: 0.95rem;
+      }
+
+      .topbar-controls {
+        flex: 1 1 100%;
+        gap: 0.5rem;
+      }
+
+      .search-box {
+        flex: 1 1 auto;
+        width: auto;
+      }
+
+      .theme-toggle-btn {
+        flex: 0 0 auto;
+        padding: 0.45rem 0.65rem;
+      }
+
+      .theme-toggle-btn #themeLabel {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-block;
+      }
+
+      /* Sidebar becomes a full-height drawer */
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(86vw, 320px);
+        height: 100vh;
+        height: 100dvh;
+        padding: 3.25rem 1rem 1.5rem;
+        z-index: 1200;
+        transform: translateX(-102%);
+        transition: transform 0.25s ease;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        box-shadow: var(--shadow-md);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-close {
+        display: inline-flex;
+      }
+
+      .sidebar-backdrop.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      body.nav-open {
+        overflow: hidden;
+      }
+
+      .main-content {
+        padding: 1.1rem 0.9rem 3rem;
+        max-width: 100%;
+      }
+
+      .part-banner {
+        font-size: 0.95rem;
+        padding: 0.65rem 0.85rem;
+        margin-bottom: 1rem;
+      }
+
+      .unit-group {
+        margin-bottom: 2rem;
+      }
+
+      .lesson-header {
+        flex-wrap: wrap;
+        gap: 0.35rem 0.6rem;
+      }
+
+      .lesson-header h2 {
+        font-size: 1.08rem;
+        line-height: 1.45;
+      }
+
+      .card-top {
+        padding: 0.75rem 0.9rem;
+      }
+
+      .word-kanji {
+        font-size: 1.28rem;
+      }
+
+      .card-body {
+        padding: 0.9rem;
+      }
+
+      .examples-list {
+        padding: 0.6rem 0.75rem;
+      }
+
+      .ex-ja {
+        font-size: 0.95rem;
+        line-height: 1.55;
+      }
+
+      .ex-vi {
+        font-size: 0.86rem;
+      }
+
+      .expand-item {
+        font-size: 0.86rem;
+      }
+    }
+
+    @media (min-width: 901px) {
+      .sidebar-backdrop {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand-badge {
+        font-size: 0.72rem;
+        padding: 0.25rem 0.5rem;
+      }
+
+      .brand-title {
+        font-size: 0.88rem;
+      }
+
+      .word-kanji {
+        font-size: 1.2rem;
+      }
+
+      .meaning-vi {
+        font-size: 0.98rem;
+      }
+
+      .sense-title {
+        font-size: 0.86rem;
+        padding: 0.45rem 0.7rem;
+      }
+
+      .ex-kana {
+        font-size: 0.78rem;
+      }
+
+      .vocab-card {
+        border-radius: 10px;
+      }
+
+      .lesson-count {
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <button class="mobile-menu-btn" id="menuBtn" onclick="toggleSidebar()" aria-label="Mở menu bài học" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <span class="brand-badge">JLPT N2</span>
+      <div>
+        <div class="brand-title">耳から覚える 語彙トレーニング N2</div>
+        <span class="brand-sub">Mimikara N2 Goi · <!-- @generated:stats:start -->1 bài · 20 từ vựng<!-- @generated:stats:end --></span>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Tìm từ vựng, hiragana, nghĩa..." oninput="filterVocab()" aria-label="Tìm từ vựng" />
+      <button id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Chuyển đổi Dark/Light mode">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Danh sách bài học">
+      <button class="sidebar-close" onclick="closeSidebar()" aria-label="Đóng menu">✕</button>
+      <!-- @generated:nav:start -->
+      <div class="sidebar-section-title">Danh sách bài học</div>
+      <a class="nav-link" href="#unit-01" onclick="closeSidebar()">Bài 01: Danh từ A (名詞 A)</a>
+      <span class="nav-link nav-link-planned" title="Động từ A (101–160, 161–220), コラム 3 Y tế/Bệnh viện, コラム 4 Chào hỏi, コラム 5 Chỉ đường">Bài 02: Động từ A (動詞 A) <em>sắp có</em></span>
+      <span class="nav-link nav-link-planned" title="Tính từ A (221–270), コラム 6 Hiện tượng sinh lý, コラム 7 Biểu đồ">Bài 03: Tính từ A (形容詞 A) <em>sắp có</em></span>
+      <span class="nav-link nav-link-planned" title="Danh từ B (271–370), まとめ 1 Động từ ghép (371–460), コラム 8 Thiên tai, コラム 9 Khí tượng, コラム 10 Tai nạn">Bài 04: 名詞 B + まとめ 1 <em>sắp có</em></span>
+      <span class="nav-link nav-link-planned" title="Katakana A (461–510), コラム 11 Văn phòng phẩm">Bài 05: Katakana A (カタカナ A) <em>sắp có</em></span>
+      <span class="nav-link nav-link-planned" title="Phó từ A &amp; Liên từ (511–580), コラム 12 Tính cách, コラム 13 Nét đặc trưng Xuân – Hạ">Bài 06: 副詞 A + 接続詞 <em>sắp có</em></span>
+      <span class="nav-link nav-link-planned" title="Danh từ C (581–655), まとめ 2 Danh từ cùng chữ Hán (656–680), コラム 14 Nhà kiểu Nhật, コラム 15 Công ty, コラム 16 Thu – Đông">Bài 07: 名詞 C + まとめ 2 <em>sắp có</em></span>
+      <span class="nav-link nav-link-planned" title="Động từ B (681–740, 741–790), コラム 17 Nội tạng">Bài 08: Động từ B (動詞 B) <em>sắp có</em></span>
+      <span class="nav-link nav-link-planned" title="Katakana B (791–840)">Bài 09: Katakana B (カタカナ B) <em>sắp có</em></span>
+      <span class="nav-link nav-link-planned" title="Tính từ B (841–890), コラム 18 Lĩnh vực học thuật">Bài 10: Tính từ B (形容詞 B) <em>sắp có</em></span>
+      <span class="nav-link nav-link-planned" title="Danh từ D (891–940, 941–990), コラム 19 Sinh vật, コラム 20 Vấn đề môi trường">Bài 11: Danh từ D (名詞 D) <em>sắp có</em></span>
+      <span class="nav-link nav-link-planned" title="Động từ C (991–1040, 1041–1090), コラム 21 Đời thường &amp; Trang trọng, コラム 22 Ngành công nghiệp">Bài 12: Động từ C (動詞 C) <em>sắp có</em></span>
+      <span class="nav-link nav-link-planned" title="Phó từ B &amp; Liên thể từ (1091–1160), コラム 23 Tiền tố phủ định (未・無・不・非...)">Bài 13: 副詞 B + 連体詞 <em>sắp có</em></span>
+      <!-- @generated:nav:end -->
+    </nav>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()" aria-hidden="true"></div>
+
+    <main class="main-content" id="mainContent">
+      <div class="search-status" id="searchStatus" aria-live="polite" hidden></div>
+      <!-- @generated:main:start -->
+      <div class="unit-group" data-unit="01">
+        <div class="part-banner">Bài 01 — Danh từ A · 名詞 A<span class="part-range">Từ 1 – 100</span></div>
+        <section class="lesson-block" id="unit-01">
+          <div class="lesson-header">
+            <h2>Bài 01: Danh từ A (名詞 A)</h2>
+            <span class="lesson-count">20 từ</span>
+          </div>
+        <article class="vocab-card" id="word-1">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">1</span>
+              <span class="word-kanji">人生</span>
+            <span class="word-kana">じんせい</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Cuộc đời, đời người</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Cuộc đời, quãng đời của một con người</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① 一度きりの<strong>人生</strong>を大切にしたい。</div>
+              <div class="ex-kana">(いちどきりの じんせいを たいせつに したい。)</div>
+              <div class="ex-vi">→ Tôi muốn trân trọng cuộc đời chỉ có một lần này.</div>
+            </li>
+            <li>
+              <div class="ex-ja">② <strong>人生</strong>経験が豊富な人の話は説得力がある。</div>
+              <div class="ex-kana">(じんせい けいけんが ほうふな ひとの はなしは せっとくりょくが ある。)</div>
+              <div class="ex-vi">→ Lời nói của người có vốn sống phong phú rất có sức thuyết phục.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="連">連</span>
+                <span class="expand-label">Kết hợp</span>
+                <span class="expand-content">人生を送る (trải qua cuộc đời)<span class="expand-sep">,</span> 人生を歩む (bước đi trên đường đời)</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-2">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">2</span>
+              <span class="word-kanji">人間</span>
+            <span class="word-kana">にんげん</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Con người, loài người; tư cách con người</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Con người, loài người (phân biệt với động vật/máy móc)</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① <strong>人間</strong>は感情を持つ生き物だ。</div>
+              <div class="ex-kana">(にんげんは かんじょうを もつ いきものだ。)</div>
+              <div class="ex-vi">→ Con người là sinh vật có cảm xúc.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="sense-block">
+            <div class="sense-title">② Bản chất, nhân cách của một người</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① あの人は<strong>人間</strong>ができている。</div>
+              <div class="ex-kana">(あの ひとは にんげんが できている。)</div>
+              <div class="ex-vi">→ Người đó là người chín chắn, có nhân cách tốt.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="類">類</span>
+                <span class="expand-label">Đồng nghĩa</span>
+                <span class="expand-content">人（ひと）、人類（じんるい）</span>
+              </div>
+              <div class="expand-item">
+                <span class="expand-key" data-type="連">連</span>
+                <span class="expand-label">Kết hợp</span>
+                <span class="expand-content">人間関係 (quan hệ giữa người với người)</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-3">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">3</span>
+              <span class="word-kanji">人</span>
+            <span class="word-kana">ひと</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Người; con người, nhân loại</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Người (chỉ một cá nhân hoặc nhóm người cụ thể)</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① 佐藤さんという<strong>人</strong>から電話がありましたよ。</div>
+              <div class="ex-kana">(さとうさんという ひとから でんわが ありましたよ。)</div>
+              <div class="ex-vi">→ Có điện thoại từ một người tên là Sato gọi đến đấy.</div>
+            </li>
+            <li>
+              <div class="ex-ja">② この店は裕福な<strong>人</strong>たちが買い物に来る。</div>
+              <div class="ex-kana">(この みせは ゆうふくな ひとたちが かいものに くる。)</div>
+              <div class="ex-vi">→ Những người giàu có thường đến cửa hàng này mua sắm.</div>
+            </li>
+            <li>
+              <div class="ex-ja">③ 若い<strong>人</strong>は元気でいいね。</div>
+              <div class="ex-kana">(わかい ひとは げんきで いいね。)</div>
+              <div class="ex-vi">→ Người trẻ tuổi tràn đầy năng lượng thật thích nhỉ.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="sense-block">
+            <div class="sense-title">② Con người nói chung, nhân loại</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① <strong>人</strong>は酸素がなければ生きられない。</div>
+              <div class="ex-kana">(ひとは さんそが なければ いきられない。)</div>
+              <div class="ex-vi">→ Con người nếu không có oxy thì không thể sống được.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="類">類</span>
+                <span class="expand-label">Đồng nghĩa</span>
+                <span class="expand-content">人間（にんげん）、人類（じんるい）</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-4">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">4</span>
+              <span class="word-kanji">祖先</span>
+            <span class="word-kana">そせん</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Tổ tiên, ông bà tổ tiên</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Những thế hệ đi trước trong dòng họ hoặc nguồn gốc loài người</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① お盆には<strong>祖先</strong>の墓参りをする。</div>
+              <div class="ex-kana">(おぼんには そせんの はかまいりを する。)</div>
+              <div class="ex-vi">→ Vào dịp lễ Obon, người ta đi viếng mộ tổ tiên.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="類">類</span>
+                <span class="expand-label">Đồng nghĩa</span>
+                <span class="expand-content">先祖（せんぞ）</span>
+              </div>
+              <div class="expand-item">
+                <span class="expand-key" data-type="対">対</span>
+                <span class="expand-label">Trái nghĩa</span>
+                <span class="expand-content">子孫（しそん — con cháu, hậu duệ）</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-5">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">5</span>
+              <span class="word-kanji">親戚</span>
+            <span class="word-kana">しんせき</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Họ hàng, người thân thích</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Những người có quan hệ huyết thống hoặc hôn nhân</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① 正月は<strong>親戚</strong>一同が集まって食事をする。</div>
+              <div class="ex-kana">(しょうがつは しんせき いちどうが あつまって しょくじを する。)</div>
+              <div class="ex-vi">→ Dịp Tết, toàn thể họ hàng tụ họp lại dùng bữa.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="類">類</span>
+                <span class="expand-label">Đồng nghĩa</span>
+                <span class="expand-content">親類（しんるい）、身内（みうち）</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-6">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">6</span>
+              <span class="word-kanji">夫婦</span>
+            <span class="word-kana">ふうふ</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Vợ chồng</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Cặp vợ chồng đã kết hôn</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① あの二人はとても仲のいい<strong>夫婦</strong>だ。</div>
+              <div class="ex-kana">(あの ふたりは とても なかの いい ふうふだ。)</div>
+              <div class="ex-vi">→ Hai người đó là cặp vợ chồng rất hòa thuận.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="連">連</span>
+                <span class="expand-label">Kết hợp</span>
+                <span class="expand-content">夫婦げんか (cãi vã vợ chồng)<span class="expand-sep">,</span> 共働き夫婦 (vợ chồng cùng đi làm)</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-7">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">7</span>
+              <span class="word-kanji">長男</span>
+            <span class="word-kana">ちょうなん</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Con trai trưởng</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Người con trai đầu lòng trong gia đình</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① 彼は三人兄弟の<strong>長男</strong>だ。</div>
+              <div class="ex-kana">(かれは さんにん きょうだいの ちょうなんだ。)</div>
+              <div class="ex-vi">→ Anh ấy là con trai trưởng trong gia đình có ba anh em.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="対">対</span>
+                <span class="expand-label">Trái nghĩa</span>
+                <span class="expand-content">次男（じなん — con trai thứ hai）<span class="expand-sep">,</span> 末っ子（すえっこ — con út）</span>
+              </div>
+              <div class="expand-item">
+                <span class="expand-key" data-type="関">関</span>
+                <span class="expand-label">Liên quan</span>
+                <span class="expand-content">長女（ちょうじょ — con gái trưởng）</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-8">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">8</span>
+              <span class="word-kanji">主人</span>
+            <span class="word-kana">しゅじん</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Chồng (cách gọi khiêm nhường); chủ nhân, chủ cửa hàng</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Chồng của mình (khi nói với người ngoài)</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① <strong>主人</strong>は今、出張で大阪に行っております。</div>
+              <div class="ex-kana">(しゅじんは いま、しゅっちょうで おおさかに いって おります。)</div>
+              <div class="ex-vi">→ Chồng tôi hiện đang đi công tác ở Osaka ạ.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="sense-block">
+            <div class="sense-title">② Chủ nhà, chủ cửa hàng, chủ nuôi</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① この犬は<strong>主人</strong>にとても忠実だ。</div>
+              <div class="ex-kana">(この いぬは しゅじんに とても ちゅうじつだ。)</div>
+              <div class="ex-vi">→ Con chó này rất trung thành với chủ nhân.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="類">類</span>
+                <span class="expand-label">Đồng nghĩa</span>
+                <span class="expand-content">夫（おっと — chồng）<span class="expand-sep">,</span> 飼い主（かいぬし — chủ nuôi）</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-9">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">9</span>
+              <span class="word-kanji">双子</span>
+            <span class="word-kana">ふたご</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Sinh đôi, cặp song sinh</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Hai người con sinh ra trong cùng một lần sinh</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① この二人は<strong>双子</strong>なので、顔がそっくりだ。</div>
+              <div class="ex-kana">(この ふたりは ふたごなので、かおが そっくりだ。)</div>
+              <div class="ex-vi">→ Hai người này là sinh đôi nên khuôn mặt giống hệt nhau.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="関">関</span>
+                <span class="expand-label">Liên quan</span>
+                <span class="expand-content">三つ子（みつご — sinh ba）</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-10">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">10</span>
+              <span class="word-kanji">迷子</span>
+            <span class="word-kana">まいご</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Trẻ bị lạc, người bị lạc</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Bị lạc mất người đi cùng hoặc không biết đường về</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① デパートで子どもが<strong>迷子</strong>になった。</div>
+              <div class="ex-kana">(デパートで こどもが まいごに なった。)</div>
+              <div class="ex-vi">→ Đứa trẻ bị lạc trong trung tâm thương mại.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="連">連</span>
+                <span class="expand-label">Kết hợp</span>
+                <span class="expand-content">迷子になる (bị lạc)<span class="expand-sep">,</span> 迷子のお知らせ (thông báo tìm trẻ lạc)</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-11">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">11</span>
+              <span class="word-kanji">他人</span>
+            <span class="word-kana">たにん</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Người ngoài, người dưng, người khác</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Người không phải bản thân mình hoặc không có quan hệ ruột thịt</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① <strong>他人</strong>の悪口を言ってはいけない。</div>
+              <div class="ex-kana">(たにんの わるぐちを いっては いけない。)</div>
+              <div class="ex-vi">→ Không được nói xấu người khác.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="対">対</span>
+                <span class="expand-label">Trái nghĩa</span>
+                <span class="expand-content">自分（じぶん — bản thân）<span class="expand-sep">,</span> 身内（みうち — người nhà）</span>
+              </div>
+              <div class="expand-item">
+                <span class="expand-key" data-type="連">連</span>
+                <span class="expand-label">Kết hợp</span>
+                <span class="expand-content">赤の他人 (người dưng nước lã)</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-12">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">12</span>
+              <span class="word-kanji">敵</span>
+            <span class="word-kana">てき</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Kẻ thù, đối thủ</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Bên đối đầu, cạnh tranh hoặc thù địch</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① 昨日の<strong>敵</strong>は今日の友。</div>
+              <div class="ex-kana">(きのうの てきは きょうの とも。)</div>
+              <div class="ex-vi">→ Kẻ thù hôm qua là bạn hôm nay.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="対">対</span>
+                <span class="expand-label">Trái nghĩa</span>
+                <span class="expand-content">味方（みかた — đồng minh, phe mình）</span>
+              </div>
+              <div class="expand-item">
+                <span class="expand-key" data-type="連">連</span>
+                <span class="expand-label">Kết hợp</span>
+                <span class="expand-content">敵に回る (quay sang làm đối thủ)</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-13">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">13</span>
+              <span class="word-kanji">味方</span>
+            <span class="word-kana">みかた</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Đồng minh, người ủng hộ, phe mình</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Người đứng về phía mình, bênh vực và hỗ trợ mình</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① つらいとき、家族はいつも私の<strong>味方</strong>になってくれた。</div>
+              <div class="ex-kana">(つらいとき、かぞくは いつも わたしの みかたに なってくれた。)</div>
+              <div class="ex-vi">→ Lúc khó khăn, gia đình luôn đứng về phía ủng hộ tôi.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="対">対</span>
+                <span class="expand-label">Trái nghĩa</span>
+                <span class="expand-content">敵（てき — kẻ thù, đối thủ）</span>
+              </div>
+              <div class="expand-item">
+                <span class="expand-key" data-type="連">連</span>
+                <span class="expand-label">Kết hợp</span>
+                <span class="expand-content">味方につく (đứng về phe mình)</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-14">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">14</span>
+              <span class="word-kanji">筆者</span>
+            <span class="word-kana">ひっしゃ</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Tác giả (người viết bài văn, sách, bài luận)</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Người viết ra bài văn/đoạn văn đang được nhắc đến (rất hay gặp trong bài đọc hiểu N2)</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① この文章で<strong>筆者</strong>が一番言いたいことは何ですか。</div>
+              <div class="ex-kana">(この ぶんしょうで ひっしゃが いちばん いいたいことは なんですか。)</div>
+              <div class="ex-vi">→ Điều tác giả muốn nói nhất trong đoạn văn này là gì?</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="類">類</span>
+                <span class="expand-label">Đồng nghĩa</span>
+                <span class="expand-content">著者（ちょしゃ — tác giả sách）<span class="expand-sep">,</span> 作者（さくしゃ — tác giả tác phẩm）</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-15">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">15</span>
+              <span class="word-kanji">寿命</span>
+            <span class="word-kana">じゅみょう</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Tuổi thọ; thời hạn sử dụng của đồ vật</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Tuổi thọ của sinh vật/con người</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① 医療の進歩により、平均<strong>寿命</strong>が延びた。</div>
+              <div class="ex-kana">(いりょうの しんぽに より、へいきん じゅみょうが のびた。)</div>
+              <div class="ex-vi">→ Nhờ sự tiến bộ của y học, tuổi thọ trung bình đã kéo dài thêm.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="sense-block">
+            <div class="sense-title">② Độ bền, tuổi thọ của máy móc/đồ vật</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① この冷蔵庫はもう15年使っているので、そろそろ<strong>寿命</strong>だ。</div>
+              <div class="ex-kana">(この れいぞうこは もう じゅうごねん つかっているので、そろそろ じゅみょうだ。)</div>
+              <div class="ex-vi">→ Cái tủ lạnh này đã dùng 15 năm rồi nên sắp hết tuổi thọ rồi.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="連">連</span>
+                <span class="expand-label">Kết hợp</span>
+                <span class="expand-content">寿命が延びる (tuổi thọ kéo dài)<span class="expand-sep">,</span> 寿命が縮まる (tuổi thọ ngắn lại)</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-16">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">16</span>
+              <span class="word-kanji">将来</span>
+            <span class="word-kana">しょうらい</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Tương lai</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Thời gian sắp tới của cá nhân hoặc xã hội</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① <strong>将来</strong>は海外で働きたいと思っている。</div>
+              <div class="ex-kana">(しょうらいは かいがいで はたらきたいと おもっている。)</div>
+              <div class="ex-vi">→ Trong tương lai tôi muốn làm việc ở nước ngoài.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="類">類</span>
+                <span class="expand-label">Đồng nghĩa</span>
+                <span class="expand-content">未来（みらい）</span>
+              </div>
+              <div class="expand-item">
+                <span class="expand-key" data-type="対">対</span>
+                <span class="expand-label">Trái nghĩa</span>
+                <span class="expand-content">過去（かこ — quá khứ）</span>
+              </div>
+              <div class="expand-item">
+                <span class="expand-key" data-type="合">合</span>
+                <span class="expand-label">Từ ghép</span>
+                <span class="expand-content">将来性（しょうらいせい — triển vọng tương lai）</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-17">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">17</span>
+              <span class="word-kanji">才能</span>
+            <span class="word-kana">さいのう</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Tài năng, năng khiếu bẩm sinh</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Năng lực đặc biệt nổi trội về nghệ thuật, thể thao, học thuật...</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① 彼女には音楽の<strong>才能</strong>がある。</div>
+              <div class="ex-kana">(かのじょには おんがくの さいのうが ある。)</div>
+              <div class="ex-vi">→ Cô ấy có năng khiếu âm nhạc.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="類">類</span>
+                <span class="expand-label">Đồng nghĩa</span>
+                <span class="expand-content">素質（そしつ — tố chất）</span>
+              </div>
+              <div class="expand-item">
+                <span class="expand-key" data-type="連">連</span>
+                <span class="expand-label">Kết hợp</span>
+                <span class="expand-content">才能に恵まれる (được trời phú tài năng)<span class="expand-sep">,</span> 才能を伸ばす (phát triển tài năng)</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-18">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">18</span>
+              <span class="word-kanji">能力</span>
+            <span class="word-kana">のうりょく</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Năng lực, khả năng thực hiện công việc</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Sức mạnh/khả năng làm việc hay giải quyết vấn đề</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① 語学の<strong>能力</strong>を生かして仕事をする。</div>
+              <div class="ex-kana">(ごがくの のうりょくを いかして しごとを する。)</div>
+              <div class="ex-vi">→ Làm việc bằng cách phát huy năng lực ngoại ngữ.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="連">連</span>
+                <span class="expand-label">Kết hợp</span>
+                <span class="expand-content">能力を発揮する (phát huy năng lực)<span class="expand-sep">,</span> 能力が高い (năng lực cao)</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-19">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">19</span>
+              <span class="word-kanji">長所</span>
+            <span class="word-kana">ちょうしょ</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Điểm mạnh, ưu điểm</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Mặt tốt, điểm nổi trội của con người hoặc sự vật</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① 面接では自分の<strong>長所</strong>を上手にアピールすることが大切だ。</div>
+              <div class="ex-kana">(めんせつでは じぶんの ちょうしょを じょうずに アピールすることが たいせつだ。)</div>
+              <div class="ex-vi">→ Khi phỏng vấn, việc thể hiện khéo léo điểm mạnh của bản thân rất quan trọng.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="対">対</span>
+                <span class="expand-label">Trái nghĩa</span>
+                <span class="expand-content">短所（たんしょ — khuyết điểm, điểm yếu）</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="vocab-card" id="word-20">
+          <div class="card-top">
+            <div class="word-head">
+              <span class="word-no">20</span>
+              <span class="word-kanji">個性</span>
+            <span class="word-kana">こせい</span>
+            </div>
+          <div class="card-tags"><span class="tag-badge">名詞 A</span></div>
+          </div>
+          <div class="card-body">
+            <div class="meaning-row">
+              <div class="meaning-vi">Cá tính, nét đặc trưng riêng biệt</div>
+            </div>
+          <div class="sense-block">
+            <div class="sense-title">① Đặc điểm riêng chỉ cá nhân đó mới có</div>
+            <ul class="examples-list">
+            <li>
+              <div class="ex-ja">① 一人ひとりの<strong>個性</strong>を尊重する教育が必要だ。</div>
+              <div class="ex-kana">(ひとりひとりの こせいを そんちょうする きょういくが ひつようだ。)</div>
+              <div class="ex-vi">→ Cần có nền giáo dục tôn trọng cá tính của từng người.</div>
+            </li>
+            </ul>
+          </div>
+          <div class="expand-box">
+            <div class="expand-title">Mở rộng</div>
+            <div class="expand-list">
+              <div class="expand-item">
+                <span class="expand-key" data-type="合">合</span>
+                <span class="expand-label">Từ ghép</span>
+                <span class="expand-content">個性的（こせいてき — có cá tính, độc đáo）</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </article>
+        </section>
+      </div>
+      <!-- @generated:main:end -->
+      <div class="empty-state" id="emptyState" hidden>🔍 Không tìm thấy từ vựng nào phù hợp với "<span id="emptyQuery"></span>".</div>
+    </main>
+  </div>
+
+  <script>
+    /* ---------- Theme ---------- */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (theme === 'dark') {
+        icon.textContent = '☀️';
+        label.textContent = 'Light Mode';
+      } else {
+        icon.textContent = '🌙';
+        label.textContent = 'Dark Mode';
+      }
+      try {
+        localStorage.setItem('mimikara-n2-theme', theme);
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    }
+
+    (function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('mimikara-n2-theme');
+      } catch (e) {}
+      if (saved === 'dark' || saved === 'light') {
+        applyTheme(saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark');
+      }
+    })();
+
+    /* Keep --topbar-h in sync with the real header height (wraps on some widths) */
+    (function syncTopbarHeight() {
+      const header = document.querySelector('.topbar');
+      function apply() {
+        document.documentElement.style.setProperty('--topbar-h', Math.round(header.getBoundingClientRect().height) + 'px');
+      }
+      apply();
+      window.addEventListener('resize', apply);
+      window.addEventListener('load', apply);
+    })();
+
+    /* ---------- Mobile drawer ---------- */
+    function openSidebar() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('sidebarBackdrop').classList.add('show');
+      document.body.classList.add('nav-open');
+      document.getElementById('menuBtn').setAttribute('aria-expanded', 'true');
+    }
+
+    function closeSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar.classList.contains('open')) return;
+      sidebar.classList.remove('open');
+      document.getElementById('sidebarBackdrop').classList.remove('show');
+      document.body.classList.remove('nav-open');
+      document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleSidebar() {
+      if (document.getElementById('sidebar').classList.contains('open')) {
+        closeSidebar();
+      } else {
+        openSidebar();
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSidebar();
+    });
+
+    if (window.matchMedia) {
+      window.matchMedia('(min-width: 901px)').addEventListener('change', function (e) {
+        if (e.matches) closeSidebar();
+      });
+    }
+
+    /* ---------- Search / filter ---------- */
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd');
+    }
+
+    function filterVocab() {
+      const input = document.getElementById('searchInput');
+      const q = normalizeText(input.value.trim());
+      const cards = document.querySelectorAll('.vocab-card');
+      const groups = document.querySelectorAll('.unit-group');
+      let shown = 0;
+
+      cards.forEach(function (card) {
+        const match = !q || normalizeText(card.textContent).includes(q);
+        card.classList.toggle('is-hidden', !match);
+        if (match) shown++;
+      });
+
+      groups.forEach(function (group) {
+        const visible = group.querySelectorAll('.vocab-card:not(.is-hidden)').length;
+        group.classList.toggle('is-hidden', visible === 0);
+      });
+
+      const status = document.getElementById('searchStatus');
+      if (q) {
+        status.textContent = 'Hiển thị ' + shown + ' / ' + cards.length + ' từ vựng';
+        status.hidden = false;
+      } else {
+        status.hidden = true;
+      }
+
+      const empty = document.getElementById('emptyState');
+      empty.hidden = !(q && shown === 0);
+      document.getElementById('emptyQuery').textContent = input.value.trim();
+    }
+
+    document.getElementById('searchInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        this.value = '';
+        filterVocab();
+      }
+    });
+  </script>
+</body>
+</html>
