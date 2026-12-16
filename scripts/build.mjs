@@ -95,6 +95,8 @@ function parseMarkdown(md) {
       roadmap.push({
         no: rm[1].padStart(2, '0'),
         name: nm ? `${nm[2]} (${nm[1]})` : rawName,
+        nameVi: nm ? nm[2] : rawName,
+        nameJa: nm ? nm[1] : '',
         start: rm[3],
         end: rm[4],
         scope: stripTicks(rm[5]),
@@ -277,15 +279,20 @@ ${sensesHtml}${expandHtml}
 function renderMain(units) {
   return units.map((u) => {
     const cards = u.words.map((w) => renderCard(w, u)).join('\n');
-    const range = u.start && u.end ? `<span class="part-range">Từ ${esc(u.start)} – ${esc(u.end)}</span>` : '';
-    const ja = u.nameJa ? ` · ${esc(u.nameJa)}` : '';
+    const kicker = u.nameJa ? `Bài học · ${esc(u.nameJa)}` : 'Bài học';
+    const meta = [];
+    if (u.start && u.end) meta.push(`<span>Từ ${esc(u.start)} – ${esc(u.end)}</span>`);
+    meta.push(`<span>${u.words.length} từ vựng</span>`);
     return `      <div class="unit-group" data-unit="${esc(u.no)}">
-        <div class="part-banner">Bài ${esc(u.no)} — ${esc(u.nameVi)}${ja}${range}</div>
-        <section class="lesson-block" id="unit-${esc(u.no)}">
-          <div class="lesson-header">
-            <h2>Bài ${esc(u.no)}: ${esc(u.nameVi)}${u.nameJa ? ` (${esc(u.nameJa)})` : ''}</h2>
-            <span class="lesson-count">${u.words.length} từ</span>
+        <div class="unit-hero">
+          <div class="unit-no">${esc(u.no)}</div>
+          <div class="unit-info">
+            <div class="unit-kicker">${kicker}</div>
+            <h2 class="unit-title">${esc(u.nameVi)}</h2>
+            <div class="unit-meta">${meta.join('')}</div>
           </div>
+        </div>
+        <section class="lesson-block" id="unit-${esc(u.no)}">
 ${cards}
         </section>
       </div>`;
@@ -296,23 +303,28 @@ function renderNav(units, roadmap) {
   const byNo = new Map(units.map((u) => [u.no, u]));
   const list = roadmap.length
     ? roadmap
-    : units.map((u) => ({ no: u.no, name: `${u.nameVi}${u.nameJa ? ` (${u.nameJa})` : ''}`, start: u.start, end: u.end, scope: '' }));
+    : units.map((u) => ({ no: u.no, nameVi: u.nameVi, nameJa: u.nameJa, start: u.start, end: u.end, scope: '' }));
 
   // Bổ sung unit có trong dữ liệu nhưng chưa có trong roadmap
   for (const u of units) {
-    if (!list.some((r) => r.no === u.no)) list.push({ no: u.no, name: `${u.nameVi}${u.nameJa ? ` (${u.nameJa})` : ''}`, start: u.start, end: u.end, scope: '' });
+    if (!list.some((r) => r.no === u.no)) {
+      list.push({ no: u.no, nameVi: u.nameVi, nameJa: u.nameJa, start: u.start, end: u.end, scope: '' });
+    }
   }
   list.sort((a, b) => a.no.localeCompare(b.no));
 
   const items = list.map((r) => {
     const u = byNo.get(r.no);
+    const nameVi = u ? u.nameVi : r.nameVi || r.name || '';
+    const nameJa = u ? u.nameJa : r.nameJa || '';
+    const jaLine = nameJa ? `<em>${esc(nameJa)}</em>` : '';
     if (u) {
-      return `      <a class="nav-link" href="#unit-${esc(u.no)}" onclick="closeSidebar()">Bài ${esc(u.no)}: ${esc(r.name)}</a>`;
+      return `      <a class="nav-link" href="#unit-${esc(u.no)}" onclick="closeSidebar()"><span class="nav-no">${esc(u.no)}</span><span class="nav-text">${esc(nameVi)}${jaLine}</span></a>`;
     }
-    return `      <span class="nav-link nav-link-planned" title="${esc(r.scope || 'Chưa có dữ liệu')}">Bài ${esc(r.no)}: ${esc(r.name)} <em>sắp có</em></span>`;
+    return `      <span class="nav-link nav-link-planned" title="${esc(r.scope || 'Chưa có dữ liệu')}"><span class="nav-no">${esc(r.no)}</span><span class="nav-text">${esc(nameVi)}${jaLine}</span><span class="nav-soon">sắp có</span></span>`;
   });
 
-  return `      <div class="sidebar-section-title">Danh sách bài học</div>\n${items.join('\n')}`;
+  return `      <div class="sidebar-section-title">Lộ trình ${list.length} bài học</div>\n${items.join('\n')}`;
 }
 
 /* ---------- inject ---------- */

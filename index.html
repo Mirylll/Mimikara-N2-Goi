@@ -3,55 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>耳から覚える 語彙トレーニング N2 — Mimikara N2 Goi</title>
+  <title>Mimikara N2 Goi — 耳から覚える 語彙トレーニング N2</title>
   <style>
     :root {
-      --bg-body: #f4f6f9;
-      --bg-surface: #ffffff;
-      --bg-sidebar: #ffffff;
-      --bg-card-header: #f8fafc;
-      --bg-conn: #eef6ff;
-      --border-conn: #3b82f6;
-      --bg-note: #fffbeb;
-      --border-note: #f59e0b;
-      --bg-example: #f8fafc;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #10b981;
-      --accent-dark: #059669;
-      --accent-soft: #d1fae5;
-      --accent-text: #065f46;
-      --border-color: #e2e8f0;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-      --tag-bg: #fee2e2;
-      --tag-text: #991b1b;
+      --bg-body: #f4f1ea;
+      --bg-surface: #fffdf9;
+      --bg-sidebar: #faf8f3;
+      --bg-card-head: #fbf8f2;
+      --bg-example: #f8f5ee;
+      --chip-bg: #f4f1e9;
+      --border-color: #e5dfd2;
+      --border-soft: #eee9de;
+      --text-primary: #1e232b;
+      --text-secondary: #4c5361;
+      --text-muted: #7f8796;
+      --accent: #c8452a;
+      --accent-strong: #a5361f;
+      --accent-soft: #fbe9e3;
+      --accent-text: #8e2f1b;
+      --indigo: #2b4a6f;
+      --indigo-soft: #eaf0f7;
+      --indigo-border: #9db4cf;
+      --marker: #ffe28a;
+      --shadow-sm: 0 1px 2px rgba(31, 27, 20, 0.05), 0 1px 3px rgba(31, 27, 20, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 27, 20, 0.09);
       --topbar-h: 64px;
     }
 
     [data-theme="dark"] {
-      --bg-body: #0b1120;
-      --bg-surface: #1e293b;
-      --bg-sidebar: #131c31;
-      --bg-card-header: #172033;
-      --bg-conn: #172554;
-      --border-conn: #60a5fa;
-      --bg-note: #2e2009;
-      --border-note: #fbbf24;
-      --bg-example: #162032;
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #34d399;
-      --accent-dark: #10b981;
-      --accent-soft: #064e3b;
-      --accent-text: #a7f3d0;
-      --border-color: #334155;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4);
-      --tag-bg: #450a0a;
-      --tag-text: #fca5a5;
+      --bg-body: #0f1219;
+      --bg-surface: #161a23;
+      --bg-sidebar: #12151d;
+      --bg-card-head: #181d27;
+      --bg-example: #12161e;
+      --chip-bg: #1b202b;
+      --border-color: #252b38;
+      --border-soft: #1e2430;
+      --text-primary: #eef1f6;
+      --text-secondary: #b7bfcd;
+      --text-muted: #8791a3;
+      --accent: #ff7a59;
+      --accent-strong: #ff9a7f;
+      --accent-soft: #3a1e17;
+      --accent-text: #ffb4a0;
+      --indigo: #9dbde0;
+      --indigo-soft: #1a2534;
+      --indigo-border: #3c5878;
+      --marker: rgba(255, 196, 0, 0.34);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -71,7 +71,7 @@
     }
 
     body {
-      font-family: "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+      font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
       background-color: var(--bg-body);
       color: var(--text-primary);
       line-height: 1.6;
@@ -86,26 +86,39 @@
       display: none !important;
     }
 
-    /* Top bar */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ---------- Top bar ---------- */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-color);
-      padding: 0.75rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem 1rem;
-      box-shadow: var(--shadow-sm);
+      padding: 0.7rem 1.5rem;
+      background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       min-width: 0;
       flex: 1 1 auto;
     }
@@ -114,71 +127,101 @@
       min-width: 0;
     }
 
-    .brand-badge {
-      background: linear-gradient(135deg, #10b981, #047857);
-      color: #fff;
-      font-weight: 700;
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
+    .brand-mark {
       flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(140deg, var(--accent), var(--accent-strong));
+      color: #fff;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(200, 69, 42, 0.25);
     }
 
     .brand-title {
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       color: var(--text-primary);
-      line-height: 1.35;
+      line-height: 1.3;
       overflow-wrap: break-word;
     }
 
     .brand-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
       display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .topbar-controls {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.6rem;
       min-width: 0;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.8rem;
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
     }
 
     .search-box {
-      padding: 0.45rem 0.85rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-body);
-      color: var(--text-primary);
-      font-size: 0.9rem;
-      width: 240px;
+      width: 260px;
       min-width: 0;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .search-box:focus {
-      border-color: var(--accent);
-    }
-
-    .theme-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.48rem 0.95rem;
+      padding: 0.5rem 0.95rem 0.5rem 2.3rem;
       border-radius: 999px;
       border: 1px solid var(--border-color);
       background-color: var(--bg-body);
       color: var(--text-primary);
       font-size: 0.88rem;
-      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .search-box::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+      background-color: var(--bg-surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .theme-toggle-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 1rem;
       cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: var(--shadow-sm);
-      white-space: nowrap;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
     .theme-toggle-btn:hover {
@@ -186,24 +229,116 @@
       transform: translateY(-1px);
     }
 
-    /* Layout */
+    /* ---------- Layout ---------- */
     .layout {
       display: flex;
-      max-width: 1440px;
+      max-width: 1400px;
       margin: 0 auto;
       min-height: calc(100vh - var(--topbar-h));
     }
 
     .sidebar {
-      width: 290px;
+      width: 300px;
       flex-shrink: 0;
-      background-color: var(--bg-sidebar);
-      border-right: 1px solid var(--border-color);
-      padding: 1.25rem 1rem;
       height: calc(100vh - var(--topbar-h));
       position: sticky;
       top: var(--topbar-h);
       overflow-y: auto;
+      padding: 1.35rem 1rem 1.5rem;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+    }
+
+    .sidebar-section-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin: 0 0 0.7rem 0.4rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 0.5rem;
+      margin-bottom: 0.16rem;
+      border-radius: 10px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    a.nav-link:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .nav-no {
+      flex-shrink: 0;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--chip-bg);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    a.nav-link .nav-no {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .nav-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      line-height: 1.35;
+    }
+
+    .nav-text em {
+      display: block;
+      font-style: normal;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.06rem;
+    }
+
+    a.nav-link:hover .nav-text em {
+      color: var(--accent-text);
+      opacity: 0.8;
+    }
+
+    .nav-link-planned {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .nav-link-planned .nav-no {
+      background-color: transparent;
+      border: 1px dashed var(--border-color);
+    }
+
+    .nav-soon {
+      flex-shrink: 0;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-body);
+      padding: 0.04rem 0.38rem;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .sidebar-close {
@@ -225,359 +360,324 @@
     }
 
     .sidebar-close:hover {
-      color: var(--accent-dark);
+      color: var(--accent-text);
       border-color: var(--accent);
     }
 
     .sidebar-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(15, 23, 42, 0.5);
+      background-color: rgba(15, 18, 25, 0.5);
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.2s ease, visibility 0.2s ease;
       z-index: 1100;
     }
 
-    .sidebar-section-title {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent-dark);
-      margin: 1rem 0 0.45rem 0.5rem;
-    }
-
-    .sidebar-section-title:first-of-type {
-      margin-top: 0;
-    }
-
-    .nav-link {
-      display: block;
-      padding: 0.42rem 0.65rem;
-      border-radius: 6px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.84rem;
-      margin-bottom: 0.2rem;
-      transition: background-color 0.15s, color 0.15s;
-    }
-
-    a.nav-link:hover {
-      background-color: var(--accent-soft);
-      color: var(--accent-text);
-    }
-
-    .nav-link-planned {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.4rem;
-      opacity: 0.55;
-      cursor: default;
-    }
-
-    .nav-link-planned em {
-      font-style: normal;
-      font-size: 0.64rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-      background-color: var(--bg-body);
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      padding: 0 0.35rem;
-      border-radius: 999px;
-    }
-
+    /* ---------- Main ---------- */
     .main-content {
       flex: 1;
       min-width: 0;
-      padding: 1.75rem 2.25rem 3rem;
-      max-width: 1050px;
+      max-width: 1000px;
+      padding: 2rem 2.5rem 4rem;
     }
 
     .search-status {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.85rem;
-      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.83rem;
+      font-weight: 700;
     }
 
     .empty-state {
       text-align: center;
-      padding: 2.5rem 1rem;
+      padding: 2.75rem 1rem;
       color: var(--text-muted);
       font-size: 0.95rem;
       background-color: var(--bg-surface);
       border: 1px dashed var(--border-color);
-      border-radius: 12px;
+      border-radius: 16px;
     }
 
-    /* Unit groups */
     .unit-group {
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.75rem;
     }
 
-    .part-banner {
+    .unit-hero {
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.25rem 0.75rem;
-      background: linear-gradient(135deg, var(--accent-soft), transparent);
-      border-left: 4px solid var(--accent);
-      padding: 0.85rem 1.25rem;
-      border-radius: 0 8px 8px 0;
-      margin: 0 0 1.25rem 0;
-      font-weight: 700;
-      font-size: 1.1rem;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 1.15rem 1.4rem;
+      margin-bottom: 1.5rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: calc(var(--topbar-h) + 16px);
+    }
+
+    .unit-no {
+      flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, var(--accent), var(--accent-strong));
+      color: #fff;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 14px rgba(200, 69, 42, 0.22);
+    }
+
+    .unit-info {
+      min-width: 0;
+    }
+
+    .unit-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 0.12rem;
+    }
+
+    .unit-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.3;
       color: var(--text-primary);
     }
 
-    .part-range {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-text);
-      background-color: var(--bg-surface);
+    .unit-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .unit-meta span {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background-color: var(--bg-body);
       border: 1px solid var(--border-color);
       padding: 0.1rem 0.55rem;
       border-radius: 999px;
-      white-space: nowrap;
     }
 
     .lesson-block {
       scroll-margin-top: calc(var(--topbar-h) + 20px);
     }
 
-    .lesson-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .lesson-header h2 {
-      font-size: 1.32rem;
-      color: var(--text-primary);
-    }
-
-    .lesson-count {
-      font-size: 0.8rem;
-      background-color: var(--accent-soft);
-      color: var(--accent-text);
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    /* Vocabulary card */
+    /* ---------- Vocabulary card ---------- */
     .vocab-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      margin-bottom: 1.25rem;
+      border-radius: 16px;
+      margin-bottom: 1rem;
       box-shadow: var(--shadow-sm);
       overflow: hidden;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: box-shadow 0.18s ease, transform 0.18s ease;
       scroll-margin-top: calc(var(--topbar-h) + 20px);
     }
 
     .vocab-card:hover {
       box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
     }
 
     .card-top {
-      background-color: var(--bg-card-header);
-      padding: 0.85rem 1.25rem;
-      border-bottom: 1px solid var(--border-color);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.5rem 0.75rem;
+      padding: 0.9rem 1.25rem;
+      background-color: var(--bg-card-head);
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .word-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 0.2rem 0.65rem;
+      gap: 0.5rem 0.65rem;
       min-width: 0;
     }
 
     .word-no {
-      align-self: center;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 2rem;
-      height: 2rem;
-      padding: 0 0.45rem;
-      border-radius: 8px;
+      min-width: 2.1rem;
+      height: 2.1rem;
+      padding: 0 0.4rem;
+      border-radius: 10px;
       background-color: var(--accent-soft);
       color: var(--accent-text);
-      font-weight: 700;
-      font-size: 0.84rem;
-      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.82rem;
     }
 
     .word-kanji {
-      font-size: 1.45rem;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS PMincho", Georgia, serif;
+      font-size: 1.6rem;
       font-weight: 800;
-      color: var(--accent-dark);
-      line-height: 1.35;
+      color: var(--text-primary);
+      line-height: 1.25;
+      letter-spacing: 0.01em;
       overflow-wrap: anywhere;
     }
 
-    [data-theme="dark"] .word-kanji {
-      color: var(--accent);
-    }
-
     .word-kana {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text-secondary);
+      align-self: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--indigo);
+      background-color: var(--indigo-soft);
+      padding: 0.12rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .tag-badge {
-      background-color: var(--tag-bg);
-      color: var(--tag-text);
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.18rem 0.55rem;
-      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
     .card-body {
-      padding: 1.05rem 1.25rem 1.15rem;
+      padding: 1.1rem 1.25rem 1.25rem;
     }
 
     .meaning-row {
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.95rem;
     }
 
     .meaning-vi {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      color: var(--text-primary);
       line-height: 1.5;
+      color: var(--text-primary);
     }
 
     .sense-block {
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .sense-block:last-of-type {
+      margin-bottom: 0;
     }
 
     .sense-title {
-      background-color: var(--bg-conn);
-      border-left: 3.5px solid var(--border-conn);
-      padding: 0.5rem 0.85rem;
-      border-radius: 0 6px 6px 0;
-      font-size: 0.92rem;
-      font-weight: 700;
+      padding: 0.5rem 0.8rem;
+      margin-bottom: 0.55rem;
+      border-left: 3px solid var(--indigo-border);
+      border-radius: 0 10px 10px 0;
+      background-color: var(--indigo-soft);
       color: var(--text-primary);
-      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.5;
     }
 
     .examples-list {
       list-style: none;
-      background-color: var(--bg-example);
-      border-radius: 8px;
-      padding: 0.7rem 0.9rem;
-      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
     }
 
     .examples-list li {
-      padding: 0.45rem 0;
-      border-bottom: 1px dashed var(--border-color);
-    }
-
-    .examples-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .examples-list li:first-child {
-      padding-top: 0;
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      background-color: var(--bg-example);
     }
 
     .ex-ja {
-      font-size: 0.98rem;
+      font-size: 0.97rem;
       font-weight: 600;
+      line-height: 1.65;
       color: var(--text-primary);
-      line-height: 1.55;
     }
 
     .ex-ja strong {
-      color: var(--accent-dark);
       font-weight: 800;
-    }
-
-    [data-theme="dark"] .ex-ja strong {
-      color: var(--accent);
+      color: inherit;
+      background: linear-gradient(transparent 58%, var(--marker) 58%);
+      padding: 0 0.05em;
+      border-radius: 2px;
     }
 
     .ex-kana {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      margin-top: 0.12rem;
+      font-size: 0.8rem;
       font-style: italic;
-      margin-top: 0.15rem;
+      color: var(--text-muted);
     }
 
     .ex-vi {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
       margin-top: 0.15rem;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
     }
 
-    /* Expand box */
+    /* ---------- Expand ---------- */
     .expand-box {
-      background-color: var(--bg-example);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 0.65rem 0.9rem 0.7rem;
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-color);
     }
 
     .expand-title {
-      font-size: 0.76rem;
-      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: var(--text-muted);
-      margin-bottom: 0.4rem;
     }
 
     .expand-list {
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 0.4rem;
     }
 
     .expand-item {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.15rem 0.45rem;
-      font-size: 0.9rem;
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.89rem;
+      line-height: 1.55;
       color: var(--text-secondary);
     }
 
     .expand-key {
-      flex-shrink: 0;
-      align-self: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.55rem;
-      height: 1.55rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 800;
       color: #fff;
       background-color: #64748b;
     }
@@ -589,14 +689,17 @@
     .expand-key[data-type="合"] { background-color: #d97706; }
 
     .expand-label {
-      flex-shrink: 0;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .expand-content {
       min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .expand-content strong {
@@ -607,19 +710,48 @@
       color: var(--text-muted);
     }
 
+    /* ---------- Misc ---------- */
     .mobile-menu-btn {
       display: none;
-      background: none;
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      padding: 0.4rem 0.65rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 1rem;
       flex-shrink: 0;
+      padding: 0.4rem 0.6rem;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
     }
 
-    /* ---------- Responsive: tablet & mobile ---------- */
+    .mobile-menu-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 1.2rem;
+      bottom: 1.2rem;
+      z-index: 900;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.15s ease;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ---------- Responsive ---------- */
     @media (max-width: 1100px) {
       .brand-sub {
         display: none;
@@ -628,36 +760,29 @@
 
     @media (max-width: 900px) {
       .topbar {
-        padding: 0.55rem 0.85rem;
+        padding: 0.6rem 0.9rem;
         row-gap: 0.5rem;
       }
 
       .brand {
         flex: 1 1 100%;
-        gap: 0.55rem;
       }
 
       .brand-title {
-        font-size: 0.95rem;
+        font-size: 0.98rem;
       }
 
       .topbar-controls {
         flex: 1 1 100%;
-        gap: 0.5rem;
+      }
+
+      .search-wrap {
+        flex: 1 1 auto;
       }
 
       .search-box {
-        flex: 1 1 auto;
-        width: auto;
-      }
-
-      .theme-toggle-btn {
-        flex: 0 0 auto;
-        padding: 0.45rem 0.65rem;
-      }
-
-      .theme-toggle-btn #themeLabel {
-        display: none;
+        width: 100%;
+        font-size: 0.86rem;
       }
 
       .mobile-menu-btn {
@@ -700,57 +825,65 @@
       }
 
       .main-content {
-        padding: 1.1rem 0.9rem 3rem;
         max-width: 100%;
+        padding: 1.1rem 0.9rem 3.5rem;
       }
 
-      .part-banner {
-        font-size: 0.95rem;
-        padding: 0.65rem 0.85rem;
-        margin-bottom: 1rem;
+      .unit-hero {
+        gap: 0.85rem;
+        padding: 0.9rem 1rem;
+        margin-bottom: 1.15rem;
+        border-radius: 14px;
+      }
+
+      .unit-no {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        font-size: 1.25rem;
+      }
+
+      .unit-title {
+        font-size: 1.18rem;
       }
 
       .unit-group {
         margin-bottom: 2rem;
       }
 
-      .lesson-header {
-        flex-wrap: wrap;
-        gap: 0.35rem 0.6rem;
-      }
-
-      .lesson-header h2 {
-        font-size: 1.08rem;
-        line-height: 1.45;
-      }
-
       .card-top {
-        padding: 0.75rem 0.9rem;
+        padding: 0.8rem 0.95rem;
       }
 
       .word-kanji {
-        font-size: 1.28rem;
+        font-size: 1.35rem;
       }
 
       .card-body {
-        padding: 0.9rem;
+        padding: 0.95rem;
       }
 
-      .examples-list {
-        padding: 0.6rem 0.75rem;
+      .examples-list li {
+        padding: 0.55rem 0.7rem;
       }
 
       .ex-ja {
-        font-size: 0.95rem;
-        line-height: 1.55;
+        font-size: 0.94rem;
       }
 
       .ex-vi {
-        font-size: 0.86rem;
+        font-size: 0.85rem;
       }
 
       .expand-item {
-        font-size: 0.86rem;
+        font-size: 0.85rem;
+      }
+
+      .back-to-top {
+        right: 0.9rem;
+        bottom: 0.9rem;
+        width: 40px;
+        height: 40px;
       }
     }
 
@@ -761,38 +894,61 @@
     }
 
     @media (max-width: 560px) {
-      .brand-badge {
-        font-size: 0.72rem;
-        padding: 0.25rem 0.5rem;
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        font-size: 1.05rem;
+        border-radius: 10px;
       }
 
       .brand-title {
-        font-size: 0.88rem;
+        font-size: 0.92rem;
+      }
+
+      .unit-title {
+        font-size: 1.05rem;
+      }
+
+      .unit-no {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        font-size: 1.12rem;
+      }
+
+      .unit-meta span {
+        font-size: 0.68rem;
       }
 
       .word-kanji {
-        font-size: 1.2rem;
+        font-size: 1.24rem;
+      }
+
+      .word-kana {
+        font-size: 0.78rem;
       }
 
       .meaning-vi {
-        font-size: 0.98rem;
+        font-size: 1rem;
       }
 
       .sense-title {
-        font-size: 0.86rem;
+        font-size: 0.85rem;
         padding: 0.45rem 0.7rem;
       }
 
       .ex-kana {
-        font-size: 0.78rem;
+        font-size: 0.77rem;
       }
 
-      .vocab-card {
-        border-radius: 10px;
-      }
-
-      .lesson-count {
+      .expand-key {
+        width: 1.35rem;
+        height: 1.35rem;
         font-size: 0.72rem;
+      }
+
+      .expand-label {
+        font-size: 0.68rem;
       }
     }
   </style>
@@ -801,18 +957,24 @@
   <header class="topbar">
     <div class="brand">
       <button class="mobile-menu-btn" id="menuBtn" onclick="toggleSidebar()" aria-label="Mở menu bài học" aria-controls="sidebar" aria-expanded="false">☰</button>
-      <span class="brand-badge">JLPT N2</span>
+      <span class="brand-mark" aria-hidden="true">語</span>
       <div>
-        <div class="brand-title">耳から覚える 語彙トレーニング N2</div>
-        <span class="brand-sub">Mimikara N2 Goi · <!-- @generated:stats:start -->1 bài · 20 từ vựng<!-- @generated:stats:end --></span>
+        <div class="brand-title">Mimikara N2 Goi</div>
+        <span class="brand-sub">耳から覚える 語彙トレーニング N2 · <!-- @generated:stats:start -->1 bài · 20 từ vựng<!-- @generated:stats:end --></span>
       </div>
     </div>
 
     <div class="topbar-controls">
-      <input type="text" id="searchInput" class="search-box" placeholder="Tìm từ vựng, hiragana, nghĩa..." oninput="filterVocab()" aria-label="Tìm từ vựng" />
-      <button id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Chuyển đổi Dark/Light mode">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-box" placeholder="Tìm từ vựng, hiragana, nghĩa..." oninput="filterVocab()" aria-label="Tìm từ vựng" />
+      </div>
+      <button id="themeToggle" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Chuyển đổi Dark/Light mode" title="Chuyển Dark/Light">
         <span id="themeIcon">🌙</span>
-        <span id="themeLabel">Dark Mode</span>
+        <span id="themeLabel" class="sr-only">Dark Mode</span>
       </button>
     </div>
   </header>
@@ -821,20 +983,20 @@
     <nav class="sidebar" id="sidebar" aria-label="Danh sách bài học">
       <button class="sidebar-close" onclick="closeSidebar()" aria-label="Đóng menu">✕</button>
       <!-- @generated:nav:start -->
-      <div class="sidebar-section-title">Danh sách bài học</div>
-      <a class="nav-link" href="#unit-01" onclick="closeSidebar()">Bài 01: Danh từ A (名詞 A)</a>
-      <span class="nav-link nav-link-planned" title="Động từ A (101–160, 161–220), コラム 3 Y tế/Bệnh viện, コラム 4 Chào hỏi, コラム 5 Chỉ đường">Bài 02: Động từ A (動詞 A) <em>sắp có</em></span>
-      <span class="nav-link nav-link-planned" title="Tính từ A (221–270), コラム 6 Hiện tượng sinh lý, コラム 7 Biểu đồ">Bài 03: Tính từ A (形容詞 A) <em>sắp có</em></span>
-      <span class="nav-link nav-link-planned" title="Danh từ B (271–370), まとめ 1 Động từ ghép (371–460), コラム 8 Thiên tai, コラム 9 Khí tượng, コラム 10 Tai nạn">Bài 04: 名詞 B + まとめ 1 <em>sắp có</em></span>
-      <span class="nav-link nav-link-planned" title="Katakana A (461–510), コラム 11 Văn phòng phẩm">Bài 05: Katakana A (カタカナ A) <em>sắp có</em></span>
-      <span class="nav-link nav-link-planned" title="Phó từ A &amp; Liên từ (511–580), コラム 12 Tính cách, コラム 13 Nét đặc trưng Xuân – Hạ">Bài 06: 副詞 A + 接続詞 <em>sắp có</em></span>
-      <span class="nav-link nav-link-planned" title="Danh từ C (581–655), まとめ 2 Danh từ cùng chữ Hán (656–680), コラム 14 Nhà kiểu Nhật, コラム 15 Công ty, コラム 16 Thu – Đông">Bài 07: 名詞 C + まとめ 2 <em>sắp có</em></span>
-      <span class="nav-link nav-link-planned" title="Động từ B (681–740, 741–790), コラム 17 Nội tạng">Bài 08: Động từ B (動詞 B) <em>sắp có</em></span>
-      <span class="nav-link nav-link-planned" title="Katakana B (791–840)">Bài 09: Katakana B (カタカナ B) <em>sắp có</em></span>
-      <span class="nav-link nav-link-planned" title="Tính từ B (841–890), コラム 18 Lĩnh vực học thuật">Bài 10: Tính từ B (形容詞 B) <em>sắp có</em></span>
-      <span class="nav-link nav-link-planned" title="Danh từ D (891–940, 941–990), コラム 19 Sinh vật, コラム 20 Vấn đề môi trường">Bài 11: Danh từ D (名詞 D) <em>sắp có</em></span>
-      <span class="nav-link nav-link-planned" title="Động từ C (991–1040, 1041–1090), コラム 21 Đời thường &amp; Trang trọng, コラム 22 Ngành công nghiệp">Bài 12: Động từ C (動詞 C) <em>sắp có</em></span>
-      <span class="nav-link nav-link-planned" title="Phó từ B &amp; Liên thể từ (1091–1160), コラム 23 Tiền tố phủ định (未・無・不・非...)">Bài 13: 副詞 B + 連体詞 <em>sắp có</em></span>
+      <div class="sidebar-section-title">Lộ trình 13 bài học</div>
+      <a class="nav-link" href="#unit-01" onclick="closeSidebar()"><span class="nav-no">01</span><span class="nav-text">Danh từ A<em>名詞 A</em></span></a>
+      <span class="nav-link nav-link-planned" title="Động từ A (101–160, 161–220), コラム 3 Y tế/Bệnh viện, コラム 4 Chào hỏi, コラム 5 Chỉ đường"><span class="nav-no">02</span><span class="nav-text">Động từ A<em>動詞 A</em></span><span class="nav-soon">sắp có</span></span>
+      <span class="nav-link nav-link-planned" title="Tính từ A (221–270), コラム 6 Hiện tượng sinh lý, コラム 7 Biểu đồ"><span class="nav-no">03</span><span class="nav-text">Tính từ A<em>形容詞 A</em></span><span class="nav-soon">sắp có</span></span>
+      <span class="nav-link nav-link-planned" title="Danh từ B (271–370), まとめ 1 Động từ ghép (371–460), コラム 8 Thiên tai, コラム 9 Khí tượng, コラム 10 Tai nạn"><span class="nav-no">04</span><span class="nav-text">名詞 B + まとめ 1</span><span class="nav-soon">sắp có</span></span>
+      <span class="nav-link nav-link-planned" title="Katakana A (461–510), コラム 11 Văn phòng phẩm"><span class="nav-no">05</span><span class="nav-text">Katakana A<em>カタカナ A</em></span><span class="nav-soon">sắp có</span></span>
+      <span class="nav-link nav-link-planned" title="Phó từ A &amp; Liên từ (511–580), コラム 12 Tính cách, コラム 13 Nét đặc trưng Xuân – Hạ"><span class="nav-no">06</span><span class="nav-text">副詞 A + 接続詞</span><span class="nav-soon">sắp có</span></span>
+      <span class="nav-link nav-link-planned" title="Danh từ C (581–655), まとめ 2 Danh từ cùng chữ Hán (656–680), コラム 14 Nhà kiểu Nhật, コラム 15 Công ty, コラム 16 Thu – Đông"><span class="nav-no">07</span><span class="nav-text">名詞 C + まとめ 2</span><span class="nav-soon">sắp có</span></span>
+      <span class="nav-link nav-link-planned" title="Động từ B (681–740, 741–790), コラム 17 Nội tạng"><span class="nav-no">08</span><span class="nav-text">Động từ B<em>動詞 B</em></span><span class="nav-soon">sắp có</span></span>
+      <span class="nav-link nav-link-planned" title="Katakana B (791–840)"><span class="nav-no">09</span><span class="nav-text">Katakana B<em>カタカナ B</em></span><span class="nav-soon">sắp có</span></span>
+      <span class="nav-link nav-link-planned" title="Tính từ B (841–890), コラム 18 Lĩnh vực học thuật"><span class="nav-no">10</span><span class="nav-text">Tính từ B<em>形容詞 B</em></span><span class="nav-soon">sắp có</span></span>
+      <span class="nav-link nav-link-planned" title="Danh từ D (891–940, 941–990), コラム 19 Sinh vật, コラム 20 Vấn đề môi trường"><span class="nav-no">11</span><span class="nav-text">Danh từ D<em>名詞 D</em></span><span class="nav-soon">sắp có</span></span>
+      <span class="nav-link nav-link-planned" title="Động từ C (991–1040, 1041–1090), コラム 21 Đời thường &amp; Trang trọng, コラム 22 Ngành công nghiệp"><span class="nav-no">12</span><span class="nav-text">Động từ C<em>動詞 C</em></span><span class="nav-soon">sắp có</span></span>
+      <span class="nav-link nav-link-planned" title="Phó từ B &amp; Liên thể từ (1091–1160), コラム 23 Tiền tố phủ định (未・無・不・非...)"><span class="nav-no">13</span><span class="nav-text">副詞 B + 連体詞</span><span class="nav-soon">sắp có</span></span>
       <!-- @generated:nav:end -->
     </nav>
 
@@ -844,12 +1006,15 @@
       <div class="search-status" id="searchStatus" aria-live="polite" hidden></div>
       <!-- @generated:main:start -->
       <div class="unit-group" data-unit="01">
-        <div class="part-banner">Bài 01 — Danh từ A · 名詞 A<span class="part-range">Từ 1 – 100</span></div>
-        <section class="lesson-block" id="unit-01">
-          <div class="lesson-header">
-            <h2>Bài 01: Danh từ A (名詞 A)</h2>
-            <span class="lesson-count">20 từ</span>
+        <div class="unit-hero">
+          <div class="unit-no">01</div>
+          <div class="unit-info">
+            <div class="unit-kicker">Bài học · 名詞 A</div>
+            <h2 class="unit-title">Danh từ A</h2>
+            <div class="unit-meta"><span>Từ 1 – 100</span><span>20 từ vựng</span></div>
           </div>
+        </div>
+        <section class="lesson-block" id="unit-01">
         <article class="vocab-card" id="word-1">
           <div class="card-top">
             <div class="word-head">
@@ -1657,6 +1822,8 @@
     </main>
   </div>
 
+  <button id="backToTop" class="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Lên đầu trang" title="Lên đầu trang" hidden>↑</button>
+
   <script>
     /* ---------- Theme ---------- */
     function applyTheme(theme) {
@@ -1737,6 +1904,16 @@
         if (e.matches) closeSidebar();
       });
     }
+
+    /* ---------- Back to top ---------- */
+    (function initBackToTop() {
+      const btn = document.getElementById('backToTop');
+      function onScroll() {
+        btn.hidden = window.scrollY < 480;
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
 
     /* ---------- Search / filter ---------- */
     function normalizeText(str) {
