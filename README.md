@@ -4,6 +4,16 @@ Website tra cứu / học từ vựng JLPT N2 theo bộ sách **耳から覚え�
 
 🌐 **Xem trực tuyến:** https://mirylll.github.io/Mimikara-N2-Goi/
 
+## Tiến độ dữ liệu
+
+| Bài | Nội dung | Số từ | Trạng thái |
+| :--- | :--- | :--- | :--- |
+| Bài 01 | 名詞 A (Danh từ A) | 100 / 100 | ✅ Đã soạn đủ (mã 1–100) |
+| Bài 02 | 動詞 A (Động từ A) | 0 / 120 | ⏳ Sắp có |
+| Bài 03 – 13 | Các bài còn lại | 0 / 940 | ⏳ Sắp có |
+
+> **Tổng hiện có: 100 / 1.160 từ.** Các từ được biên soạn bám theo danh mục từ vựng và cấu trúc bài học của sách; câu ví dụ, phiên âm, nghĩa tiếng Việt và phần mở rộng được viết minh hoạ theo từng từ để phục vụ học tập.
+
 ## Cấu trúc
 
 | Đường dẫn | Mô tả |
