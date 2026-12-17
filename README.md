@@ -20,9 +20,11 @@ Website tra cứu / học từ vựng JLPT N2 theo bộ sách **耳から覚え�
 
 | Đường dẫn | Mô tả |
 | :--- | :--- |
-| `index.html` | Toàn bộ website (HTML + CSS + JS trong 1 file, không cần build để chạy) |
+| `mockup/` | Website SvelteKit hiện tại — nguồn chính của giao diện mới |
+| `mockup/src/lib/data/unit01.json` … `unit04.json` | Dữ liệu từng bài, sinh tự động từ markdown |
 | `data/Mimikara-N2-Goi.md` | Dữ liệu từ vựng gốc (markdown) |
-| `scripts/build.mjs` | Script sinh nội dung thẻ + sidebar vào `index.html` từ file dữ liệu |
+| `.github/workflows/deploy.yml` | Build `mockup/` và deploy GitHub Pages |
+| `index.html` + `scripts/build.mjs` | Bản một-file cũ, giữ làm dự phòng trong lúc chuyển Pages sang Actions |
 
 ## Cập nhật dữ liệu
 
@@ -34,20 +36,30 @@ Website tra cứu / học từ vựng JLPT N2 theo bộ sách **耳から覚え�
    - Mỗi nét nghĩa: `  * **① Mô tả:**` → bên dưới là câu ví dụ `「...」` (có thể bôi đậm từ khoá bằng `**...**`), dòng phiên âm `*(...)*`, dòng dịch `→ ...`
    - Mở rộng: `  * **類 (Đồng nghĩa):** ...`, `対 (Trái nghĩa)`, `連 (Kết hợp)`, `関 (Liên quan)`, `合 (Từ ghép)`
 
-2. Chạy:
+2. Xuất lại JSON cho website:
 
    ```bash
-   node scripts/build.mjs
+   cd mockup
+   npm run export:data
    ```
 
-   (Hoặc trỏ tới file khác: `node scripts/build.mjs "D:\Github Nihongo\Mimikara-N2-Goi.md"`.)
+3. Commit & push `main` — GitHub Actions build và deploy lại website.
 
-3. Commit & push `index.html` — GitHub Pages tự động deploy.
+> Nếu vẫn dùng bản một-file cũ, chạy `node scripts/build.mjs` để sinh lại `index.html`.
 
 ## Tính năng
 
+- **Bốn bài đã có** (Bài 01–04) với route riêng: `/`, `/bai/02/`, `/bai/03/`, `/bai/04/`; các bài 05–13 hiện mờ “sắp có” trong lộ trình.
 - Mỗi từ vựng là một thẻ: số thứ tự, Kanji, Hiragana, nghĩa, từng nét nghĩa kèm ví dụ (Nhật – phiên âm – Việt), mở rộng (類 / 対 / 連 / 関 / 合).
-- Sidebar danh sách bài (các bài chưa có dữ liệu hiện mờ "sắp có").
-- Tìm kiếm tức thì không phân biệt dấu tiếng Việt (gõ `nguoi` vẫn ra `người`), tìm theo Kanji / Hiragana / nghĩa / ví dụ.
-- Dark / Light mode (lưu lựa chọn trong trình duyệt).
-- Responsive: menu drawer + backdrop trên điện thoại, tối ưu cho màn 320px trở lên.
+- **Tìm kiếm toàn cục** trên cả 4 bài (460 từ), không phân biệt dấu tiếng Việt (gõ `nguoi` vẫn ra `người`), tìm theo Kanji / Hiragana / nghĩa / ví dụ; kết quả ghi rõ Bài 01–04 và tự chuyển trang, cuộn tới đúng từ.
+- **Điều hướng nhanh**: sidebar lộ trình desktop, drawer mobile, nhảy theo nhóm 10 từ, thanh tiến độ đọc.
+- **Tiện ích đọc**: tăng/giảm cỡ chữ (90%–125%), Dark / Light mode — lưu lựa chọn trong trình duyệt.
+- Responsive từ 320px, hỗ trợ bàn phím (`Ctrl/⌘ + K`, `/`), ARIA và `prefers-reduced-motion`.
+
+## Deploy GitHub Pages
+
+Workflow `.github/workflows/deploy.yml` build SvelteKit trong `mockup/` với base path `/Mimikara-N2-Goi` rồi deploy artifact lên Pages.
+
+Trong **Settings → Pages → Build and deployment**, đặt **Source = GitHub Actions** (thay cho “Deploy from a branch”). Sau đó mỗi lần push `main`, workflow tự build và deploy. Có thể chạy tay bằng **Actions → Deploy to GitHub Pages → Run workflow**.
+
+Chi tiết chạy local / build / kiểm tra: xem [`mockup/README.md`](mockup/README.md).

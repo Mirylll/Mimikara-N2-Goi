@@ -1,0 +1,3141 @@
+{
+  "unit": {
+    "no": "03",
+    "nameVi": "Tính từ A",
+    "nameJa": "形容詞 A",
+    "start": "221",
+    "end": "270",
+    "words": [
+      {
+        "no": "221",
+        "kana": "ありがたい",
+        "kanji": "有難い",
+        "headingMeaning": "Biết ơn, quý giá; đáng mừng",
+        "meaning": "Biết ơn, cảm thấy quý giá; đáng mừng, may mắn; (mỉa mai) phiền toái, không mong đợi",
+        "senses": [
+          {
+            "label": "① Cảm thấy biết ơn, trân trọng",
+            "note": "",
+            "examples": [
+              {
+                "ja": "入院中にお見舞いに来てくれた友人の優しさが**ありがたい**。",
+                "kana": "にゅういんちゅうに おみまいに きてくれた ゆうじんの やさしさが ありがたい。",
+                "vi": "Trong lúc nằm viện, tôi thấy thật trân trọng tấm lòng của người bạn đến thăm."
+              },
+              {
+                "ja": "忙しい中、時間を割いて手伝ってくれて**ありがたく**思っている。",
+                "kana": "いそがしい なか、じかんを さいて てつだって くれて ありがたく おもっている。",
+                "vi": "Tôi rất biết ơn vì giữa lúc bận rộn bạn vẫn dành thời gian giúp đỡ."
+              }
+            ]
+          },
+          {
+            "label": "② May mắn, đáng mừng",
+            "note": "",
+            "examples": [
+              {
+                "ja": "**有難いことに**、希望していた会社から内定をもらえた。",
+                "kana": "ありがたいことに、きぼうして いた かいしゃから ないていを もらえた。",
+                "vi": "Thật may mắn là tôi nhận được lời mời làm việc từ công ty mình mong muốn."
+              },
+              {
+                "ja": "困っていたところに、**ありがたい**援助の申し出があった。",
+                "kana": "こまって いた ところに、ありがたい えんじょの もうしでが あった。",
+                "vi": "Đang lúc khó khăn thì có lời đề nghị giúp đỡ thật đáng quý."
+              }
+            ]
+          },
+          {
+            "label": "③ (Mỉa mai) Gây phiền, không được hoan nghênh",
+            "note": "",
+            "examples": [
+              {
+                "ja": "店内で何時間も大声で騒がれれば、店にとって**ありがたくない**客だ。",
+                "kana": "てんないで なんじかんも おおごえで さわがれれば、みせにとって ありがたくない きゃくだ。",
+                "vi": "Khách cứ ồn ào hàng giờ trong quán thì đúng là vị khách không được cửa hàng hoan nghênh."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "ありがたさ（ありがたさ — lòng biết ơn, sự quý giá）, ありがたみ（ありがたみ — giá trị, sự quý báu）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "感謝する（かんしゃする — biết ơn）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "ありがたいことに (thật may mắn là), 有難いお話 (câu chuyện đáng quý)"
+          }
+        ]
+      },
+      {
+        "no": "222",
+        "kana": "もうしわけない",
+        "kanji": "申し訳ない",
+        "headingMeaning": "Xin lỗi, áy náy",
+        "meaning": "Xin lỗi, cảm thấy có lỗi, áy náy vì đã gây phiền",
+        "senses": [
+          {
+            "label": "① Cảm thấy có lỗi, muốn xin lỗi",
+            "note": "",
+            "examples": [
+              {
+                "ja": "遅刻した上に書類を忘れてしまい、**申し訳ない**気持ちでいっぱいだ。",
+                "kana": "ちこくした うえに しょるいを わすれて しまい、もうしわけない きもちで いっぱいだ。",
+                "vi": "Tôi vừa đến muộn lại quên giấy tờ nên vô cùng áy náy."
+              },
+              {
+                "ja": "お休みの日に呼び出してしまって、本当に**申し訳ありません**。",
+                "kana": "おやすみの ひに よびだして しまって、ほんとうに もうしわけありません。",
+                "vi": "Thật xin lỗi vì đã gọi anh ra vào ngày nghỉ."
+              },
+              {
+                "ja": "こちらのミスでご迷惑をおかけして、**申し訳ない**と思っています。",
+                "kana": "こちらの ミスで ごめいわくを おかけして、もうしわけない と おもっています。",
+                "vi": "Tôi thấy có lỗi vì sai sót của phía chúng tôi đã gây phiền cho quý vị."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "申し訳なさ（もうしわけなさ — sự áy náy）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "すみません (xin lỗi), ごめんなさい (xin lỗi)"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "申し訳ない気持ち (cảm giác áy náy), 申し訳ありませんが (xin lỗi nhưng...)"
+          }
+        ]
+      },
+      {
+        "no": "223",
+        "kana": "めでたい",
+        "kanji": "-",
+        "headingMeaning": "Đáng mừng, vui mừng",
+        "meaning": "Đáng mừng, vui mừng (sự kiện tốt đẹp); (châm biếm) ngây thơ, dễ tin",
+        "senses": [
+          {
+            "label": "① Sự kiện tốt đẹp, đáng chúc mừng",
+            "note": "",
+            "examples": [
+              {
+                "ja": "妹の大学合格と兄の結婚が重なり、家族にとって**めでたい**年になった。",
+                "kana": "いもうとの だいがくごうかくと あにの けっこんが かさなり、かぞくにとって めでたい としに なった。",
+                "vi": "Em gái đỗ đại học và anh trai kết hôn cùng lúc, năm nay thật đáng mừng cho gia đình."
+              },
+              {
+                "ja": "新しい命が生まれたことは、何より**めでたい**ことだ。",
+                "kana": "あたらしい いのちが うまれた ことは、なにより めでたい ことだ。",
+                "vi": "Có một sinh mệnh mới chào đời là điều đáng mừng hơn cả."
+              }
+            ]
+          },
+          {
+            "label": "② (Châm biếm) Quá lạc quan, ngây thơ",
+            "note": "",
+            "examples": [
+              {
+                "ja": "そんな簡単に成功すると思うなんて、少し**めでたい**考え方だ。",
+                "kana": "そんな かんたんに せいこう する と おもう なんて、すこし めでたい かんがえかただ。",
+                "vi": "Nghĩ rằng sẽ thành công dễ dàng thế thì hơi ngây thơ."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "めでたさ（めでたさ — niềm vui, sự đáng mừng）"
+          },
+          {
+            "type": "関",
+            "label": "Liên quan",
+            "content": "おめでとう (chúc mừng)"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "めでたい日 (ngày vui), めでたい話 (chuyện vui)"
+          }
+        ]
+      },
+      {
+        "no": "224",
+        "kana": "さいわいな",
+        "kanji": "幸いな",
+        "headingMeaning": "May mắn, hạnh phúc; may mà",
+        "meaning": "May mắn, hạnh phúc; may mà, nhờ may",
+        "senses": [
+          {
+            "label": "① Hạnh phúc, may mắn",
+            "note": "",
+            "examples": [
+              {
+                "ja": "温かい友人と家族に囲まれて暮らせるのは、本当に**幸いな**ことだ。",
+                "kana": "あたたかい ゆうじんと かぞくに かこまれて くらせる のは、ほんとうに さいわいな ことだ。",
+                "vi": "Được sống bên bạn bè và gia đình ấm áp là điều thật may mắn."
+              },
+              {
+                "ja": "皆様の今後ますますのご活躍と**幸い**をお祈り申し上げます。",
+                "kana": "みなさまの こんごますますの ごかつやく と さいわいを おいのりもうしあげます。",
+                "vi": "Kính chúc quý vị ngày càng thành công và hạnh phúc."
+              }
+            ]
+          },
+          {
+            "label": "② May mà, nhờ may",
+            "note": "",
+            "examples": [
+              {
+                "ja": "転んだが、**幸いなことに**けがはなかった。",
+                "kana": "ころんだが、さいわいな ことに けがは なかった。",
+                "vi": "Tôi bị ngã nhưng thật may là không bị thương."
+              },
+              {
+                "ja": "財布を落としたのに、**幸い**にも中身は無事だった。",
+                "kana": "さいふを おとした のに、さいわいにも なかみは ぶじだった。",
+                "vi": "Tôi đánh rơi ví nhưng thật may là đồ bên trong vẫn nguyên vẹn."
+              },
+              {
+                "ja": "**幸い**、早めに気づいたので火事にはならなかった。",
+                "kana": "さいわい、はやめに きづいた ので かじには ならなかった。",
+                "vi": "May là phát hiện sớm nên đã không thành hoả hoạn."
+              }
+            ]
+          },
+          {
+            "label": "③ 幸いする — Nhờ vào điều gì đó mà may",
+            "note": "",
+            "examples": [
+              {
+                "ja": "シートベルトをしていたのが**幸いして**、大けがをせずに済んだ。",
+                "kana": "シートベルトを して いた のが さいわいして、おおけがを せずに すんだ。",
+                "vi": "Nhờ thắt dây an toàn nên tôi đã không bị thương nặng."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "幸せな（しあわせな — hạnh phúc）, 幸福な（こうふくな — hạnh phúc）, 幸運な（こううんな — may mắn）"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "災い（わざわい — tai hoạ）"
+          },
+          {
+            "type": "慣",
+            "label": "Quán dụng ngữ",
+            "content": "不幸中の幸い（ふこうちゅうのさいわい — điều may trong điều rủi）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "幸いなことに (thật may là), 幸いにして (may thay)"
+          }
+        ]
+      },
+      {
+        "no": "225",
+        "kana": "こいしい",
+        "kanji": "恋しい",
+        "headingMeaning": "Nhớ nhung, thương nhớ",
+        "meaning": "Nhớ nhung, thương nhớ; thèm khát, mong mỏi một điều gì đó",
+        "senses": [
+          {
+            "label": "① Nhớ ai, nhớ nơi chốn tha thiết",
+            "note": "",
+            "examples": [
+              {
+                "ja": "海外で働き始めてから、母の作る料理が**恋しい**。",
+                "kana": "かいがいで はたらきはじめてから、ははの つくる りょうりが こいしい。",
+                "vi": "Từ khi bắt đầu làm việc ở nước ngoài, tôi thấy thèm nhớ món ăn mẹ nấu."
+              },
+              {
+                "ja": "留学生活が長くなり、家族やふるさとの景色が**恋しく**なった。",
+                "kana": "りゅうがくせいかつが ながくなり、かぞくや ふるさとの けしきが こいしく なった。",
+                "vi": "Đời sống du học kéo dài, tôi bắt đầu nhớ gia đình và cảnh quê hương."
+              }
+            ]
+          },
+          {
+            "label": "② Thèm khát, mong mỏi điều gì đó",
+            "note": "",
+            "examples": [
+              {
+                "ja": "暑い日が続くと、冷えたビールが**恋しい**季節になる。",
+                "kana": "あつい ひが つづくと、ひえた ビールが こいしい きせつに なる。",
+                "vi": "Nắng nóng kéo dài là đến mùa thấy thèm bia lạnh."
+              },
+              {
+                "ja": "忙しい毎日の中で、ゆっくり休める休日が**恋しい**。",
+                "kana": "いそがしい まいにちの なかで、ゆっくり やすめる きゅうじつが こいしい。",
+                "vi": "Giữa những ngày bận rộn, tôi thấy thèm một ngày nghỉ được nghỉ ngơi thong thả."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "恋しさ（こいしさ — nỗi nhớ nhung）"
+          },
+          {
+            "type": "関",
+            "label": "Liên quan",
+            "content": "恋う（こう — nhớ nhung, yêu mến）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "ふるさとが恋しい (nhớ quê), 恋しい人 (người thương)"
+          }
+        ]
+      },
+      {
+        "no": "226",
+        "kana": "なつかしい",
+        "kanji": "懐かしい",
+        "headingMeaning": "Thân thương, gợi nhớ, hoài niệm",
+        "meaning": "Gợi nhớ, thân thương, hoài niệm về quá khứ",
+        "senses": [
+          {
+            "label": "① Nhớ về quá khứ với cảm giác thân thương",
+            "note": "",
+            "examples": [
+              {
+                "ja": "この曲を耳にすると、高校時代の教室が**懐かしく**思い出される。",
+                "kana": "この きょくを みみに すると、こうこうじだいの きょうしつが なつかしく おもいだされる。",
+                "vi": "Mỗi khi nghe bài hát này, tôi lại bồi hồi nhớ về lớp học thời cấp ba."
+              },
+              {
+                "ja": "故郷で家族と過ごした日々が**懐かしい**。",
+                "kana": "こきょうで かぞくと すごした ひびが なつかしい。",
+                "vi": "Những ngày sống cùng gia đình ở quê thật thương nhớ."
+              }
+            ]
+          },
+          {
+            "label": "② Gặp lại điều quen thuộc, lâu ngày không gặp",
+            "note": "",
+            "examples": [
+              {
+                "ja": "町で昔の同級生に偶然会い、**懐かしい**話に花が咲いた。",
+                "kana": "まちで むかしの どうきゅうせいに ぐうぜん あい、なつかしい はなしに はなが さいた。",
+                "vi": "Tôi tình cờ gặp bạn học cũ trên phố, câu chuyện kỷ niệm cũ rôm rả mãi."
+              },
+              {
+                "ja": "電話から**懐かしい**声が聞こえて、すぐに祖母だとわかった。",
+                "kana": "でんわから なつかしい こえが きこえて、すぐに そぼだ と わかった。",
+                "vi": "Nghe thấy giọng nói thân quen qua điện thoại, tôi nhận ra ngay là bà."
+              }
+            ]
+          },
+          {
+            "label": "③ 懐かしむ — Hoài niệm",
+            "note": "",
+            "examples": [
+              {
+                "ja": "父は古い写真を見ながら、若いころを**懐かしんで**いた。",
+                "kana": "ちちは ふるい しゃしんを みながら、わかい ころを なつかしんで いた。",
+                "vi": "Bố vừa xem ảnh cũ vừa hoài niệm thời trẻ."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "懐かしさ（なつかしさ — nỗi hoài niệm）"
+          },
+          {
+            "type": "動",
+            "label": "Động từ",
+            "content": "懐かしむ（なつかしむ — hoài niệm）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "懐かしい思い出 (kỷ niệm đáng nhớ), 懐かしく思う (cảm thấy thân thương)"
+          }
+        ]
+      },
+      {
+        "no": "227",
+        "kana": "おさない",
+        "kanji": "幼い",
+        "headingMeaning": "Nhỏ tuổi, thơ ấu; non nớt",
+        "meaning": "Nhỏ tuổi, ấu thơ; non nớt, chưa chín chắn",
+        "senses": [
+          {
+            "label": "① Tuổi còn nhỏ",
+            "note": "",
+            "examples": [
+              {
+                "ja": "**幼い**ころ、よく近所の公園で日が暮れるまで遊んだものだ。",
+                "kana": "おさない ころ、よく きんじょの こうえんで ひが くれるまで あそんだ ものだ。",
+                "vi": "Hồi còn nhỏ, tôi thường chơi ở công viên gần nhà đến tận chiều tối."
+              },
+              {
+                "ja": "**幼い**子どもを連れて、朝から病院へ行った。",
+                "kana": "おさない こどもを つれて、あさから びょういんへ いった。",
+                "vi": "Tôi dẫn đứa con nhỏ đi bệnh viện từ sáng."
+              },
+              {
+                "ja": "**幼い**ころの友達とは、今でも年賀状をやり取りしている。",
+                "kana": "おさない ころの ともだちとは、いまでも ねんがじょうを やりとり して いる。",
+                "vi": "Tôi vẫn trao đổi thiệp năm mới với người bạn thời thơ ấu."
+              }
+            ]
+          },
+          {
+            "label": "② Suy nghĩ non nớt, chưa chín chắn",
+            "note": "",
+            "examples": [
+              {
+                "ja": "年は大人でも、考え方が**幼い**と周りに迷惑をかける。",
+                "kana": "としは おとなでも、かんがえかたが おさないと まわりに めいわくを かける。",
+                "vi": "Tuổi đã lớn nhưng suy nghĩ non nớt thì sẽ gây phiền cho người xung quanh."
+              },
+              {
+                "ja": "自分の失敗を人のせいにするなんて、**幼い**態度だ。",
+                "kana": "じぶんの しっぱいを ひとの せいに する なんて、おさない たいどだ。",
+                "vi": "Đổ lỗi thất bại của mình cho người khác là thái độ ấu trĩ."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "幼さ（おさなさ — sự non nớt）, 幼友達（おさなともだち — bạn thời thơ ấu）"
+          },
+          {
+            "type": "関",
+            "label": "Liên quan",
+            "content": "幼稚な（ようちな — ấu trĩ）, 未熟な（みじゅくな — chưa chín chắn）"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "大人びた（おとなびた — chững chạc）"
+          }
+        ]
+      },
+      {
+        "no": "228",
+        "kana": "こころぼそい",
+        "kanji": "心細い",
+        "headingMeaning": "Bơ vơ, lo lắng, không nơi nương tựa",
+        "meaning": "Lo lắng, bơ vơ, thiếu chỗ dựa",
+        "senses": [
+          {
+            "label": "① Cô đơn, lo lắng khi không có ai bên cạnh",
+            "note": "",
+            "examples": [
+              {
+                "ja": "初めての一人暮らしで、夜になると急に**心細く**なった。",
+                "kana": "はじめての ひとりぐらしで、よるに なると きゅうに こころぼそく なった。",
+                "vi": "Lần đầu sống một mình, đến đêm tôi bỗng thấy bơ vơ lo lắng."
+              },
+              {
+                "ja": "知らない町で財布をなくし、とても**心細い**思いをした。",
+                "kana": "しらない まちで さいふを なくし、とても こころぼそい おもいを した。",
+                "vi": "Mất ví ở thành phố xa lạ, tôi thấy vô cùng bơ vơ."
+              }
+            ]
+          },
+          {
+            "label": "② Thiếu chỗ dựa, không yên tâm",
+            "note": "",
+            "examples": [
+              {
+                "ja": "頼りにしていた先輩が退職し、仕事を続けるのが**心細い**。",
+                "kana": "たよりに して いた せんぱいが たいしょくし、しごとを つづけるのが こころぼそい。",
+                "vi": "Người tiền bối tôi trông cậy đã nghỉ việc nên tôi thấy lo lắng khi tiếp tục công việc."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "心細さ（こころぼそさ — nỗi bơ vơ）"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "心強い（こころづよい — đáng tin cậy, yên tâm）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "不安な（ふあんな — lo lắng）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "心細い思いをする (cảm thấy bơ vơ)"
+          }
+        ]
+      },
+      {
+        "no": "229",
+        "kana": "かわいそうな",
+        "kanji": "可哀相な",
+        "headingMeaning": "Đáng thương, tội nghiệp",
+        "meaning": "Đáng thương, tội nghiệp",
+        "senses": [
+          {
+            "label": "① Thương xót ai đó trong hoàn cảnh bất hạnh",
+            "note": "",
+            "examples": [
+              {
+                "ja": "迷子になって泣き続ける子どもを見ると、**かわいそうに**なって声をかけた。",
+                "kana": "まいごに なって なきつづける こどもを みると、かわいそうに なって こえを かけた。",
+                "vi": "Thấy đứa trẻ lạc đường khóc mãi, tôi thấy tội nghiệp nên bắt chuyện."
+              },
+              {
+                "ja": "けがをした鳥が飛べずにいるのを、**かわいそうだ**と思って家に連れて帰った。",
+                "kana": "けがを した とりが とべずに いる のを、かわいそうだ と おもって いえに つれて かえった。",
+                "vi": "Thấy con chim bị thương không bay được, tôi thấy thương nên mang về nhà."
+              },
+              {
+                "ja": "弟は母に厳しく叱られたが、今にも泣きそうな顔は少し**かわいそう**だった。",
+                "kana": "おとうとは ははに きびしく しかられたが、いまにも なきそうな かおは すこし かわいそうだった。",
+                "vi": "Em trai bị mẹ mắng nghiêm khắc, gương mặt sắp khóc trông cũng hơi tội nghiệp."
+              }
+            ]
+          },
+          {
+            "label": "② Cảm thán trước điều đáng thương",
+            "note": "",
+            "examples": [
+              {
+                "ja": "「事故に遭った犬が足を引きずっているよ」「それは**かわいそうに**……」",
+                "kana": "「じこに あった いぬが あしを ひきずって いる よ」「それは かわいそうに……」",
+                "vi": "\"Con chó bị tai nạn kéo lê chân kìa.\" \"Thế thì tội nghiệp quá...\""
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "哀れな（あわれな — bi thảm, tội nghiệp）, 気の毒な（きのどくな — đáng thương, đáng tiếc）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "かわいそうに思う (cảm thấy tội nghiệp)"
+          }
+        ]
+      },
+      {
+        "no": "230",
+        "kana": "きのどくな",
+        "kanji": "気の毒な",
+        "headingMeaning": "Đáng thương, thật tội nghiệp",
+        "meaning": "Đáng thương, đáng tiếc thay; cảm thấy xót xa cho người khác",
+        "senses": [
+          {
+            "label": "① Xót xa trước bất hạnh của người khác",
+            "note": "",
+            "examples": [
+              {
+                "ja": "楽しみにしていた旅行を直前に中止せざるを得なくなった友人は、本当に**気の毒だ**。",
+                "kana": "たのしみに して いた りょこうを ちょくぜんに ちゅうし せざるを えなく なった ゆうじんは、ほんとうに きのどくだ。",
+                "vi": "Người bạn phải huỷ chuyến du lịch mong đợi ngay sát ngày thật đáng thương."
+              },
+              {
+                "ja": "「隣の家の人が入院したそうだよ」「それは**お気の毒に**」",
+                "kana": "「となりの いえの ひとが にゅういん した そうだ よ」「それは おきのどくに」",
+                "vi": "\"Nghe nói người nhà bên cạnh nhập viện đấy.\" \"Thế thì thật tội nghiệp.\""
+              }
+            ]
+          },
+          {
+            "label": "② Cảm thấy quá đáng cho ai bị đối xử tệ",
+            "note": "",
+            "examples": [
+              {
+                "ja": "一度失敗しただけでここまで責められるのは、彼が少し**気の毒**だ。",
+                "kana": "いちど しっぱい した だけで ここまで せめられる のは、かれが すこし きのどくだ。",
+                "vi": "Chỉ thất bại một lần đã bị trách mắng đến mức này thì anh ấy cũng hơi đáng thương."
+              },
+              {
+                "ja": "悪気はなかったんだろうけど、みんなの前で恥をかかせるのは**気の毒**だった。",
+                "kana": "わるぎは なかった んだろうけど、みんなの まえで はじを かかせる のは きのどく だった。",
+                "vi": "Có lẽ anh ấy không có ý xấu, nhưng để anh ấy mất mặt trước mọi người thì thật đáng thương."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "かわいそうな (đáng thương), 哀れな（あわれな — bi thảm）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "お気の毒に (thật tội nghiệp), 気の毒な話 (câu chuyện đáng buồn)"
+          }
+        ]
+      },
+      {
+        "no": "231",
+        "kana": "まずしい",
+        "kanji": "貧しい",
+        "headingMeaning": "Nghèo, túng thiếu; nghèo nàn",
+        "meaning": "Nghèo, túng thiếu; nghèo nàn, thiếu thốn (về tinh thần, nội dung)",
+        "senses": [
+          {
+            "label": "① Nghèo về vật chất",
+            "note": "",
+            "examples": [
+              {
+                "ja": "祖父は**貧しい**農家に生まれたが、苦労して会社を興した。",
+                "kana": "そふは まずしい のうかに うまれたが、くろう して かいしゃを おこした。",
+                "vi": "Ông tôi sinh ra trong gia đình nông dân nghèo nhưng đã vất vả gây dựng công ty."
+              },
+              {
+                "ja": "当時は**貧しい**暮らしの中で、兄弟三人が助け合って育った。",
+                "kana": "とうじは まずしい くらしの なかで、きょうだい さんにんが たすけあって そだった。",
+                "vi": "Hồi đó ba anh em lớn lên trong cuộc sống nghèo khó, đùm bọc lấy nhau."
+              }
+            ]
+          },
+          {
+            "label": "② Nghèo nàn, thiếu thốn về tinh thần hay nội dung",
+            "note": "",
+            "examples": [
+              {
+                "ja": "表面的な流行ばかり追うのは、**貧しい**生き方だと思う。",
+                "kana": "ひょうめんてきな りゅうこう ばかり おう のは、まずしい いきかただ と おもう。",
+                "vi": "Tôi nghĩ chỉ chạy theo trào lưu bề ngoài là cách sống nghèo nàn."
+              },
+              {
+                "ja": "語彙が**貧しい**と、自分の気持ちをうまく伝えられない。",
+                "kana": "ごいが まずしいと、じぶんの きもちを うまく つたえられない。",
+                "vi": "Vốn từ nghèo nàn thì không thể truyền đạt cảm xúc của mình tốt được."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "貧しさ（まずしさ — sự nghèo khó）"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "豊かな（ゆたかな — giàu có, phong phú）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "貧乏な（びんぼうな — nghèo）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "心が貧しい (tâm hồn nghèo nàn), 貧しい家に育つ (lớn lên trong gia đình nghèo)"
+          }
+        ]
+      },
+      {
+        "no": "232",
+        "kana": "おしい",
+        "kanji": "惜しい",
+        "headingMeaning": "Đáng tiếc; quý giá",
+        "meaning": "Đáng tiếc, tiếc nuối; quý giá, đáng trân trọng, không nên phí",
+        "senses": [
+          {
+            "label": "① Đáng tiếc vì suýt đạt được",
+            "note": "",
+            "examples": [
+              {
+                "ja": "あと一点足りずに優勝を逃すなんて、本当に**惜しい**。",
+                "kana": "あと いってん たりずに ゆうしょうを のがす なんて、ほんとうに おしい。",
+                "vi": "Thiếu đúng một điểm mà tuột mất chức vô địch thì thật đáng tiếc."
+              },
+              {
+                "ja": "**惜しくも**決勝で破れ、二位に終わった。",
+                "kana": "おしくも けっしょうで やぶれ、にいに おわった。",
+                "vi": "Tiếc thay lại thua ở chung kết nên chỉ giành hạng nhì."
+              },
+              {
+                "ja": "テストでケアレスミスをしなければ、満点が取れていたのに**惜しい**ことをした。",
+                "kana": "テストで ケアレスミスを しなければ、まんてんが とれて いた のに おしい ことを した。",
+                "vi": "Nếu không bất cẩn trong bài kiểm tra thì đã được điểm tuyệt đối, tiếc thật."
+              }
+            ]
+          },
+          {
+            "label": "② Quý giá, không nên lãng phí",
+            "note": "",
+            "examples": [
+              {
+                "ja": "先輩からもらった辞書はまだ使えるのだから、捨てるのは**惜しい**。",
+                "kana": "せんぱいから もらった じしょは まだ つかえる のだから、すてる のは おしい。",
+                "vi": "Cuốn từ điển nhận từ tiền bối vẫn dùng được nên vứt đi thì tiếc lắm."
+              },
+              {
+                "ja": "一時間一時間が**惜しい**と感じるほど、試験前は毎日が短かった。",
+                "kana": "いちじかん いちじかんが おしい と かんじる ほど、しけんまえは まいにちが みじかかった。",
+                "vi": "Trước kỳ thi ngày nào cũng ngắn ngủi đến mức tôi thấy từng giờ đều quý giá."
+              },
+              {
+                "ja": "彼のような優秀な人材を失うのは、会社にとって**惜しい**ことだ。",
+                "kana": "かれの ような ゆうしゅうな じんざいを うしなう のは、かいしゃにとって おしい ことだ。",
+                "vi": "Mất một nhân tài giỏi như anh ấy là điều đáng tiếc cho công ty."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "残念な（ざんねんな — đáng tiếc）, もったいない (lãng phí, phí của)"
+          },
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "惜しさ（おしさ — sự tiếc nuối）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "惜しい人を亡くす (mất một người đáng quý), おしいところで負ける (thua sát nút)"
+          }
+        ]
+      },
+      {
+        "no": "233",
+        "kana": "しかた（が）ない",
+        "kanji": "仕方（が）ない",
+        "headingMeaning": "Đành chịu, không còn cách nào khác",
+        "meaning": "Không còn cách nào khác, đành chịu; hết cách; (người) vô dụng, chẳng ra sao",
+        "senses": [
+          {
+            "label": "① Đành phải làm gì vì không có lựa chọn",
+            "note": "",
+            "examples": [
+              {
+                "ja": "終電を逃したので、**しかたなく**駅近くのホテルに泊まった。",
+                "kana": "しゅうでんを のがした ので、しかたなく えきちかくの ホテルに とまった。",
+                "vi": "Lỡ chuyến tàu cuối nên tôi đành phải nghỉ ở khách sạn gần ga."
+              },
+              {
+                "ja": "他に頼める人がいないので、**仕方がない**から私が引き受けることにした。",
+                "kana": "ほかに たのめる ひとが いない ので、しかたがない から わたしが ひきうける ことに した。",
+                "vi": "Không còn ai nhờ được nên đành chịu, tôi quyết định nhận việc."
+              }
+            ]
+          },
+          {
+            "label": "② Không thể làm gì khác, phải chấp nhận",
+            "note": "",
+            "examples": [
+              {
+                "ja": "部長の決定とあれば、反対しても**仕方がない**。",
+                "kana": "ぶちょうの けっていと あれば、はんたい して も しかたがない。",
+                "vi": "Đã là quyết định của trưởng phòng thì có phản đối cũng chẳng ích gì."
+              },
+              {
+                "ja": "雨で試合が中止になったのは**仕方がない**。また次回がんばろう。",
+                "kana": "あめで しあいが ちゅうしに なった のは しかたがない。また じかい がんばろう。",
+                "vi": "Mưa nên trận đấu bị huỷ, đành chịu thôi. Lần sau cố gắng vậy."
+              }
+            ]
+          },
+          {
+            "label": "③ (Người) chẳng ra gì, không đáng tin",
+            "note": "",
+            "examples": [
+              {
+                "ja": "約束を何度も破るなんて、**しかたがない**人だ。",
+                "kana": "やくそくを なんども やぶる なんて、しかたがない ひとだ。",
+                "vi": "Hẹn hò mà phá lời bao nhiêu lần thì đúng là con người chẳng ra gì."
+              }
+            ]
+          },
+          {
+            "label": "④ Dù có làm gì cũng vô ích",
+            "note": "",
+            "examples": [
+              {
+                "ja": "今さら後悔しても**仕方がない**。次のことを考えよう。",
+                "kana": "いまさら こうかい して も しかたがない。つぎの ことを かんがえよう。",
+                "vi": "Giờ hối hận cũng chẳng ích gì. Hãy nghĩ đến việc tiếp theo."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "しょうがない, しようがない (đành chịu), やむを得ない（やむをえない — không thể tránh khỏi）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "しかたなく (đành phải), 仕方がないとあきらめる (đành chịu mà từ bỏ)"
+          }
+        ]
+      },
+      {
+        "no": "234",
+        "kana": "やむをえない",
+        "kanji": "やむを得ない",
+        "headingMeaning": "Không thể tránh khỏi, bất đắc dĩ",
+        "meaning": "Không thể tránh khỏi, buộc phải chấp nhận, bất đắc dĩ",
+        "senses": [
+          {
+            "label": "① Không còn cách nào khác, buộc phải chấp nhận",
+            "note": "",
+            "examples": [
+              {
+                "ja": "台風の接近により、イベントの中止も**やむを得ない**だろう。",
+                "kana": "たいふうの せっきんに より、イベントの ちゅうし も やむをえない だろう。",
+                "vi": "Do bão đến gần, việc huỷ sự kiện có lẽ là không thể tránh khỏi."
+              },
+              {
+                "ja": "会社の倒産に伴う解雇は、本人にとっても**やむを得ない**事情だった。",
+                "kana": "かいしゃの とうさんに ともなう かいこは、ほんにんに とっても やむをえない じじょう だった。",
+                "vi": "Việc sa thải khi công ty phá sản cũng là tình huống bất khả kháng với chính người lao động."
+              }
+            ]
+          },
+          {
+            "label": "② Dạng phó từ やむを得ず",
+            "note": "",
+            "examples": [
+              {
+                "ja": "急な出張が入り、**やむを得ず**同窓会を欠席した。",
+                "kana": "きゅうな しゅっちょうが はいり、やむをえず どうそうかいを けっせき した。",
+                "vi": "Có chuyến công tác đột xuất nên tôi buộc phải vắng mặt buổi họp lớp."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "仕方がない（しかたがない — đành chịu）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "やむを得ず (bất đắc dĩ), やむを得ない事情 (tình huống bất khả kháng)"
+          },
+          {
+            "type": "注意",
+            "label": "注意",
+            "content": "やむを得ない trang trọng hơn 仕方がない."
+          }
+        ]
+      },
+      {
+        "no": "235",
+        "kana": "めんどうくさい",
+        "kanji": "面倒くさい",
+        "headingMeaning": "Phiền phức, rắc rối",
+        "meaning": "Phiền phức, mất công, rắc rối; (người) hay làm phiền, khó chịu",
+        "senses": [
+          {
+            "label": "① Việc gì đó tốn công sức, rắc rối",
+            "note": "",
+            "examples": [
+              {
+                "ja": "確定申告の書類をそろえるのは**面倒くさい**が、やらないわけにはいかない。",
+                "kana": "かくていしんこくの しょるいを そろえる のは めんどうくさいが、やらない わけには いかない。",
+                "vi": "Chuẩn bị giấy tờ khai thuế thật phiền phức nhưng không thể không làm."
+              },
+              {
+                "ja": "**面倒くさがらず**に、使った食器はすぐ洗うようにしている。",
+                "kana": "めんどうくさがらずに、つかった しょっきは すぐ あらう ように して いる。",
+                "vi": "Tôi cố gắng không lười biếng, dùng bát đĩa xong là rửa ngay."
+              }
+            ]
+          },
+          {
+            "label": "② (Người) rắc rối, hay làm phiền",
+            "note": "",
+            "examples": [
+              {
+                "ja": "あの人は何かにつけて文句を言うので、**面倒くさい**存在だ。",
+                "kana": "あの ひとは なにかにつけて もんくを いう ので、めんどうくさい そんざいだ。",
+                "vi": "Người đó cứ có chuyện gì là kêu ca nên đúng là một nhân vật rắc rối."
+              },
+              {
+                "ja": "**面倒くさい**客だと思われないよう、丁寧に対応した。",
+                "kana": "めんどうくさい きゃくだ と おもわれない よう、ていねいに たいおう した。",
+                "vi": "Tôi tiếp đón lịch sự để không bị nghĩ là khách khó tính."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "面倒くささ（めんどうくささ — sự phiền phức）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "わずらわしい (phiền toái), 面倒な（めんどうな — rắc rối）"
+          },
+          {
+            "type": "関",
+            "label": "Liên quan",
+            "content": "面倒を見る（めんどうをみる — chăm sóc）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "面倒くさがる (ngại phiền)"
+          }
+        ]
+      },
+      {
+        "no": "236",
+        "kana": "しつこい",
+        "kanji": "-",
+        "headingMeaning": "Dai dẳng, lì lợm; ngấy, đậm",
+        "meaning": "Dai dẳng, lì lợm, nài nỉ mãi; (mùi vị) ngấy, đậm đặc; (bệnh) dai dẳng",
+        "senses": [
+          {
+            "label": "① Cứ lặp đi lặp lại không dứt",
+            "note": "",
+            "examples": [
+              {
+                "ja": "断ったのに、保険の勧誘の電話が**しつこく**かかってくる。",
+                "kana": "ことわった のに、ほけんの かんゆうの でんわが しつこく かかって くる。",
+                "vi": "Tôi đã từ chối mà điện thoại chào mời bảo hiểm vẫn cứ gọi dai dẳng."
+              },
+              {
+                "ja": "子どもが**しつこく**せがむので、ついおもちゃを買ってしまった。",
+                "kana": "こどもが しつこく せがむ ので、つい おもちゃを かって しまった。",
+                "vi": "Đứa trẻ nài nỉ mãi nên tôi lỡ mua đồ chơi cho nó."
+              }
+            ]
+          },
+          {
+            "label": "② (Mùi vị, tính cách) quá đậm, gây ngán",
+            "note": "",
+            "examples": [
+              {
+                "ja": "このソースは味が**しつこくて**、最後まで食べられなかった。",
+                "kana": "この ソースは あじが しつこくて、さいごまで たべられなかった。",
+                "vi": "Loại sốt này vị quá đậm ngấy nên tôi không ăn hết được."
+              },
+              {
+                "ja": "彼の**しつこい**性格は、時に周りを疲れさせる。",
+                "kana": "かれの しつこい せいかくは、ときに まわりを つかれさせる。",
+                "vi": "Tính cách dai dẳng của anh ấy đôi khi làm người xung quanh mệt mỏi."
+              }
+            ]
+          },
+          {
+            "label": "③ (Bệnh, thời tiết) kéo dài khó dứt",
+            "note": "",
+            "examples": [
+              {
+                "ja": "**しつこい**咳が二週間も続いている。",
+                "kana": "しつこい せきが にしゅうかんも つづいて いる。",
+                "vi": "Cơn ho dai dẳng đã kéo dài hai tuần."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "しつこさ（しつこさ — sự dai dẳng）"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "あっさりした (thanh đạm, dứt khoát)"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "くどい (nhắc đi nhắc lại, đậm ngấy)"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "しつこい風邪 (cảm dai dẳng)"
+          }
+        ]
+      },
+      {
+        "no": "237",
+        "kana": "くどい",
+        "kanji": "-",
+        "headingMeaning": "Dài dòng, nhắc đi nhắc lại; ngấy",
+        "meaning": "Dài dòng, nhắc đi nhắc lại; (mùi vị) đậm, ngấy; (thiết kế) rườm rà, lòe loẹt",
+        "senses": [
+          {
+            "label": "① Nói hoặc viết dài dòng, lặp lại gây nhàm",
+            "note": "",
+            "examples": [
+              {
+                "ja": "同じ注意を何度もするのは**くどい**ので、今回は一度だけ伝えた。",
+                "kana": "おなじ ちゅういを なんども する のは くどい ので、こんかいは いちどだけ つたえた。",
+                "vi": "Nhắc lại cùng một lời nhắc quá nhiều lần thì dài dòng nên lần này tôi chỉ nói một lần."
+              },
+              {
+                "ja": "彼の説明は**くどくて**要点がつかみにくい。",
+                "kana": "かれの せつめいは くどくて ようてんが つかみにくい。",
+                "vi": "Cách giải thích của anh ấy dài dòng nên khó nắm được ý chính."
+              }
+            ]
+          },
+          {
+            "label": "② Đậm, ngấy, khó tiêu",
+            "note": "",
+            "examples": [
+              {
+                "ja": "こってりしたラーメンは**くどい**ので、私はあっさりしたものが好きだ。",
+                "kana": "こってり した ラーメンは くどい ので、わたしは あっさり した ものが すきだ。",
+                "vi": "Ramen béo ngậy thì ngấy nên tôi thích đồ thanh đạm hơn."
+              }
+            ]
+          },
+          {
+            "label": "③ (Trang phục, thiết kế) quá cầu kỳ, rườm rà",
+            "note": "",
+            "examples": [
+              {
+                "ja": "リボンがいくつも付いたその服は、少し**くどい**デザインだ。",
+                "kana": "リボンが いくつも ついた その ふくは、すこし くどい デザインだ。",
+                "vi": "Chiếc váy có mấy cái nơ là thiết kế hơi rườm rà."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "くどさ（くどさ — sự dài dòng, độ ngấy）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "しつこい (dai dẳng, ngấy)"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "あっさりした (thanh đạm)"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "くどくど言う (nói dài dòng lải nhải)"
+          }
+        ]
+      },
+      {
+        "no": "238",
+        "kana": "けむい",
+        "kanji": "煙い",
+        "headingMeaning": "Đầy khói, khói xộc",
+        "meaning": "Nhiều khói, khói làm cay mắt, khó chịu",
+        "senses": [
+          {
+            "label": "① Khói bay mù mịt làm khó chịu",
+            "note": "",
+            "examples": [
+              {
+                "ja": "換気をしていないので、部屋の中がタバコの煙で**けむい**。",
+                "kana": "かんきを して いない ので、へやの なかが タバコの けむりで けむい。",
+                "vi": "Vì không thông gió nên trong phòng khói thuốc mù mịt."
+              },
+              {
+                "ja": "**けむい**と思って台所を見ると、鍋の料理が焦げていた。",
+                "kana": "けむい と おもって だいどころを みると、なべの りょうりが こげて いた。",
+                "vi": "Thấy khói xộc lên, tôi nhìn vào bếp thì hoá ra món trong nồi bị cháy."
+              },
+              {
+                "ja": "焚き火の近くに立っていたら、**けむくて**目が痛くなった。",
+                "kana": "たきびの ちかくに たって いたら、けむくて めが いたく なった。",
+                "vi": "Đứng gần đống lửa trại, khói làm mắt tôi cay xè."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "煙さ（けむさ — độ khói）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "煙たい（けむたい — ngột ngạt vì khói; khó gần）"
+          },
+          {
+            "type": "関",
+            "label": "Liên quan",
+            "content": "煙（けむり — khói）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "煙い部屋 (phòng đầy khói), タバコが煙い (thuốc lá cay xộc)"
+          }
+        ]
+      },
+      {
+        "no": "239",
+        "kana": "じゃまな",
+        "kanji": "邪魔な",
+        "headingMeaning": "Cản trở, vướng víu, làm phiền",
+        "meaning": "Cản trở, vướng víu; làm phiền, quấy rầy",
+        "senses": [
+          {
+            "label": "① Vật cản trở, vướng víu",
+            "note": "",
+            "examples": [
+              {
+                "ja": "掃除するとき、廊下に置いてある大きな段ボールが**じゃま**だ。",
+                "kana": "そうじ する とき、ろうかに おいて ある おおきな ダンボールが じゃまだ。",
+                "vi": "Khi dọn dẹp, thùng các-tông lớn để ở hành lang thật vướng víu."
+              },
+              {
+                "ja": "机の上には**じゃまな**書類が山積みになっていて、仕事がしにくい。",
+                "kana": "つくえの うえには じゃまな しょるいが やまづみに なって いて、しごとが しにくい。",
+                "vi": "Trên bàn giấy tờ cản trở chất đống nên khó làm việc."
+              }
+            ]
+          },
+          {
+            "label": "② Làm phiền, quấy rầy",
+            "note": "",
+            "examples": [
+              {
+                "ja": "大事な電話の最中に**じゃま**が入らないよう、ドアの鍵をかけた。",
+                "kana": "だいじな でんわの さいちゅうに じゃまが はいらない よう、ドアの かぎを かけた。",
+                "vi": "Tôi khoá cửa để không bị làm phiền giữa cuộc điện thoại quan trọng."
+              },
+              {
+                "ja": "集中しているときに話しかけられると**じゃま**になる。",
+                "kana": "しゅうちゅう して いる ときに はなしかけられると じゃまに なる。",
+                "vi": "Đang tập trung mà bị bắt chuyện thì thật bị làm phiền."
+              }
+            ]
+          },
+          {
+            "label": "③ (名) 邪魔する — Quấy rầy",
+            "note": "",
+            "examples": [
+              {
+                "ja": "「お**邪魔**します」と言って、客は家の中に入った。",
+                "kana": "「おじゃまします」と いって、きゃくは いえの なかに はいった。",
+                "vi": "Nói \"Xin phép quấy rầy\" rồi vị khách bước vào nhà."
+              },
+              {
+                "ja": "妹は私の勉強の**邪魔を**するので、自分の部屋で勉強することにした。",
+                "kana": "いもうとは わたしの べんきょうの じゃまを する ので、じぶんの へやで べんきょう する ことに した。",
+                "vi": "Em gái cứ làm phiền việc học của tôi nên tôi quyết định học ở phòng mình."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "邪魔者（じゃまもの — kẻ cản đường）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "邪魔になる (thành vật cản), 邪魔をする (quấy rầy), お邪魔します (xin phép vào nhà)"
+          }
+        ]
+      },
+      {
+        "no": "240",
+        "kana": "うるさい",
+        "kanji": "-",
+        "headingMeaning": "Ồn ào; cằn nhằn; khó tính; rối mắt",
+        "meaning": "Ồn ào; cằn nhằn, khó tính; kén chọn; (màu sắc, tóc) rối mắt, vướng víu",
+        "senses": [
+          {
+            "label": "① Tiếng ồn lớn, khó chịu",
+            "note": "",
+            "examples": [
+              {
+                "ja": "隣の部屋の音楽が**うるさくて**、なかなか眠れない。",
+                "kana": "となりの へやの おんがくが うるさくて、なかなか ねむれない。",
+                "vi": "Tiếng nhạc phòng bên ồn quá nên tôi mãi không ngủ được."
+              },
+              {
+                "ja": "夜遅くに外で**うるさく**騒ぐのはやめましょう。",
+                "kana": "よるおそくに そとで うるさく さわぐ のは やめましょう。",
+                "vi": "Đừng có ồn ào ngoài đường vào đêm muộn."
+              }
+            ]
+          },
+          {
+            "label": "② Khắt khe, cằn nhằn nhiều",
+            "note": "",
+            "examples": [
+              {
+                "ja": "父は挨拶や言葉づかいに**うるさい**ので、友達を家に呼ぶときは緊張する。",
+                "kana": "ちちは あいさつや ことばづかいに うるさい ので、ともだちを いえに よぶ ときは きんちょう する。",
+                "vi": "Bố tôi khó tính chuyện chào hỏi, ăn nói nên mỗi lần gọi bạn về nhà tôi lại hồi hộp."
+              },
+              {
+                "ja": "先生は提出期限にとても**うるさい**。",
+                "kana": "せんせいは ていしゅつきげんに とても うるさい。",
+                "vi": "Thầy giáo rất khắt khe chuyện hạn nộp bài."
+              }
+            ]
+          },
+          {
+            "label": "③ Kén chọn, khó tính về chất lượng",
+            "note": "",
+            "examples": [
+              {
+                "ja": "彼はコーヒーの味に**うるさい**から、いい豆を選んであげた。",
+                "kana": "かれは コーヒーの あじに うるさい から、いい まめを えらんで あげた。",
+                "vi": "Anh ấy kén chất lượng cà phê nên tôi đã chọn loại hạt ngon cho anh ấy."
+              }
+            ]
+          },
+          {
+            "label": "④ (Tóc, hoa văn) rườm rà, vướng mắt",
+            "note": "",
+            "examples": [
+              {
+                "ja": "前髪が伸びて目にかかり、**うるさい**ので切りに行った。",
+                "kana": "まえがみが のびて めに かかり、うるさい ので きりに いった。",
+                "vi": "Tóc mái dài che mắt trông vướng víu nên tôi đi cắt."
+              },
+              {
+                "ja": "この模様は**うるさく**感じるので、無地のシャツを選んだ。",
+                "kana": "この もようは うるさく かんじる ので、むじの シャツを えらんだ。",
+                "vi": "Tôi thấy hoa văn này rối mắt nên chọn áo trơn."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "うるささ (độ ồn ào), 口うるさい (hay cằn nhằn)"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "静かな（しずかな — yên tĩnh）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "騒々しい（そうぞうしい — huyên náo）, やかましい (ồn ào, khó tính)"
+          }
+        ]
+      },
+      {
+        "no": "241",
+        "kana": "そうぞうしい",
+        "kanji": "騒々しい",
+        "headingMeaning": "Huyên náo, ồn ào; rối ren",
+        "meaning": "Huyên náo, ồn ào; (xã hội) rối ren, bất an",
+        "senses": [
+          {
+            "label": "① Ồn ào, huyên náo",
+            "note": "",
+            "examples": [
+              {
+                "ja": "廊下が**騒々しい**ので教室をのぞくと、生徒たちが大声で笑っていた。",
+                "kana": "ろうかが そうぞうしい ので きょうしつを のぞくと、せいとたちが おおごえで わらって いた。",
+                "vi": "Hành lang huyên náo nên tôi nhìn vào lớp thì thấy học sinh đang cười nói to."
+              },
+              {
+                "ja": "工事現場の近くは朝から**騒々しくて**、落ち着いて本が読めない。",
+                "kana": "こうじげんばの ちかくは あさから そうぞうしくて、おちついて ほんが よめない。",
+                "vi": "Gần công trường từ sáng đã ồn ào nên không thể yên tâm đọc sách."
+              }
+            ]
+          },
+          {
+            "label": "② Xã hội, tình hình rối ren",
+            "note": "",
+            "examples": [
+              {
+                "ja": "世の中が**騒々しく**なるほど、人の心もすさみやすい。",
+                "kana": "よのなかが そうぞうしく なるほど、ひとの こころも すさみやすい。",
+                "vi": "Xã hội càng rối ren thì lòng người cũng dễ trở nên bất an."
+              },
+              {
+                "ja": "最近は事件が多く、**騒々しい**世相を感じる。",
+                "kana": "さいきんは じけんが おおく、そうぞうしい せそうを かんじる。",
+                "vi": "Dạo này nhiều vụ việc nên tôi cảm nhận được thời cuộc rối ren."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "騒々しさ（そうぞうしさ — sự huyên náo）"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "静かな（しずかな — yên tĩnh）, 平穏な（へいおんな — yên ổn）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "うるさい (ồn ào), 騒がしい（さわがしい — náo động）"
+          }
+        ]
+      },
+      {
+        "no": "242",
+        "kana": "あわただしい",
+        "kanji": "慌ただしい",
+        "headingMeaning": "Bận rộn, hối hả",
+        "meaning": "Bận rộn, hối hả, gấp gáp",
+        "senses": [
+          {
+            "label": "① Bận rộn, nhiều việc dồn dập",
+            "note": "",
+            "examples": [
+              {
+                "ja": "年度末は引っ越しや異動が重なり、毎日が**慌ただしい**。",
+                "kana": "ねんどまつは ひっこしや いどうが かさなり、まいにちが あわただしい。",
+                "vi": "Cuối năm tài chính, việc chuyển nhà và thuyên chuyển dồn dập nên ngày nào cũng bận rộn."
+              },
+              {
+                "ja": "朝から来客が続き、**慌ただしい**一日だった。",
+                "kana": "あさから らいきゃくが つづき、あわただしい いちにち だった。",
+                "vi": "Từ sáng khách đến liên tục, thật là một ngày hối hả."
+              }
+            ]
+          },
+          {
+            "label": "② Hành động vội vã",
+            "note": "",
+            "examples": [
+              {
+                "ja": "寝坊して、**慌ただしく**家を飛び出した。",
+                "kana": "ねぼう して、あわただしく いえを とびだした。",
+                "vi": "Ngủ quên nên tôi vội vã lao ra khỏi nhà."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "慌ただしさ（あわただしさ — sự bận rộn）"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "ゆったりした (thong thả), 穏やかな（おだやかな — êm ả）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "慌ただしい毎日 (những ngày bận rộn)"
+          }
+        ]
+      },
+      {
+        "no": "243",
+        "kana": "そそっかしい",
+        "kanji": "-",
+        "headingMeaning": "Hấp tấp, hậu đậu",
+        "meaning": "Hấp tấp, vụng về, cẩu thả, hay quên",
+        "senses": [
+          {
+            "label": "① Hay quên, làm việc không cẩn thận",
+            "note": "",
+            "examples": [
+              {
+                "ja": "傘を持ってきたのに電車に忘れるなんて、私は本当に**そそっかしい**。",
+                "kana": "かさを もって きた のに でんしゃに わすれる なんて、わたしは ほんとうに そそっかしい。",
+                "vi": "Tôi đã mang ô đi mà lại quên trên tàu, đúng là hậu đậu thật."
+              },
+              {
+                "ja": "**そそっかしい**性格が災いして、大事な書類を何度もなくした。",
+                "kana": "そそっかしい せいかくが わざわいして、だいじな しょるいを なんども なくした。",
+                "vi": "Tính hấp tấp hại tôi, đã làm mất giấy tờ quan trọng bao nhiêu lần."
+              },
+              {
+                "ja": "左右違う靴下を履くなんて、**そそっかしい**人だ。",
+                "kana": "さゆう ちがう くつしたを はく なんて、そそっかしい ひとだ。",
+                "vi": "Đi hai chiếc tất khác nhau thế thì đúng là người hậu đậu."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "そそっかしさ (sự hấp tấp)"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "うっかりした (vô ý), 不注意な（ふちゅういな — bất cẩn）"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "慎重な（しんちょうな — thận trọng）"
+          }
+        ]
+      },
+      {
+        "no": "244",
+        "kana": "おもいがけない",
+        "kanji": "思いがけない",
+        "headingMeaning": "Bất ngờ, không ngờ tới",
+        "meaning": "Bất ngờ, ngoài dự đoán, không ngờ tới",
+        "senses": [
+          {
+            "label": "① Việc xảy ra ngoài dự đoán",
+            "note": "",
+            "examples": [
+              {
+                "ja": "旅先で**思いがけない**人と再会し、驚いた。",
+                "kana": "たびさきで おもいがけない ひとと さいかいし、おどろいた。",
+                "vi": "Ở nơi du lịch tôi bất ngờ gặp lại người quen, thật bất ngờ."
+              },
+              {
+                "ja": "彼の家を訪ねたところ、**思いがけない**もてなしを受けた。",
+                "kana": "かれの いえを たずねた ところ、おもいがけない もてなしを うけた。",
+                "vi": "Khi đến thăm nhà anh ấy, tôi được tiếp đãi nồng hậu ngoài mong đợi."
+              },
+              {
+                "ja": "**思いがけない**臨時収入が入り、家族で旅行に行くことにした。",
+                "kana": "おもいがけない りんじしゅうにゅうが はいり、かぞくで りょこうに いく ことに した。",
+                "vi": "Có khoản thu nhập bất ngờ nên gia đình tôi quyết định đi du lịch."
+              }
+            ]
+          },
+          {
+            "label": "② Dạng phó từ 思いがけず",
+            "note": "",
+            "examples": [
+              {
+                "ja": "駅で**思いがけず**昔の担任の先生を見かけた。",
+                "kana": "えきで おもいがけず むかしの たんにんの せんせいを みかけた。",
+                "vi": "Ở nhà ga tôi tình cờ nhìn thấy cô giáo chủ nhiệm cũ."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "思いがけなさ（おもいがけなさ）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "思いがけず（おもいがけず — bất ngờ, tình cờ）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "意外な（いがいな — bất ngờ）"
+          }
+        ]
+      },
+      {
+        "no": "245",
+        "kana": "なにげない",
+        "kanji": "何気ない",
+        "headingMeaning": "Vô tình, vu vơ",
+        "meaning": "Vô tình, vu vơ, không có ý gì",
+        "senses": [
+          {
+            "label": "① Lời nói, cử chỉ không cố ý",
+            "note": "",
+            "examples": [
+              {
+                "ja": "友達の**何気ない**一言に傷ついてしまった。",
+                "kana": "ともだちの なにげない ひとことに きずついて しまった。",
+                "vi": "Tôi đã bị tổn thương bởi một câu nói vu vơ của bạn."
+              },
+              {
+                "ja": "**何気ない**態度が相手を不安にさせることもある。",
+                "kana": "なにげない たいどが あいてを ふあんに させる ことも ある。",
+                "vi": "Thái độ không để ý cũng có thể làm đối phương lo lắng."
+              }
+            ]
+          },
+          {
+            "label": "② 何気なく — Vô tình, không chủ ý",
+            "note": "",
+            "examples": [
+              {
+                "ja": "**何気なく**窓の外を見たら、雪が降り始めていた。",
+                "kana": "なにげなく まどの そとを みたら、ゆきが ふりはじめて いた。",
+                "vi": "Tôi vô tình nhìn ra ngoài cửa sổ thì thấy tuyết bắt đầu rơi."
+              },
+              {
+                "ja": "彼は**何気ない**ふりをしていたが、実は相当ショックだったようだ。",
+                "kana": "かれは なにげない ふりを して いたが、じつは そうとう ショック だった ようだ。",
+                "vi": "Anh ấy tỏ ra như không có gì nhưng thực ra có vẻ bị sốc khá nặng."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "何気なさ（なにげなさ）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "何気なく (vô tình), 何気ない一言 (một câu nói vu vơ)"
+          }
+        ]
+      },
+      {
+        "no": "246",
+        "kana": "とんでもない",
+        "kanji": "-",
+        "headingMeaning": "Không tưởng nổi, quá đáng; đừng nói thế",
+        "meaning": "Quá đáng, không thể tin nổi; (lời đáp) đừng nói thế, không có gì đâu; chuyện nghiêm trọng",
+        "senses": [
+          {
+            "label": "① Quá đáng, không tưởng tượng nổi",
+            "note": "",
+            "examples": [
+              {
+                "ja": "たった一杯のコーヒーが2,000円！**とんでもない**値段だ。",
+                "kana": "たった いっぱいの コーヒーが にせんえん！とんでもない ねだんだ。",
+                "vi": "Một ly cà phê mà hai nghìn yên! Giá cắt cổ không tưởng!"
+              },
+              {
+                "ja": "**とんでもない**事態になってしまった。大事なデータがすべて消えた。",
+                "kana": "とんでもない じたいに なって しまった。だいじな データが すべて きえた。",
+                "vi": "Hoá ra thành chuyện nghiêm trọng rồi. Toàn bộ dữ liệu quan trọng đã mất."
+              }
+            ]
+          },
+          {
+            "label": "② Khiêm tốn, phủ nhận lời khen hay cảm ơn",
+            "note": "",
+            "examples": [
+              {
+                "ja": "わざわざ来てくれてありがとう」「**とんでもない**。こちらこそお世話になりました。",
+                "kana": "「わざわざ きて くれて ありがとう」「とんでもない。こちらこそ おせわに なりました」",
+                "vi": "\"Cảm ơn anh đã đến tận đây.\" \"Đừng nói thế, chính tôi mới là người được giúp đỡ.\""
+              },
+              {
+                "ja": "お礼だなんて**とんでもない**です。私がすべきことをしただけです。",
+                "kana": "おれい だ なんて とんでもない です。わたしが すべき ことを した だけ です。",
+                "vi": "Ông đừng nói chuyện cảm ơn, tôi chỉ làm việc mình nên làm."
+              }
+            ]
+          },
+          {
+            "label": "③ Phản bác mạnh mẽ",
+            "note": "",
+            "examples": [
+              {
+                "ja": "あの人は有名な教授でしょう？」「**とんでもない**、ただの話し好きのおじさんですよ。",
+                "kana": "あの ひとは ゆうめいな きょうじゅ でしょ？「とんでもない、ただの はなしずきの おじさん ですよ」",
+                "vi": "\"Ông ấy là giáo sư nổi tiếng phải không?\" \"Đâu có, chỉ là một bác thích nói chuyện thôi.\""
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "とんでもないことになる (thành chuyện nghiêm trọng), とんでもありません (không có gì đâu)"
+          },
+          {
+            "type": "注意",
+            "label": "注意",
+            "content": "Thường dùng trong văn nói."
+          }
+        ]
+      },
+      {
+        "no": "247",
+        "kana": "くだらない",
+        "kanji": "-",
+        "headingMeaning": "Vô bổ, nhảm nhí",
+        "meaning": "Vô bổ, nhảm nhí, tầm thường, không có giá trị",
+        "senses": [
+          {
+            "label": "① Không có giá trị, nhảm nhí",
+            "note": "",
+            "examples": [
+              {
+                "ja": "休みの日は**くだらない**動画を見て一日を過ごしてしまう。",
+                "kana": "やすみの ひは くだらない どうがを みて いちにちを すごして しまう。",
+                "vi": "Ngày nghỉ tôi lại xem mấy video nhảm nhí hết cả ngày."
+              },
+              {
+                "ja": "**くだらない**ことで友達と笑い合う時間も、実は大事なのかもしれない。",
+                "kana": "くだらない こと で ともだちと わらいあう じかんも、じつは だいじ なのかもしれない。",
+                "vi": "Thời gian cùng bạn bè cười đùa vì những chuyện vô bổ có lẽ cũng quan trọng thật."
+              }
+            ]
+          },
+          {
+            "label": "② Chê trách lời nói",
+            "note": "",
+            "examples": [
+              {
+                "ja": "**くだらない**文句ばかり言っていないで、早く仕事を進めなさい。",
+                "kana": "くだらない もんく ばかり いって いないで、はやく しごとを すすめなさい。",
+                "vi": "Đừng có lải nhải mấy lời vô nghĩa nữa, mau làm việc đi."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "くだらなさ (sự vô bổ)"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "ばかばかしい (nực cười), つまらない (nhàm chán)"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "価値のある（かちの ある — có giá trị）"
+          }
+        ]
+      },
+      {
+        "no": "248",
+        "kana": "ばかばかしい",
+        "kanji": "-",
+        "headingMeaning": "Nực cười, ngớ ngẩn, vô lý",
+        "meaning": "Nực cười, lố bịch, ngớ ngẩn, vô lý",
+        "senses": [
+          {
+            "label": "① Buồn cười, lố bịch",
+            "note": "",
+            "examples": [
+              {
+                "ja": "この番組は**ばかばかしい**けれど、つい最後まで見てしまう。",
+                "kana": "この ばんぐみは ばかばかしい けれど、つい さいごまで みて しまう。",
+                "vi": "Chương trình này thật ngớ ngẩn nhưng tôi cứ xem hết."
+              }
+            ]
+          },
+          {
+            "label": "② Không đáng tin, vô lý",
+            "note": "",
+            "examples": [
+              {
+                "ja": "耳から覚えると一年でペラペラになれるよ」「**ばかばかしい**。そんな方法があるわけがない。",
+                "kana": "みみから おぼえると いちねんで ペラペラに なれる よ「ばかばかしい。そんな ほうほうが ある わけが ない」",
+                "vi": "\"Nghe một năm là nói trôi chảy ngay đấy.\" \"Vô lý hết sức, làm gì có cách đó.\""
+              }
+            ]
+          },
+          {
+            "label": "③ Vô nghĩa, không đáng làm",
+            "note": "",
+            "examples": [
+              {
+                "ja": "時給がこんなに安いのに一生懸命働くなんて、**ばかばかしい**。",
+                "kana": "じきゅうが こんなに やすい のに いっしょうけんめい はたらく なんて、ばかばかしい。",
+                "vi": "Lương giờ rẻ thế này mà làm việc cật lực thì thật vô nghĩa."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "ばかばかしさ"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "くだらない (vô bổ)"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "ばかばかしい話 (câu chuyện ngớ ngẩn)"
+          },
+          {
+            "type": "注意",
+            "label": "注意",
+            "content": "Không dùng để nói trực tiếp về con người."
+          }
+        ]
+      },
+      {
+        "no": "249",
+        "kana": "でたらめな",
+        "kanji": "-",
+        "headingMeaning": "Bừa bãi, linh tinh, vô căn cứ",
+        "meaning": "Bừa bãi, linh tinh, bịa đặt, vô căn cứ",
+        "senses": [
+          {
+            "label": "① Không có căn cứ, bịa đặt",
+            "note": "",
+            "examples": [
+              {
+                "ja": "ネットの**でたらめな**情報に惑わされないようにしよう。",
+                "kana": "ネットの でたらめな じょうほうに まどわされない ように しよう。",
+                "vi": "Hãy cố gắng không bị lừa bởi thông tin vô căn cứ trên mạng."
+              },
+              {
+                "ja": "彼の話はいつも**でたらめ**で、何を信じていいかわからない。",
+                "kana": "かれの はなしは いつも でたらめで、なにを しんじて いいか わからない。",
+                "vi": "Câu chuyện của anh ta lúc nào cũng linh tinh, chẳng biết tin gì."
+              }
+            ]
+          },
+          {
+            "label": "② Làm bừa, đoán mò",
+            "note": "",
+            "examples": [
+              {
+                "ja": "分からない問題は、**でたらめに**答えを書いても点にならない。",
+                "kana": "わからない もんだい は、でたらめに こたえを かいても てんに ならない。",
+                "vi": "Gặp bài không biết mà viết đáp án bừa cũng không có điểm."
+              },
+              {
+                "ja": "テストで**でたらめに**選んだ答えが、たまたま合っていた。",
+                "kana": "テストで でたらめに えらんだ こたえが、たまたま あって いた。",
+                "vi": "Đáp án tôi chọn bừa trong bài kiểm tra lại tình cờ đúng."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "でたらめさ"
+          },
+          {
+            "type": "名",
+            "label": "Danh từ",
+            "content": "でたらめ (chuyện bịa; sự bừa bãi)"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "いい加減な（いいかげんな — qua loa, cẩu thả）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "でたらめを言う (nói bừa)"
+          }
+        ]
+      },
+      {
+        "no": "250",
+        "kana": "だらしない",
+        "kanji": "-",
+        "headingMeaning": "Lôi thôi, luộm thuộm, lười biếng",
+        "meaning": "Lôi thôi, luộm thuộm, sinh hoạt không nghiêm chỉnh",
+        "senses": [
+          {
+            "label": "① Ăn mặc, tư thế lôi thôi",
+            "note": "",
+            "examples": [
+              {
+                "ja": "いくら暑いからって、そんな**だらしない**格好で外出してはいけない。",
+                "kana": "いくら あつい からって、そんな だらしない かっこうで がいしゅつ しては いけない。",
+                "vi": "Dù nóng đến đâu cũng không được ăn mặc lôi thôi như thế ra ngoài."
+              },
+              {
+                "ja": "彼はネクタイをゆるめ、シャツの裾を出した**だらしない**姿で店に現れた。",
+                "kana": "かれは ネクタイを ゆるめ、シャツの すそを だした だらしない すがたで みせに あらわれた。",
+                "vi": "Anh ta nới lỏng cà vạt, áo sơ mi buông ngoài, xuất hiện ở cửa hàng với dáng vẻ lôi thôi."
+              }
+            ]
+          },
+          {
+            "label": "② Sinh hoạt không nghiêm chỉnh, lười biếng",
+            "note": "",
+            "examples": [
+              {
+                "ja": "一人暮らしを始めてから、**だらしない**生活が続いている。",
+                "kana": "ひとりぐらしを はじめてから、だらしない せいかつが つづいて いる。",
+                "vi": "Từ khi bắt đầu sống một mình, sinh hoạt của tôi cứ luộm thuộm mãi."
+              },
+              {
+                "ja": "部屋が散らかったままでは**だらしない**から、週末に掃除をしよう。",
+                "kana": "へやが ちらかった ままでは だらしない から、しゅうまつに そうじを しよう。",
+                "vi": "Phòng cứ bừa bộn thế thì lôi thôi lắm, cuối tuần dọn dẹp vậy."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "だらしなさ"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "きちんとした (ngăn nắp, nghiêm chỉnh), きちょうめんな (tỉ mỉ, cẩn thận)"
+          }
+        ]
+      },
+      {
+        "no": "251",
+        "kana": "ずうずうしい",
+        "kanji": "-",
+        "headingMeaning": "Trơ trẽn, mặt dày",
+        "meaning": "Trơ trẽn, mặt dày, không biết xấu hổ",
+        "senses": [
+          {
+            "label": "① Làm điều vô liêm sỉ",
+            "note": "",
+            "examples": [
+              {
+                "ja": "人の物を勝手に使っておいて、お礼も言わないなんて**ずうずうしい**。",
+                "kana": "ひとの もの を かってに つかって おいて、おれいも いわない なんて、ずうずうしい。",
+                "vi": "Tự tiện dùng đồ người khác mà không cảm ơn thì thật trơ trẽn."
+              },
+              {
+                "ja": "**ずうずうしく**も、借りたお金を返さずにまた借りに来た。",
+                "kana": "ずうずうしくも、かりた おかねを かえさずに また かりに きた。",
+                "vi": "Thật mặt dày, chưa trả tiền đã vay lại còn đến vay tiếp."
+              }
+            ]
+          },
+          {
+            "label": "② Chen ngang, không biết ngại",
+            "note": "",
+            "examples": [
+              {
+                "ja": "列の前に**ずうずうしく**割り込んでくる人がいて、周りが迷惑していた。",
+                "kana": "れつの まえに ずうずうしく わりこんで くる ひとが いて、まわりが めいわく して いた。",
+                "vi": "Có người trơ trẽn chen lên đầu hàng khiến mọi người xung quanh khó chịu."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "ずうずうしさ"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "あつかましい (trơ tráo), 図々しい（ずうずうしい — trơ trẽn）"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "遠慮がちな（えんりょがちな — hay ngại ngùng）"
+          }
+        ]
+      },
+      {
+        "no": "252",
+        "kana": "ずるい",
+        "kanji": "-",
+        "headingMeaning": "Gian xảo, khôn lỏi",
+        "meaning": "Gian xảo, xảo trá; khôn lỏi, chỉ biết mình; không công bằng",
+        "senses": [
+          {
+            "label": "① Gian lận, không công bằng",
+            "note": "",
+            "examples": [
+              {
+                "ja": "テストでカンニングをするなんて、**ずるい**ことをしたものだ。",
+                "kana": "テストで カンニングを する なんて、ずるい ことを した ものだ。",
+                "vi": "Gian lận trong bài kiểm tra đúng là hành vi gian xảo."
+              },
+              {
+                "ja": "自分だけ楽をして、面倒な仕事は人に押し付けるのは**ずるい**。",
+                "kana": "じぶん だけ らくを して、めんどうな しごとは ひとに おしつける のは ずるい。",
+                "vi": "Chỉ mình nhàn còn việc khó đùn cho người khác là khôn lỏi."
+              }
+            ]
+          },
+          {
+            "label": "② Trẻ con dùng khi thấy bất công",
+            "note": "",
+            "examples": [
+              {
+                "ja": "お兄ちゃんだけ先にケーキを食べたなんて、**ずるい**！",
+                "kana": "おにいちゃん だけ さきに ケーキを たべた なんて、ずるい！",
+                "vi": "Anh trai ăn bánh trước một mình, thật là gian!"
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "ずるさ"
+          },
+          {
+            "type": "関",
+            "label": "Liên quan",
+            "content": "卑怯な（ひきょうな — hèn nhát, bỉ ổi）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "不公平な（ふこうへいな — bất công）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "ずるいことをする (làm chuyện gian)"
+          }
+        ]
+      },
+      {
+        "no": "253",
+        "kana": "にくらしい",
+        "kanji": "憎らしい",
+        "headingMeaning": "Đáng ghét, đáng ghen tị",
+        "meaning": "Đáng ghét, khó chịu; đáng ghen tị vì giỏi hơn",
+        "senses": [
+          {
+            "label": "① Đáng ghét, khó chịu",
+            "note": "",
+            "examples": [
+              {
+                "ja": "約束をすっぽかしたのに平気で笑っている彼が**憎らしい**。",
+                "kana": "やくそくを すっぽかした のに へいきで わらって いる かれが にくらしい。",
+                "vi": "Anh ta bỏ mặc lời hẹn mà vẫn cười tỉnh bơ, thật đáng ghét."
+              },
+              {
+                "ja": "わが子はかわいいが、反抗ばかりされると**憎らしく**なることもある。",
+                "kana": "わがこは かわいいが、はんこう ばかり されると にくらしく なる ことも ある。",
+                "vi": "Con mình thì thương, nhưng cứ bị chống đối thì đôi khi cũng thấy ghét."
+              }
+            ]
+          },
+          {
+            "label": "② Đáng ghen tị vì giỏi hơn",
+            "note": "",
+            "examples": [
+              {
+                "ja": "彼女は**憎らしい**ほど仕事ができる。",
+                "kana": "かのじょは にくらしい ほど しごとが できる。",
+                "vi": "Cô ấy giỏi việc đến mức khiến người ta phải ghen tị."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "憎らしさ"
+          },
+          {
+            "type": "関",
+            "label": "Liên quan",
+            "content": "憎い（にくい — đáng ghét）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "うらやましい (đáng ghen tị)"
+          }
+        ]
+      },
+      {
+        "no": "254",
+        "kana": "にくい",
+        "kanji": "憎い",
+        "headingMeaning": "Đáng ghét, đáng căm thù",
+        "meaning": "Đáng ghét, đáng căm thù",
+        "senses": [
+          {
+            "label": "① Căm ghét, thù hận",
+            "note": "",
+            "examples": [
+              {
+                "ja": "家族を傷つけた相手が**憎くて**たまらない。",
+                "kana": "かぞくを きずつけた あいてが にくくて たまらない。",
+                "vi": "Tôi căm ghét kẻ đã làm tổn thương gia đình mình đến không chịu nổi."
+              },
+              {
+                "ja": "罪を犯した人を**憎む**気持ちはわかるが、復讐はすべきではない。",
+                "kana": "つみを おかした ひとを にくむ きもちは わかるが、ふくしゅうは すべきでは ない。",
+                "vi": "Tôi hiểu cảm giác căm ghét kẻ phạm tội, nhưng không nên trả thù."
+              }
+            ]
+          },
+          {
+            "label": "② (Thân mật) Đáng ghét kiểu bất lực",
+            "note": "",
+            "examples": [
+              {
+                "ja": "**憎い**奴だ。また先を越された。",
+                "kana": "にくい やつだ。また さきを こされた。",
+                "vi": "Tên đáng ghét, lại bị hắn nhanh chân trước."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "憎さ"
+          },
+          {
+            "type": "動",
+            "label": "Động từ",
+            "content": "憎む（にくむ — căm ghét）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "恨む（うらむ — oán hận）"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "愛する（あいする — yêu）"
+          }
+        ]
+      },
+      {
+        "no": "255",
+        "kana": "けわしい",
+        "kanji": "険しい",
+        "headingMeaning": "Dốc đứng, hiểm trở; nghiêm khắc",
+        "meaning": "Dốc đứng, hiểm trở; (vẻ mặt, giọng nói) nghiêm khắc, dữ dằn; (tương lai) gian nan",
+        "senses": [
+          {
+            "label": "① Địa hình dốc, hiểm trở",
+            "note": "",
+            "examples": [
+              {
+                "ja": "**険しい**山道を三時間も歩き続けた。",
+                "kana": "けわしい やまみちを さんじかんも あるきつづけた。",
+                "vi": "Chúng tôi đi bộ suốt ba tiếng trên con đường núi hiểm trở."
+              },
+              {
+                "ja": "この崖は**険しくて**、子どもだけで登るのは危ない。",
+                "kana": "この がけは けわしくて、こども だけ で のぼる のは あぶない。",
+                "vi": "Vách đá này dốc hiểm, trẻ con leo một mình rất nguy hiểm."
+              }
+            ]
+          },
+          {
+            "label": "② Vẻ mặt, giọng nói nghiêm khắc",
+            "note": "",
+            "examples": [
+              {
+                "ja": "失敗を報告すると、部長は**険しい**表情になった。",
+                "kana": "しっぱいを ほうこく すると、ぶちょうは けわしい ひょうじょうに なった。",
+                "vi": "Khi tôi báo cáo thất bại, trưởng phòng sa sầm nét mặt."
+              },
+              {
+                "ja": "父は**険しい**声で、門限を守るよう言った。",
+                "kana": "ちちは けわしい こえで、もんげんを まもる よう いった。",
+                "vi": "Bố nghiêm giọng bảo tôi phải về đúng giờ."
+              }
+            ]
+          },
+          {
+            "label": "③ Tương lai, tình hình gian nan",
+            "note": "",
+            "examples": [
+              {
+                "ja": "この不況では、新卒の就職も**険しい**道のりだ。",
+                "kana": "この ふきょうでは、しんそつの しゅうしょくも けわしい みちのりだ。",
+                "vi": "Trong thời suy thoái này, việc làm của sinh viên mới ra trường cũng là con đường gian nan."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "険しさ"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "なだらかな (thoai thoải), 緩やかな（ゆるやかな — thoải）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "厳しい（きびしい — nghiêm khắc）, 急な（きゅうな — dốc）"
+          }
+        ]
+      },
+      {
+        "no": "256",
+        "kana": "つらい",
+        "kanji": "辛い",
+        "headingMeaning": "Đau khổ, vất vả; cay nghiệt",
+        "meaning": "Đau khổ, khó khăn, vất vả; (đối xử) lạnh nhạt, cay nghiệt",
+        "senses": [
+          {
+            "label": "① Đau đớn về tinh thần hoặc thể xác",
+            "note": "",
+            "examples": [
+              {
+                "ja": "大切な人を失った悲しみは、時間がたっても**つらい**。",
+                "kana": "たいせつな ひとを うしなった かなしみは、じかんが たっても つらい。",
+                "vi": "Nỗi đau mất người thân dù thời gian trôi qua vẫn khó nguôi."
+              },
+              {
+                "ja": "毎日残業続きで、体が**つらい**。",
+                "kana": "まいにち ざんぎょうづくめで、からだが つらい。",
+                "vi": "Ngày nào cũng tăng ca, cơ thể tôi mệt mỏi khó chịu."
+              }
+            ]
+          },
+          {
+            "label": "② Hoàn cảnh khó khăn, gian khổ",
+            "note": "",
+            "examples": [
+              {
+                "ja": "慣れない土地での一人暮らしは**つらかった**が、いい経験になった。",
+                "kana": "なれない とちでの ひとりぐらしは つらかったが、いい けいけんに なった。",
+                "vi": "Sống một mình ở vùng đất lạ thật vất vả nhưng đã thành trải nghiệm tốt."
+              },
+              {
+                "ja": "どんなに**つらくても**、最後まであきらめないつもりだ。",
+                "kana": "どんなに つらくても、さいごまで あきらめない つもりだ。",
+                "vi": "Dù có khổ đến đâu, tôi cũng định không bỏ cuộc đến cùng."
+              }
+            ]
+          },
+          {
+            "label": "③ Đối xử cay nghiệt, lạnh lùng",
+            "note": "",
+            "examples": [
+              {
+                "ja": "イライラしていたとはいえ、子どもに**つらく**当たりすぎた。",
+                "kana": "イライラ して いた とはいえ、こどもに つらく あたりすぎた。",
+                "vi": "Dù đang bực bội, tôi cũng đã đối xử với con quá cay nghiệt."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "辛さ"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "苦しい（くるしい — đau khổ）, きつい (nặng nề, khắc nghiệt)"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "楽な（らくな — nhẹ nhàng）"
+          }
+        ]
+      },
+      {
+        "no": "257",
+        "kana": "きつい",
+        "kanji": "-",
+        "headingMeaning": "Chật, chặt; vất vả; nghiêm khắc; nồng",
+        "meaning": "Chật, bó sát; buộc chặt; vất vả, khó khăn; nghiêm khắc; (mùi, vị, lời nói) nồng, gắt",
+        "senses": [
+          {
+            "label": "① Chật, bó sát",
+            "note": "",
+            "examples": [
+              {
+                "ja": "久しぶりに履いたスカートが**きつく**て、座りにくい。",
+                "kana": "ひさしぶりに はいた スカートが きつくて、すわりにくい。",
+                "vi": "Chiếc váy lâu ngày mới mặc chật quá, khó ngồi."
+              },
+              {
+                "ja": "この靴は幅が**きつい**ので、長時間歩くと痛くなる。",
+                "kana": "この くつは はばが きつい ので、ちょうじかん あるくと いたく なる。",
+                "vi": "Đôi giày này bề ngang chật nên đi lâu sẽ đau."
+              }
+            ]
+          },
+          {
+            "label": "② Buộc chặt",
+            "note": "",
+            "examples": [
+              {
+                "ja": "荷物が崩れないように、ひもを**きつく**結んだ。",
+                "kana": "にもつが くずれない ように、ひもを きつく むすんだ。",
+                "vi": "Tôi buộc dây thật chặt để hành lý không bị đổ."
+              }
+            ]
+          },
+          {
+            "label": "③ Công việc, lịch trình vất vả",
+            "note": "",
+            "examples": [
+              {
+                "ja": "この一週間は**きつい**スケジュールで、休む暇もなかった。",
+                "kana": "この いっしゅうかんは きつい スケジュールで、やすむ ひまも なかった。",
+                "vi": "Tuần này lịch trình dày đặc, không có thời gian nghỉ."
+              },
+              {
+                "ja": "慣れない肉体労働は想像以上に**きつかった**。",
+                "kana": "なれない にくたいろうどうは そうぞういじょうに きつかった。",
+                "vi": "Lao động chân tay không quen vất vả hơn tưởng tượng."
+              }
+            ]
+          },
+          {
+            "label": "④ Nghiêm khắc",
+            "note": "",
+            "examples": [
+              {
+                "ja": "先生は提出物の期限に**きつい**。",
+                "kana": "せんせいは ていしゅつぶつの きげんに きつい。",
+                "vi": "Thầy giáo nghiêm khắc về hạn nộp bài."
+              },
+              {
+                "ja": "この学校は校則が**きつい**ことで有名だ。",
+                "kana": "この がっこうは こうそくが きつい ことで ゆうめいだ。",
+                "vi": "Ngôi trường này nổi tiếng vì nội quy nghiêm khắc."
+              }
+            ]
+          },
+          {
+            "label": "⑤ (Mùi, vị, lời nói) nồng, gắt",
+            "note": "",
+            "examples": [
+              {
+                "ja": "この酒は**きつい**から、少しずつ飲んだ方がいい。",
+                "kana": "この さけは きつい から、すこしずつ のんだ ほうが いい。",
+                "vi": "Rượu này nồng nên uống từng chút một thì hơn."
+              },
+              {
+                "ja": "彼女の冗談は**きつい**が、どこか温かみがある。",
+                "kana": "かのじょの じょうだんは きついが、どこか あたたかみが ある。",
+                "vi": "Lời đùa của cô ấy hơi gắt nhưng vẫn có chút ấm áp."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "きつさ"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "緩い（ゆるい — lỏng, chùng）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "厳しい（きびしい — nghiêm khắc）, 辛い（つらい — cay nghiệt）"
+          }
+        ]
+      },
+      {
+        "no": "258",
+        "kana": "ゆるい",
+        "kanji": "緩い",
+        "headingMeaning": "Lỏng, chùng; chậm, thoai thoải",
+        "meaning": "Lỏng, chùng; chậm, thong thả; (đường cong) thoai thoải",
+        "senses": [
+          {
+            "label": "① Lỏng, không chặt",
+            "note": "",
+            "examples": [
+              {
+                "ja": "やせたので、お気に入りの指輪が**ゆるく**なった。",
+                "kana": "やせた ので、おきにいりの ゆびわが ゆるく なった。",
+                "vi": "Vì gầy đi nên chiếc nhẫn yêu thích của tôi trở nên lỏng."
+              },
+              {
+                "ja": "靴のひもが**ゆるい**と、歩いているうちにほどけてしまう。",
+                "kana": "くつの ひもが ゆるい と、あるいて いる うちに ほどけて しまう。",
+                "vi": "Dây giày lỏng thì đang đi sẽ tuột ra."
+              }
+            ]
+          },
+          {
+            "label": "② Chậm, thong thả",
+            "note": "",
+            "examples": [
+              {
+                "ja": "この道は交通量が少なく、**ゆるい**ペースで走れる。",
+                "kana": "この みちは こうつうりょうが すくなく、ゆるい ペースで はしれる。",
+                "vi": "Con đường này ít xe nên có thể chạy với tốc độ thong thả."
+              }
+            ]
+          },
+          {
+            "label": "③ Đường cong thoai thoải",
+            "note": "",
+            "examples": [
+              {
+                "ja": "山道をしばらく行くと、**ゆるい**カーブが現れた。",
+                "kana": "やまみちを しばらく いくと、ゆるい カーブが あらわれた。",
+                "vi": "Đi một đoạn đường núi thì xuất hiện một khúc cua thoai thoải."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "緩さ"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "きつい (chật, chặt), 急な（きゅうな — dốc）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "緩やかな（ゆるやかな — thoai thoải, nhẹ nhàng）"
+          }
+        ]
+      },
+      {
+        "no": "259",
+        "kana": "にぶい",
+        "kanji": "鈍い",
+        "headingMeaning": "Cùn, mờ; chậm chạp; ế ẩm",
+        "meaning": "Cùn, không sắc; chậm chạp, kém nhạy; (ánh sáng) mờ đục; (kinh doanh) ế ẩm",
+        "senses": [
+          {
+            "label": "① Cùn, không sắc",
+            "note": "",
+            "examples": [
+              {
+                "ja": "この包丁は**にぶく**て、トマトがうまく切れない。",
+                "kana": "この ほうちょうは にぶくて、トマトが うまく きれない。",
+                "vi": "Con dao này cùn nên không cắt cà chua ngon được."
+              }
+            ]
+          },
+          {
+            "label": "② Chậm chạp, phản ứng kém",
+            "note": "",
+            "examples": [
+              {
+                "ja": "寝不足で、今日は頭の回転が**にぶい**。",
+                "kana": "ねぶそくで、きょうは あたまの かいてんが にぶい。",
+                "vi": "Thiếu ngủ nên hôm nay đầu óc tôi chậm chạp."
+              },
+              {
+                "ja": "彼は運動神経が**にぶい**わけではないが、練習不足だ。",
+                "kana": "かれは うんどうしんけいが にぶい わけでは ないが、れんしゅうぶそくだ。",
+                "vi": "Anh ấy không phải kém nhanh nhạy mà là luyện tập chưa đủ."
+              }
+            ]
+          },
+          {
+            "label": "③ Đau âm ỉ, không rõ rệt",
+            "note": "",
+            "examples": [
+              {
+                "ja": "腰に**にぶい**痛みが続いている。",
+                "kana": "こしに にぶい いたみが つづいて いる。",
+                "vi": "Tôi bị đau âm ỉ ở lưng mãi."
+              }
+            ]
+          },
+          {
+            "label": "④ Ánh sáng mờ, không lấp lánh",
+            "note": "",
+            "examples": [
+              {
+                "ja": "曇りの日は、古い銀の食器が**にぶく**見える。",
+                "kana": "くもりの ひは、ふるい ぎんの しょっきが にぶく みえる。",
+                "vi": "Vào ngày âm u, bộ đồ ăn bằng bạc cũ trông mờ xỉn."
+              }
+            ]
+          },
+          {
+            "label": "⑤ Kinh doanh ế ẩm",
+            "note": "",
+            "examples": [
+              {
+                "ja": "雨が続いて、商店街の客足が**にぶい**。",
+                "kana": "あめが つづいて、しょうてんがいの きゃくあしが にぶい。",
+                "vi": "Mưa kéo dài nên phố buôn bán vắng khách."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "鈍さ"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "鋭い（するどい — sắc bén, nhạy）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "のろい (chậm chạp)"
+          }
+        ]
+      },
+      {
+        "no": "260",
+        "kana": "するどい",
+        "kanji": "鋭い",
+        "headingMeaning": "Sắc bén, nhọn; nhạy bén",
+        "meaning": "Sắc bén, nhọn; (giác quan, nhận xét) nhạy bén; (ánh mắt) sắc lạnh; (cơn đau) nhói",
+        "senses": [
+          {
+            "label": "① Vật nhọn, sắc",
+            "note": "",
+            "examples": [
+              {
+                "ja": "**鋭い**とげが指に刺さって、血が出た。",
+                "kana": "するどい とげが ゆびに ささって、ちが でた。",
+                "vi": "Gai nhọn đâm vào tay làm chảy máu."
+              },
+              {
+                "ja": "このナイフは**鋭く**て、紙がするすると切れる。",
+                "kana": "この ナイフは するどくて、かみが するすると きれる。",
+                "vi": "Con dao này sắc đến mức cắt giấy ngọt như bơ."
+              }
+            ]
+          },
+          {
+            "label": "② Giác quan, nhận xét nhạy bén",
+            "note": "",
+            "examples": [
+              {
+                "ja": "彼は**鋭い**観察力で、相手の小さな変化に気づく。",
+                "kana": "かれは するどい かんさつりょくで、あいての ちいさな へんかに きづく。",
+                "vi": "Anh ấy với khả năng quan sát nhạy bén nhận ra thay đổi nhỏ của đối phương."
+              },
+              {
+                "ja": "彼女の**鋭い**指摘に、思わず黙ってしまった。",
+                "kana": "かのじょの するどい してきに、おもわず だまって しまった。",
+                "vi": "Trước lời chỉ ra sắc sảo của cô ấy, tôi bất giác im lặng."
+              }
+            ]
+          },
+          {
+            "label": "③ Đau nhói",
+            "note": "",
+            "examples": [
+              {
+                "ja": "胸に**鋭い**痛みを感じて、病院へ行った。",
+                "kana": "むねに するどい いたみを かんじて、びょういんへ いった。",
+                "vi": "Tôi cảm thấy đau nhói ở ngực nên đã đi bệnh viện."
+              }
+            ]
+          },
+          {
+            "label": "④ Ánh mắt sắc lạnh",
+            "note": "",
+            "examples": [
+              {
+                "ja": "先生は**鋭い**目で私を見て、何も言わなかった。",
+                "kana": "せんせいは するどい めで わたしを みて、なにも いわなかった。",
+                "vi": "Thầy nhìn tôi bằng ánh mắt sắc lạnh mà không nói gì."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "鋭さ"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "鈍い（にぶい — cùn, chậm）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "敏感な（びんかんな — nhạy cảm）"
+          }
+        ]
+      },
+      {
+        "no": "261",
+        "kana": "あらい",
+        "kanji": "荒い／粗い",
+        "headingMeaning": "Dữ dội, thô bạo; thô, hạt to",
+        "meaning": "(荒い) dữ dội, thô bạo, hoang dã; (粗い) thô, hạt to, không mịn",
+        "senses": [
+          {
+            "label": "① Tính khí, hành vi thô bạo",
+            "note": "",
+            "examples": [
+              {
+                "ja": "彼は怒ると言葉が**荒く**なる。",
+                "kana": "かれは おこると ことばが あらく なる。",
+                "vi": "Anh ấy lúc giận thì lời lẽ trở nên thô bạo."
+              },
+              {
+                "ja": "運転が**荒い**タクシーに乗って、怖かった。",
+                "kana": "うんてんが あらい タクシーに のって、こわかった。",
+                "vi": "Tôi đi taxi mà tài xế lái ẩu, thật đáng sợ."
+              }
+            ]
+          },
+          {
+            "label": "② Sóng gió, thiên nhiên dữ dội",
+            "note": "",
+            "examples": [
+              {
+                "ja": "台風の影響で、海は波が**荒い**。",
+                "kana": "たいふうの えいきょうで、うみは なみが あらい。",
+                "vi": "Do ảnh hưởng bão, biển động dữ dội."
+              },
+              {
+                "ja": "冬の日本海は**荒い**波が打ち寄せる。",
+                "kana": "ふゆの にほんかいは あらい なみが うちよせる。",
+                "vi": "Biển Nhật Bản mùa đông sóng vỗ dữ dội."
+              }
+            ]
+          },
+          {
+            "label": "③ Hô hấp mạnh, gấp",
+            "note": "",
+            "examples": [
+              {
+                "ja": "走った後、しばらく呼吸が**荒かった**。",
+                "kana": "はしった あと、しばらく こきゅうが あらかった。",
+                "vi": "Sau khi chạy, hơi thở tôi dồn dập một lúc."
+              }
+            ]
+          },
+          {
+            "label": "④ (粗い) Thô, hạt to",
+            "note": "",
+            "examples": [
+              {
+                "ja": "このセーターは編み目が**粗い**ので、暖かくない。",
+                "kana": "この セーターは あみめが あらい ので、あたたかくない。",
+                "vi": "Chiếc áo len này mũi đan thưa nên không ấm."
+              },
+              {
+                "ja": "**粗い**砂で作ったコンクリートは強度が低い。",
+                "kana": "あらい すなで つくった コンクリートは きょうどが ひくい。",
+                "vi": "Bê tông làm từ cát hạt to có độ bền thấp."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "穏やかな（おだやかな — êm ả）, 細かい（こまかい — mịn, nhỏ）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "激しい（はげしい — dữ dội）, 荒っぽい（あらっぽい — thô lỗ）"
+          }
+        ]
+      },
+      {
+        "no": "262",
+        "kana": "ごういんな",
+        "kanji": "強引な",
+        "headingMeaning": "Cưỡng ép, ngang ngược",
+        "meaning": "Cưỡng ép, ngang ngược, làm bất chấp ý người khác",
+        "senses": [
+          {
+            "label": "① Làm bất chấp ý người khác",
+            "note": "",
+            "examples": [
+              {
+                "ja": "反対意見を無視して、**強引に**話を進めた。",
+                "kana": "はんたい いけんを むしして、ごういんに はなしを すすめた。",
+                "vi": "Bỏ qua ý kiến phản đối, anh ta cưỡng ép đẩy câu chuyện đi tiếp."
+              },
+              {
+                "ja": "**強引な**やり方は、一時的に成功しても長くは続かない。",
+                "kana": "ごういんな やりかたは、いちじてきに せいこう して も ながくは つづかない。",
+                "vi": "Cách làm ngang ngược dù thành công tạm thời cũng không kéo dài."
+              }
+            ]
+          },
+          {
+            "label": "② Thuyết phục, ép buộc mạnh",
+            "note": "",
+            "examples": [
+              {
+                "ja": "**強引に**誘われて、断りきれずに飲み会に参加した。",
+                "kana": "ごういんに さそわれて、ことわりきれずに のみかいに さんか した。",
+                "vi": "Bị rủ rê ép buộc, tôi không từ chối được nên đã đi dự tiệc."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "強引さ"
+          },
+          {
+            "type": "関",
+            "label": "Liên quan",
+            "content": "無理やり（むりやり — gượng ép）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "押しの強い（おしのつよい — mạnh mẽ, áp đảo）"
+          }
+        ]
+      },
+      {
+        "no": "263",
+        "kana": "かってな",
+        "kanji": "勝手な",
+        "headingMeaning": "Tự tiện, ích kỷ",
+        "meaning": "Tự tiện, ích kỷ; (名) tình hình, sự quen thuộc; sự tiện lợi",
+        "senses": [
+          {
+            "label": "① Tự tiện, không hỏi ý ai",
+            "note": "",
+            "examples": [
+              {
+                "ja": "人の物を**勝手に**使うのはやめてほしい。",
+                "kana": "ひとの ものを かってに つかう のは やめて ほしい。",
+                "vi": "Tôi mong bạn đừng tự tiện dùng đồ của người khác."
+              },
+              {
+                "ja": "**勝手な**ことを言って、周りを困らせないでください。",
+                "kana": "かってな ことを いって、まわりを こまらせないで ください。",
+                "vi": "Đừng nói những điều ích kỷ làm khó người xung quanh."
+              }
+            ]
+          },
+          {
+            "label": "② Tự động, tự nhiên (máy móc)",
+            "note": "",
+            "examples": [
+              {
+                "ja": "このパソコンは、ときどき**勝手に**電源が切れる。",
+                "kana": "この パソコンは、ときどき かってに でんげんが きれる。",
+                "vi": "Máy tính này thỉnh thoảng tự động tắt nguồn."
+              }
+            ]
+          },
+          {
+            "label": "③ (名) Tình hình, cảm giác quen thuộc",
+            "note": "",
+            "examples": [
+              {
+                "ja": "転勤したばかりで、まだ新しい職場の**勝手**がわからない。",
+                "kana": "てんきん した ばかりで、まだ あたらしい しょくばの かってが わからない。",
+                "vi": "Mới chuyển công tác nên tôi chưa quen tình hình nơi làm việc mới."
+              }
+            ]
+          },
+          {
+            "label": "④ (名) Sự tiện lợi, công dụng",
+            "note": "",
+            "examples": [
+              {
+                "ja": "この台所は**勝手**が悪くて、料理がしにくい。",
+                "kana": "この だいどころは かってが わるくて、りょうりが しにくい。",
+                "vi": "Căn bếp này bất tiện nên khó nấu ăn."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "勝手さ, 自分勝手な（じぶんかってな — ích kỷ）, 身勝手な（みがってな — vụ lợi）"
+          },
+          {
+            "type": "関",
+            "label": "Liên quan",
+            "content": "わがままな (bướng bỉnh, ích kỷ), 自己中心的な（じこちゅうしんてきな — tự cho mình là trung tâm）"
+          }
+        ]
+      },
+      {
+        "no": "264",
+        "kana": "つよきな",
+        "kanji": "強気な",
+        "headingMeaning": "Mạnh mẽ, cứng rắn",
+        "meaning": "Mạnh mẽ, cứng rắn, tự tin; (thị trường) theo hướng tăng",
+        "senses": [
+          {
+            "label": "① Tính cách mạnh mẽ, không chịu thua",
+            "note": "",
+            "examples": [
+              {
+                "ja": "彼女は**強気な**性格で、交渉では一歩も引かない。",
+                "kana": "かのじょは つよきな せいかくで、こうしょうでは いっぽも ひかない。",
+                "vi": "Cô ấy có tính cách mạnh mẽ, trong đàm phán không nhượng bộ một bước."
+              }
+            ]
+          },
+          {
+            "label": "② Thái độ, phát ngôn cứng rắn",
+            "note": "",
+            "examples": [
+              {
+                "ja": "政府は景気は回復すると**強気な**見方を示した。",
+                "kana": "せいふは けいきは かいふく する と つよきな みかたを しめした。",
+                "vi": "Chính phủ đưa ra quan điểm lạc quan mạnh mẽ rằng kinh tế sẽ phục hồi."
+              },
+              {
+                "ja": "来年は売上を二倍にする」「ずいぶん**強気**ですね。",
+                "kana": "「らいねんは うりあげを にばいに する」「ずいぶん つよき ですね」",
+                "vi": "\"Năm sau sẽ tăng doanh thu gấp đôi.\" \"Anh tự tin ghê nhỉ.\""
+              }
+            ]
+          },
+          {
+            "label": "③ (名) 強気に出る — Tỏ thái độ mạnh",
+            "note": "",
+            "examples": [
+              {
+                "ja": "相手が弱いと見るや、急に**強気に**出た。",
+                "kana": "あいてが よわい と みるや、きゅうに つよきに でた。",
+                "vi": "Thấy đối phương yếu thế, anh ta bỗng tỏ thái độ cứng rắn."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "強気さ"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "弱気な（よわきな — yếu ớt, bi quan）, 気弱な（きよわな — nhút nhát）"
+          },
+          {
+            "type": "関",
+            "label": "Liên quan",
+            "content": "勝ち気な（かちきな — hiếu thắng）"
+          }
+        ]
+      },
+      {
+        "no": "265",
+        "kana": "がんこな",
+        "kanji": "頑固な",
+        "headingMeaning": "Cố chấp, ngoan cố; dai dẳng",
+        "meaning": "Cố chấp, ngoan cố, bướng bỉnh; (vết bẩn, bệnh) dai dẳng khó chữa",
+        "senses": [
+          {
+            "label": "① Cố chấp, không chịu thay đổi ý",
+            "note": "",
+            "examples": [
+              {
+                "ja": "父は**頑固**で、一度決めたことは絶対に変えない。",
+                "kana": "ちちは がんこで、いちど きめた ことは ぜったいに かえない。",
+                "vi": "Bố tôi cố chấp, đã quyết điều gì là tuyệt đối không đổi."
+              },
+              {
+                "ja": "**頑固な**人だと思われたくないが、譲れない部分もある。",
+                "kana": "がんこな ひとだ と おもわれたくないが、ゆずれない ぶぶんも ある。",
+                "vi": "Tôi không muốn bị nghĩ là người cố chấp, nhưng cũng có phần không thể nhượng bộ."
+              }
+            ]
+          },
+          {
+            "label": "② Dai dẳng, khó loại bỏ",
+            "note": "",
+            "examples": [
+              {
+                "ja": "この鍋の焦げ付きは**頑固**で、いくらこすっても落ちない。",
+                "kana": "この なべの こげつきは がんこで、いくら こすっても おちない。",
+                "vi": "Vết cháy ở nồi này dai dẳng, chà bao nhiêu cũng không sạch."
+              },
+              {
+                "ja": "**頑固な**咳が一か月も続いている。",
+                "kana": "がんこな せきが いっかげつも つづいて いる。",
+                "vi": "Cơn ho dai dẳng đã kéo dài cả tháng."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "頑固さ"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "強情な（ごうじょうな — ngoan cố）, かたくなな (cố chấp), しつこい (dai dẳng)"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "柔軟な（じゅうなんな — linh hoạt）"
+          }
+        ]
+      },
+      {
+        "no": "266",
+        "kana": "かじょうな",
+        "kanji": "過剰な",
+        "headingMeaning": "Quá mức, thái quá",
+        "meaning": "Quá mức, thừa thãi, thái quá",
+        "senses": [
+          {
+            "label": "① Vượt quá mức cần thiết",
+            "note": "",
+            "examples": [
+              {
+                "ja": "塩分を**過剰に**取ると、体に悪い。",
+                "kana": "えんぶんを かじょうに とると、からだに わるい。",
+                "vi": "Nạp muối quá mức sẽ có hại cho cơ thể."
+              },
+              {
+                "ja": "**過剰な**包装はごみを増やすだけだ。",
+                "kana": "かじょうな ほうそうは ごみを ふやす だけだ。",
+                "vi": "Đóng gói quá mức chỉ làm tăng rác thải."
+              }
+            ]
+          },
+          {
+            "label": "② Phản ứng, kỳ vọng quá lớn",
+            "note": "",
+            "examples": [
+              {
+                "ja": "**過剰な**期待をかけると、子どもはプレッシャーを感じる。",
+                "kana": "かじょうな きたいを かけると、こどもは プレッシャーを かんじる。",
+                "vi": "Đặt kỳ vọng quá mức sẽ khiến trẻ cảm thấy áp lực."
+              },
+              {
+                "ja": "試験の前は、ちょっとした物音にも**過剰に**反応してしまう。",
+                "kana": "しけんの まえは、ちょっとした ものおとにも かじょうに はんのう して しまう。",
+                "vi": "Trước kỳ thi, tôi phản ứng thái quá với cả tiếng động nhỏ."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "過剰さ, 自信過剰（じしんかじょう — tự tin thái quá）, 自意識過剰（じいしきかじょう — tự ý thức quá mức）, 過剰反応（かじょうはんのう — phản ứng thái quá）, 過剰摂取（かじょうせっしゅ — hấp thụ quá mức）"
+          }
+        ]
+      },
+      {
+        "no": "267",
+        "kana": "じゅうだいな",
+        "kanji": "重大な",
+        "headingMeaning": "Trọng đại, nghiêm trọng",
+        "meaning": "Trọng đại, nghiêm trọng, quan trọng",
+        "senses": [
+          {
+            "label": "① Vấn đề, hậu quả nghiêm trọng",
+            "note": "",
+            "examples": [
+              {
+                "ja": "情報漏えいは、会社の信頼に関わる**重大な**問題だ。",
+                "kana": "じょうほうろうえいは、かいしゃの しんらいに かかわる じゅうだいな もんだいだ。",
+                "vi": "Rò rỉ thông tin là vấn đề nghiêm trọng liên quan đến uy tín công ty."
+              },
+              {
+                "ja": "判断を誤れば、**重大な**事故につながる。",
+                "kana": "はんだんを あやまれば、じゅうだいな じこに つながる。",
+                "vi": "Nếu phán đoán sai sẽ dẫn đến tai nạn nghiêm trọng."
+              }
+            ]
+          },
+          {
+            "label": "② Trách nhiệm, quyết định quan trọng",
+            "note": "",
+            "examples": [
+              {
+                "ja": "国の方針を決める**重大な**会議に出席した。",
+                "kana": "くにの ほうしんを きめる じゅうだいな かいぎに しゅっせき した。",
+                "vi": "Tôi đã tham dự cuộc họp quan trọng quyết định phương hướng của đất nước."
+              },
+              {
+                "ja": "そんなに**重大に**考えなくてもいいよ。",
+                "kana": "そんなに じゅうだいに かんがえなくても いいよ。",
+                "vi": "Không cần phải nghĩ nghiêm trọng đến thế đâu."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "重大さ, 重大問題（じゅうだいもんだい）, 重大事件（じゅうだいじけん）, 重大発表（じゅうだいはっぴょう）, 責任重大な（せきにんじゅうだいな — trách nhiệm nặng nề）"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "深刻な（しんこくな — sâu sắc, nghiêm trọng）"
+          }
+        ]
+      },
+      {
+        "no": "268",
+        "kana": "しんこくな",
+        "kanji": "深刻な",
+        "headingMeaning": "Nghiêm trọng, gay gắt",
+        "meaning": "Nghiêm trọng, sâu sắc, gay gắt; (vẻ mặt) nặng nề",
+        "senses": [
+          {
+            "label": "① Tình trạng, vấn đề nghiêm trọng",
+            "note": "",
+            "examples": [
+              {
+                "ja": "水不足が**深刻に**なり、各地で給水制限が始まった。",
+                "kana": "みずぶそくが しんこくに なり、かくちで きゅうすいせいげんが はじまった。",
+                "vi": "Tình trạng thiếu nước trở nên nghiêm trọng, nhiều nơi bắt đầu hạn chế cấp nước."
+              },
+              {
+                "ja": "若者の読書離れは**深刻な**問題だ。",
+                "kana": "わかものの どくしょばなれは しんこくな もんだいだ。",
+                "vi": "Việc giới trẻ xa rời sách là vấn đề nghiêm trọng."
+              }
+            ]
+          },
+          {
+            "label": "② Suy nghĩ, biểu cảm nặng nề",
+            "note": "",
+            "examples": [
+              {
+                "ja": "彼は**深刻な**顔で、何か悩んでいるようだった。",
+                "kana": "かれは しんこくな かおで、なにか なやんで いる ようだった。",
+                "vi": "Anh ấy với vẻ mặt nặng nề, có vẻ đang lo nghĩ điều gì."
+              },
+              {
+                "ja": "あまり**深刻に**ならないで、気楽に考えよう。",
+                "kana": "あまり しんこくに ならないで、きらくに かんがえよう。",
+                "vi": "Đừng quá nặng nề, hãy nghĩ thoải mái hơn."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "深刻さ, 深刻化する（しんこくかする — trở nên nghiêm trọng）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "深刻な事態に陥る（しんこくな じたいに おちいる — rơi vào tình huống nghiêm trọng）"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "気楽な（きらくな — thoải mái）"
+          }
+        ]
+      },
+      {
+        "no": "269",
+        "kana": "きらくな",
+        "kanji": "気楽な",
+        "headingMeaning": "Thoải mái, nhẹ nhàng",
+        "meaning": "Thoải mái, nhẹ nhàng, vô tư, không bị ràng buộc",
+        "senses": [
+          {
+            "label": "① Không bị ràng buộc, thoải mái",
+            "note": "",
+            "examples": [
+              {
+                "ja": "一人暮らしはお金はかかるが、**気楽**でいい。",
+                "kana": "ひとりぐらしは おかねは かかるが、きらくで いい。",
+                "vi": "Sống một mình tuy tốn tiền nhưng thoải mái."
+              },
+              {
+                "ja": "**気楽な**服装でお越しください。",
+                "kana": "きらくな ふくそうで おこし ください。",
+                "vi": "Hãy đến với trang phục thoải mái."
+              }
+            ]
+          },
+          {
+            "label": "② Suy nghĩ nhẹ nhàng, không căng thẳng",
+            "note": "",
+            "examples": [
+              {
+                "ja": "**気楽に**考えれば、案外うまくいくものだ。",
+                "kana": "きらくに かんがえれば、あんがい うまく いく ものだ。",
+                "vi": "Nghĩ thoải mái thì có khi lại suôn sẻ bất ngờ."
+              },
+              {
+                "ja": "彼は**気楽な**性格で、どんな場でもすぐ打ち解ける。",
+                "kana": "かれは きらくな せいかくで、どんな ばでも すぐ うちとける。",
+                "vi": "Anh ấy tính cách thoải mái, ở đâu cũng nhanh chóng thân thiện."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "気楽さ"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "深刻な（しんこくな — nghiêm trọng）, 堅苦しい（かたくるしい — cứng nhắc）"
+          },
+          {
+            "type": "連",
+            "label": "Kết hợp",
+            "content": "気楽に考える (nghĩ thoải mái)"
+          }
+        ]
+      },
+      {
+        "no": "270",
+        "kana": "あんいな",
+        "kanji": "安易な",
+        "headingMeaning": "Dễ dãi, thiếu cân nhắc",
+        "meaning": "Dễ dãi, đơn giản, thiếu cân nhắc",
+        "senses": [
+          {
+            "label": "① Cách nghĩ, cách làm dễ dãi",
+            "note": "",
+            "examples": [
+              {
+                "ja": "「今だけ楽しければいい」という**安易な**考え方は危険だ。",
+                "kana": "「いまだけ たのしければ いい」と いう あんいな かんがえかたは きけんだ。",
+                "vi": "Cách nghĩ dễ dãi \"giờ vui là được\" thật nguy hiểm."
+              },
+              {
+                "ja": "**安易に**他人の意見に賛成するのはやめよう。",
+                "kana": "あんいに たにんの いけんに さんせい する のは やめよう。",
+                "vi": "Đừng dễ dãi đồng ý với ý kiến người khác."
+              }
+            ]
+          },
+          {
+            "label": "② Dễ làm, không cần cố gắng nhiều",
+            "note": "",
+            "examples": [
+              {
+                "ja": "**安易な**方法を選んだ結果、後で大きな失敗をした。",
+                "kana": "あんいな ほうほうを えらんだ けっか、あとで おおきな しっぱいを した。",
+                "vi": "Chọn cách làm dễ dãi nên sau đó thất bại lớn."
+              },
+              {
+                "ja": "ネットの情報を**安易に**信じてはいけない。",
+                "kana": "ネットの じょうほうを あんいに しんじては いけない。",
+                "vi": "Không được dễ dãi tin thông tin trên mạng."
+              }
+            ]
+          }
+        ],
+        "expand": [
+          {
+            "type": "合",
+            "label": "Từ ghép",
+            "content": "安易さ"
+          },
+          {
+            "type": "類",
+            "label": "Đồng nghĩa",
+            "content": "簡単な（かんたんな — đơn giản）, たやすい (dễ dàng)"
+          },
+          {
+            "type": "対",
+            "label": "Trái nghĩa",
+            "content": "慎重な（しんちょうな — thận trọng）"
+          }
+        ]
+      }
+    ]
+  }
+}
