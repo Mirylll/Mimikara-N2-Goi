@@ -11,9 +11,10 @@ Website tra cứu / học từ vựng JLPT N2 theo bộ sách **耳から覚え�
 | Bài 01 | 名詞 A (Danh từ A) | 100 / 100 | ✅ Đã soạn đủ (mã 1–100) |
 | Bài 02 | 動詞 A (Động từ A) | 120 / 120 | ✅ Đã soạn đủ (mã 101–220) |
 | Bài 03 | 形容詞 A (Tính từ A) | 50 / 50 | ✅ Đã soạn đủ (mã 221–270) |
-| Bài 04 – 13 | Các bài còn lại | 0 / 890 | ⏳ Sắp có |
+| Bài 04 | 名詞 B + まとめ 1 (Danh từ B + Động từ ghép) | 190 / 190 | ✅ Đã soạn đủ (mã 271–460) |
+| Bài 05 – 13 | Các bài còn lại | 0 / 700 | ⏳ Sắp có |
 
-> **Tổng hiện có: 270 / 1.160 từ.** Các từ được biên soạn bám theo danh mục từ vựng và cấu trúc bài học của sách; câu ví dụ, phiên âm, nghĩa tiếng Việt và phần mở rộng được viết minh hoạ theo từng từ để phục vụ học tập.
+> **Tổng hiện có: 460 / 1.160 từ.** Các từ được biên soạn bám theo danh mục từ vựng và cấu trúc bài học của sách; câu ví dụ, phiên âm, nghĩa tiếng Việt và phần mở rộng được viết minh hoạ theo từng từ để phục vụ học tập.
 
 ## Cấu trúc
 
