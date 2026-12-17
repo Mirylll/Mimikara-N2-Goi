@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { replaceState } from '$app/navigation';
   import { Minus, Plus, Type } from '@lucide/svelte';
   import type { Unit } from '$lib/types';
   import { TOTAL_WORDS, UNIT_META } from '$lib/data/meta';
@@ -51,7 +52,7 @@
     }, 3000);
     if (updateHash) {
       try {
-        history.replaceState(history.state, '', `#word-${no}`);
+        replaceState(`#word-${no}`, history.state);
       } catch {
         /* bỏ qua */
       }
