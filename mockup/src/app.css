@@ -5,10 +5,31 @@
 @import '@fontsource/lora/500.css';
 @import '@fontsource/lora/600.css';
 @import '@fontsource/lora/700.css';
-@import '@fontsource/noto-serif-jp/japanese-700.css';
-@import '@fontsource/noto-sans-jp/japanese-400.css';
-@import '@fontsource/noto-sans-jp/japanese-700.css';
 @import 'tailwindcss';
+
+/* Font JP đã subset theo các ký tự có trong dữ liệu — sinh lại bằng
+   `python scripts/subset-fonts.py` khi dữ liệu/giao diện có chữ Hán mới. */
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./lib/assets/fonts/noto-sans-jp-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./lib/assets/fonts/noto-sans-jp-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Serif JP';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./lib/assets/fonts/noto-serif-jp-700.woff2') format('woff2');
+}
 
 :root {
   --font-ui: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;

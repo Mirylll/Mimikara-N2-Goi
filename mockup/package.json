@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "export:data": "node scripts/export-unit.mjs",
-    "validate:data": "node scripts/validate-data.mjs"
+    "validate:data": "node scripts/validate-data.mjs",
+    "subset:fonts": "python scripts/subset-fonts.py"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.11",

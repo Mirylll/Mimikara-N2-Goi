@@ -69,6 +69,7 @@ Sau khi thêm/sửa file trong `data/units/`:
 cd mockup
 npm run export:data
 npm run validate:data
+npm run subset:fonts   # chỉ cần khi có ký tự tiếng Nhật mới
 ```
 
 Script `mockup/scripts/export-unit.mjs` đọc tất cả `data/units/*.md` và sinh:

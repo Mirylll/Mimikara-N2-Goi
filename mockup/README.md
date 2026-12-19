@@ -27,7 +27,7 @@ Website học từ vựng **Mimikara Oboeru N2** (giao diện tiếng Việt), x
 - **Bits UI** cho dialog tìm kiếm (focus trap, scroll lock)
 - **MiniSearch** — tìm kiếm tiếng Việt không dấu, kanji, kana, nghĩa, ví dụ trên toàn bộ 1.160 từ
 - **@lucide/svelte** — icon
-- **Fontsource**: Be Vietnam Pro (UI), Lora (tiêu đề), Noto Serif JP (kanji), Noto Sans JP (kana / ví dụ)
+- **Fontsource**: Be Vietnam Pro (UI), Lora (tiêu đề), Noto Serif JP (kanji), Noto Sans JP (kana / ví dụ) — font JP đã subset theo đúng ký tự có trong dữ liệu (~1,1 MB thay vì ~3,8 MB)
 - **@sveltejs/adapter-static** — prerender shell của mọi route thành HTML tĩnh
 
 ## Chạy local
@@ -75,13 +75,27 @@ node scripts/export-unit.mjs 05   # chỉ xuất Bài 05
 npm run validate:data        # kiểm tra dữ liệu + search index
 ```
 
+### Subset font tiếng Nhật
+
+Font gốc `@fontsource/noto-*-jp` chứa cả bộ glyph tiếng Nhật (~1,1–1,6 MB mỗi file). Website dùng bản subset nằm trong `src/lib/assets/fonts/` (chỉ gồm các ký tự có trong `data/units/*.md`, `data/roadmap.md` và `src/`), khai báo bằng `@font-face` trong `src/app.css`.
+
+Khi thêm từ vựng/giao diện có **kanji mới**, chạy lại:
+
+```bash
+pip install fonttools brotli   # chỉ cần một lần
+npm run subset:fonts
+```
+
+Font subset được commit vào repo nên CI/GitHub Actions không cần Python.
+
 ## Cấu trúc chính
 
 ```text
 mockup/
 ├─ scripts/
 │  ├─ export-unit.mjs             # markdown → static/data + catalog
-│  └─ validate-data.mjs           # kiểm tra dữ liệu xuất
+│  ├─ validate-data.mjs           # kiểm tra dữ liệu xuất
+│  └─ subset-fonts.py             # sinh font JP subset theo ký tự dữ liệu
 ├─ static/data/
 │  ├─ unit01.json … unit13.json   # dữ liệu từng bài (sinh tự động)
 │  └─ search-index.json           # chỉ mục tìm kiếm (sinh tự động)
@@ -89,6 +103,7 @@ mockup/
 │  ├─ app.css                     # design tokens, light/dark, component layer
 │  ├─ app.html                    # theme/scale khởi tạo trước khi paint
 │  ├─ lib/
+│  │  ├─ assets/fonts/            # Noto Sans/Serif JP đã subset (woff2)
 │  │  ├─ components/
 │  │  │  ├─ AppHeader.svelte      # header, search, theme toggle
 │  │  │  ├─ SidebarNav.svelte     # lộ trình 13 bài

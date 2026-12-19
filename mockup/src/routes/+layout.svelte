@@ -6,7 +6,7 @@
   import { ArrowUp, X } from '@lucide/svelte';
   import AppHeader from '$lib/components/AppHeader.svelte';
   import SidebarNav from '$lib/components/SidebarNav.svelte';
-  import SearchDialog from '$lib/components/SearchDialog.svelte';
+  import type SearchDialogComponent from '$lib/components/SearchDialog.svelte';
   import { ROADMAP } from '$lib/data/catalog.generated';
   import { unitHref } from '$lib/nav';
   import {
@@ -24,6 +24,27 @@
 
   let scrollProgress = $state(0);
   let showTop = $state(false);
+
+  // SearchDialog (kèm MiniSearch + bits-ui Dialog) được tải lazy khi cần,
+  // để không nằm trong bundle khởi động của mọi trang.
+  let SearchDialogComp = $state<typeof SearchDialogComponent | null>(null);
+  let searchDialogLoading = false;
+
+  function loadSearchDialog() {
+    if (SearchDialogComp || searchDialogLoading) return;
+    searchDialogLoading = true;
+    void import('$lib/components/SearchDialog.svelte')
+      .then((mod) => {
+        SearchDialogComp = mod.default;
+      })
+      .finally(() => {
+        searchDialogLoading = false;
+      });
+  }
+
+  $effect(() => {
+    if (ui.searchOpen) loadSearchDialog();
+  });
 
   function handleScroll() {
     const doc = document.documentElement;
@@ -102,6 +123,7 @@
   <AppHeader
     theme={ui.theme}
     onOpenSearch={openSearch}
+    onPrefetchSearch={loadSearchDialog}
     onOpenMenu={() => (ui.drawerOpen = true)}
     onToggleTheme={toggleTheme}
   />
@@ -126,7 +148,9 @@
   </div>
 </div>
 
-<SearchDialog bind:open={ui.searchOpen} onSelect={handleSearchSelect} />
+{#if SearchDialogComp}
+  <SearchDialogComp bind:open={ui.searchOpen} onSelect={handleSearchSelect} />
+{/if}
 
 {#if ui.drawerOpen}
   <button

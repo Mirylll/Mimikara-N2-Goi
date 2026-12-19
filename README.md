@@ -54,9 +54,10 @@ Website tra cứu / học từ vựng JLPT N2 theo bộ sách **耳から覚え�
    cd mockup
    npm run export:data
    npm run validate:data
+   npm run subset:fonts   # chỉ cần khi dữ liệu/giao diện có ký tự tiếng Nhật mới
    ```
 
-   `export:data` sinh lại `static/data/unitXX.json`, `search-index.json` và `catalog.generated.ts`. `validate:data` kiểm tra đủ số từ, số thứ tự liên tục, ví dụ/phiên âm/dịch và các trường bắt buộc.
+   `export:data` sinh lại `static/data/unitXX.json`, `search-index.json` và `catalog.generated.ts`. `validate:data` kiểm tra đủ số từ, số thứ tự liên tục, ví dụ/phiên âm/dịch và các trường bắt buộc. `subset:fonts` cắt lại font JP theo đúng ký tự có trong dữ liệu (xem `mockup/README.md`).
 
 3. Commit & push `main` — GitHub Actions tự export, validate, build và deploy lại website.
 

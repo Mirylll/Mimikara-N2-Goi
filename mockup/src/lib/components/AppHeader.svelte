@@ -5,11 +5,13 @@
   let {
     theme,
     onOpenSearch,
+    onPrefetchSearch,
     onOpenMenu,
     onToggleTheme,
   }: {
     theme: 'light' | 'dark';
     onOpenSearch: () => void;
+    onPrefetchSearch?: () => void;
     onOpenMenu: () => void;
     onToggleTheme: () => void;
   } = $props();
@@ -49,6 +51,8 @@
         type="button"
         class="search-trigger"
         onclick={onOpenSearch}
+        onpointerenter={() => onPrefetchSearch?.()}
+        onfocus={() => onPrefetchSearch?.()}
         aria-label="Mở bảng tìm kiếm từ vựng"
       >
         <Search size={16} strokeWidth={2} class="shrink-0 text-ink-3" />
@@ -65,6 +69,8 @@
         type="button"
         class="icon-btn px-0 md:hidden"
         onclick={onOpenSearch}
+        onpointerenter={() => onPrefetchSearch?.()}
+        onfocus={() => onPrefetchSearch?.()}
         aria-label="Tìm kiếm từ vựng"
       >
         <Search size={18} strokeWidth={2} />
