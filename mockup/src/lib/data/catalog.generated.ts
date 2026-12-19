@@ -1,6 +1,8 @@
 // Tệp sinh tự động bởi scripts/export-unit.mjs — không sửa tay.
 import type { RoadmapItem } from '$lib/types';
 
+export const DATA_VERSION = '98e1241692';
+
 export const ROADMAP: RoadmapItem[] = [
   {
     "no": "01",
@@ -31,9 +33,9 @@ export const ROADMAP: RoadmapItem[] = [
   },
   {
     "no": "04",
-    "name": "名詞 B + まとめ 1",
-    "nameVi": "名詞 B + まとめ 1",
-    "nameJa": "",
+    "name": "Danh từ B + Tổng hợp 1 (名詞 B + まとめ 1)",
+    "nameVi": "Danh từ B + Tổng hợp 1",
+    "nameJa": "名詞 B + まとめ 1",
     "start": "271",
     "end": "460",
     "scope": "Danh từ B (271–370), まとめ 1 Động từ ghép (371–460), コラム 8 Thiên tai, コラム 9 Khí tượng, コラム 10 Tai nạn"
@@ -49,18 +51,18 @@ export const ROADMAP: RoadmapItem[] = [
   },
   {
     "no": "06",
-    "name": "副詞 A + 接続詞",
-    "nameVi": "副詞 A + 接続詞",
-    "nameJa": "",
+    "name": "Phó từ A + Liên từ (副詞 A + 接続詞)",
+    "nameVi": "Phó từ A + Liên từ",
+    "nameJa": "副詞 A + 接続詞",
     "start": "511",
     "end": "580",
     "scope": "Phó từ A & Liên từ (511–580), コラム 12 Tính cách, コラム 13 Nét đặc trưng Xuân – Hạ"
   },
   {
     "no": "07",
-    "name": "名詞 C + まとめ 2",
-    "nameVi": "名詞 C + まとめ 2",
-    "nameJa": "",
+    "name": "Danh từ C + Tổng hợp 2 (名詞 C + まとめ 2)",
+    "nameVi": "Danh từ C + Tổng hợp 2",
+    "nameJa": "名詞 C + まとめ 2",
     "start": "581",
     "end": "680",
     "scope": "Danh từ C (581–655), まとめ 2 Danh từ cùng chữ Hán (656–680), コラム 14 Nhà kiểu Nhật, コラム 15 Công ty, コラム 16 Thu – Đông"
@@ -112,15 +114,15 @@ export const ROADMAP: RoadmapItem[] = [
   },
   {
     "no": "13",
-    "name": "副詞 B + 連体詞",
-    "nameVi": "副詞 B + 連体詞",
-    "nameJa": "",
+    "name": "Phó từ B + Liên thể từ (副詞 B + 連体詞)",
+    "nameVi": "Phó từ B + Liên thể từ",
+    "nameJa": "副詞 B + 連体詞",
     "start": "1091",
     "end": "1160",
     "scope": "Phó từ B & Liên thể từ (1091–1160), コラム 23 Tiền tố phủ định (未・無・不・非...)"
   }
 ];
 
-export const AVAILABLE_UNITS: readonly string[] = ['01', '02', '03', '04'];
+export const AVAILABLE_UNITS: readonly string[] = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'];
 
-export const AVAILABLE_WORDS: number = 460;
+export const AVAILABLE_WORDS: number = 1160;

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import UnitView from '$lib/components/UnitView.svelte';
+  import UnitPage from '$lib/components/UnitPage.svelte';
 
   let { data } = $props();
 </script>
 
-<UnitView unit={data.unit} />
+<UnitPage unitNo={data.unitNo} />

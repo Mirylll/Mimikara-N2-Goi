@@ -37,6 +37,10 @@ jobs:
         working-directory: mockup
         run: npm run export:data
 
+      - name: Validate vocabulary data
+        working-directory: mockup
+        run: npm run validate:data
+
       - name: Build static site
         working-directory: mockup
         env:

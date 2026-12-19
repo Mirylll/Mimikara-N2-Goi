@@ -170,7 +170,6 @@
 </footer>
 
 <svelte:head>
-  <title>Mimikara N2 · Bài {unit.no} — {meta.vi}</title>
   <meta
     name="description"
     content={`Bài ${unit.no} ${meta.vi} (${meta.ja}): ${words.length} từ vựng JLPT N2 kèm ${exampleCount} ví dụ, phiên âm và nhóm mở rộng.`}

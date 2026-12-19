@@ -2,7 +2,7 @@
 
 Website học từ vựng **Mimikara Oboeru N2** (giao diện tiếng Việt), xây bằng SvelteKit static và deploy lên GitHub Pages.
 
-Hiện có **4 bài / 460 từ**:
+**13 bài / 1.160 từ**, mỗi bài một route riêng:
 
 | Bài | Nội dung | Số từ | Route |
 | :--- | :--- | ---: | :--- |
@@ -10,18 +10,25 @@ Hiện có **4 bài / 460 từ**:
 | 02 | 動詞 A (Động từ A) | 120 | `/bai/02/` |
 | 03 | 形容詞 A (Tính từ A) | 50 | `/bai/03/` |
 | 04 | 名詞 B + まとめ 1 | 190 | `/bai/04/` |
-
-Các bài 05–13 hiện hiển thị “sắp có” trong lộ trình.
+| 05 | カタカナ A (Katakana A) | 50 | `/bai/05/` |
+| 06 | 副詞 A + 接続詞 | 70 | `/bai/06/` |
+| 07 | 名詞 C + まとめ 2 | 100 | `/bai/07/` |
+| 08 | 動詞 B (Động từ B) | 110 | `/bai/08/` |
+| 09 | カタカナ B (Katakana B) | 50 | `/bai/09/` |
+| 10 | 形容詞 B (Tính từ B) | 50 | `/bai/10/` |
+| 11 | 名詞 D (Danh từ D) | 100 | `/bai/11/` |
+| 12 | 動詞 C (Động từ C) | 100 | `/bai/12/` |
+| 13 | 副詞 B + 連体詞 | 70 | `/bai/13/` |
 
 ## Stack
 
 - **SvelteKit 2 + Svelte 5 (runes) + TypeScript**
 - **Tailwind CSS 4** (`@tailwindcss/vite`) + design token CSS tự định nghĩa
 - **Bits UI** cho dialog tìm kiếm (focus trap, scroll lock)
-- **MiniSearch** — tìm kiếm tiếng Việt không dấu, kanji, kana, nghĩa, ví dụ trên toàn bộ 4 bài
+- **MiniSearch** — tìm kiếm tiếng Việt không dấu, kanji, kana, nghĩa, ví dụ trên toàn bộ 1.160 từ
 - **@lucide/svelte** — icon
 - **Fontsource**: Be Vietnam Pro (UI), Lora (tiêu đề), Noto Serif JP (kanji), Noto Sans JP (kana / ví dụ)
-- **@sveltejs/adapter-static** — prerender toàn bộ route thành HTML tĩnh
+- **@sveltejs/adapter-static** — prerender shell của mọi route thành HTML tĩnh
 
 ## Chạy local
 
@@ -48,53 +55,67 @@ $env:BASE_PATH='/Mimikara-N2-Goi'; npm run build
 
 (bash: `BASE_PATH=/Mimikara-N2-Goi npm run build`). Không đặt `BASE_PATH` thì site chạy ở gốc `/`, phù hợp khi preview local.
 
-## Xuất dữ liệu
+## Dữ liệu: mỗi bài một file markdown
 
-Dữ liệu gốc nằm ở `../data/Mimikara-N2-Goi.md`. Script `scripts/export-unit.mjs` parse markdown và sinh:
+Nguồn gốc nằm ở `../data/units/bai-01.md` … `bai-13.md` (định dạng: `../data/README.md`, lộ trình: `../data/roadmap.md`). Website **không nhúng nội dung từ vựng vào HTML**; mỗi trang chỉ là khung giao diện + skeleton, sau đó tải đúng file JSON của bài đang mở.
 
-- `src/lib/data/unit01.json` … `unit04.json` — nội dung từng bài
-- `src/lib/data/catalog.generated.ts` — lộ trình 13 bài, danh sách bài đã có, tổng số từ
-- `src/lib/data/all-units.generated.ts` — registry cho tìm kiếm toàn cục (lazy-load khi mở dialog)
+Script `scripts/export-unit.mjs` quét `data/units/*.md` và sinh:
+
+- `static/data/unitXX.json` — nội dung một bài, web gọi khi mở `/bai/XX/`
+- `static/data/search-index.json` — chỉ mục MiniSearch 1.160 từ, chỉ tải khi mở dialog tìm kiếm
+- `src/lib/data/catalog.generated.ts` — metadata nhỏ: lộ trình 13 bài, bài đã có, tổng số từ, `DATA_VERSION` chống cache
+
+`scripts/validate-data.mjs` kiểm tra frontmatter khớp lộ trình, đủ số từ, số thứ tự liên tục, mỗi từ có kana/kanji/nghĩa/nét nghĩa/ví dụ/mở rộng, không có placeholder.
 
 Chạy lại sau khi sửa markdown:
 
 ```bash
 npm run export:data          # xuất tất cả bài đang có
-node scripts/export-unit.mjs 02   # chỉ xuất Bài 02
+node scripts/export-unit.mjs 05   # chỉ xuất Bài 05
+npm run validate:data        # kiểm tra dữ liệu + search index
 ```
 
 ## Cấu trúc chính
 
 ```text
 mockup/
-├─ scripts/export-unit.mjs        # markdown → JSON + registry
+├─ scripts/
+│  ├─ export-unit.mjs             # markdown → static/data + catalog
+│  └─ validate-data.mjs           # kiểm tra dữ liệu xuất
+├─ static/data/
+│  ├─ unit01.json … unit13.json   # dữ liệu từng bài (sinh tự động)
+│  └─ search-index.json           # chỉ mục tìm kiếm (sinh tự động)
 ├─ src/
 │  ├─ app.css                     # design tokens, light/dark, component layer
 │  ├─ app.html                    # theme/scale khởi tạo trước khi paint
 │  ├─ lib/
 │  │  ├─ components/
 │  │  │  ├─ AppHeader.svelte      # header, search, theme toggle
-│  │  │  ├─ SidebarNav.svelte     # lộ trình 13 bài, link các bài đã có
+│  │  │  ├─ SidebarNav.svelte     # lộ trình 13 bài
+│  │  │  ├─ UnitPage.svelte       # fetch dữ liệu bài + skeleton/error
 │  │  │  ├─ UnitHero.svelte       # hero theo từng bài
 │  │  │  ├─ UnitView.svelte       # thân trang dùng chung cho mọi bài
 │  │  │  ├─ WordCard.svelte       # thẻ từ + sense + ví dụ + pill
 │  │  │  └─ SearchDialog.svelte   # tìm kiếm toàn cục + điều hướng cross-unit
-│  │  ├─ data/                    # JSON sinh tự động + meta 13 bài
+│  │  ├─ data/
+│  │  │  ├─ load.ts               # loadUnit() fetch static/data/unitXX.json
+│  │  │  └─ catalog.generated.ts  # metadata nhỏ + DATA_VERSION
 │  │  ├─ state.svelte.ts          # theme, cỡ chữ, drawer, search, pending target
 │  │  ├─ nav.ts                   # unitHref() tôn trọng base path
 │  │  └─ types.ts, utils.ts
 │  └─ routes/
 │     ├─ +layout.svelte           # shell, sidebar/drawer, shortcut, progress
 │     ├─ +layout.ts               # prerender + trailingSlash
-│     ├─ +page.ts / +page.svelte  # Bài 01 tại /
-│     └─ bai/[unit]/              # Bài 02–04, prerender từ AVAILABLE_UNITS
+│     ├─ +page.svelte             # Bài 01 tại /
+│     └─ bai/[unit]/              # Bài 02–13, prerender từ AVAILABLE_UNITS
 └─ vite.config.ts
 ```
 
 ## Tính năng
 
-- **Đa bài**: `/` là Bài 01, các bài còn lại ở `/bai/XX/`; sidebar/drawer chỉ link tới bài đã có dữ liệu.
-- **Tìm kiếm toàn cục**: MiniSearch trên 460 từ, `Ctrl/⌘ + K` hoặc `/`; chuẩn hóa tiếng Việt không dấu; kết quả có nhãn Bài 01–04; chọn kết quả ở bài khác sẽ chuyển trang, cuộn tới thẻ và nhấp sáng.
+- **Đa bài**: `/` là Bài 01, các bài còn lại ở `/bai/XX/`; sidebar/drawer hiển thị cả 13 bài.
+- **Tải dữ liệu theo bài**: HTML shell ~19 KB/trang, không chứa văn bản từ vựng; mở bài nào tải đúng `unitXX.json` bài đó. Skeleton hiển thị trong lúc tải, có trạng thái lỗi + thử lại.
+- **Tìm kiếm toàn cục**: MiniSearch trên 1.160 từ, `Ctrl/⌘ + K` hoặc `/`; chỉ tải `search-index.json` khi mở dialog; chuẩn hóa tiếng Việt không dấu; kết quả có nhãn bài; chọn kết quả ở bài khác sẽ chuyển trang, cuộn tới thẻ và nhấp sáng.
 - **Đọc dễ**: tăng/giảm cỡ chữ 90%–125%, sáng/tối, lưu `localStorage`; thanh tiến độ đọc; nút lên đầu trang.
 - **Nhảy nhanh** theo nhóm 10 từ; deep-link `#word-N` mở đúng từ khi tải trang.
 - **Responsive** 320px → desktop, drawer mobile, tôn trọng `prefers-reduced-motion`, hỗ trợ bàn phím và ARIA.
@@ -107,15 +128,16 @@ Workflow ở `../.github/workflows/deploy.yml`:
 1. checkout + Node 22
 2. `npm ci` trong `mockup/`
 3. `npm run export:data` (đồng bộ JSON từ markdown)
-4. `npm run build` với `BASE_PATH=/Mimikara-N2-Goi`
-5. upload `mockup/build` và deploy bằng `actions/deploy-pages`
+4. `npm run validate:data`
+5. `npm run build` với `BASE_PATH=/Mimikara-N2-Goi`
+6. upload `mockup/build` và deploy bằng `actions/deploy-pages`
 
 Cần đặt **Settings → Pages → Source = GitHub Actions** trong repo. Sau đó push `main` là site tự cập nhật.
 
 ## Kiểm tra nhanh
 
-- `npm run build` prerender đủ `/`, `/bai/02/`, `/bai/03/`, `/bai/04/` và `404.html`.
-- Đã kiểm tra 100 / 120 / 50 / 190 thẻ từ; tổng 460 từ, 1.722 ví dụ.
+- `npm run build` prerender đủ `/`, `/bai/02/` … `/bai/13/` và `404.html`.
+- `npm run validate:data` xác nhận 13 bài / 1.160 từ, số thứ tự liên tục, đủ ví dụ và mở rộng.
 - Tìm kiếm không dấu (`binh thuong` → 平日, `cuoc doi` → 人生, `kho khan` → 苦労), kanji (`人生`), kana (`じんせい`), và điều hướng cross-unit + flash đúng thẻ.
 - Đã kiểm tra sáng/tối, cỡ chữ, drawer, deep-link, responsive 320 / 390 / 520 / 1440, không tràn ngang, không lỗi console.
 - Build với `BASE_PATH=/Mimikara-N2-Goi` cho asset và link tương đối đúng dưới base path.

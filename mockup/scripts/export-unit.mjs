@@ -1,24 +1,49 @@
 #!/usr/bin/env node
 /**
- * Xuất dữ liệu từng bài từ data/Mimikara-N2-Goi.md sang JSON cho SvelteKit
- * và sinh registry `src/lib/data/units.generated.ts`.
+ * Xuất dữ liệu từ các file `data/units/bai-XX.md` sang file tĩnh cho SvelteKit:
+ *   - mockup/static/data/unitXX.json     (web fetch khi mở bài)
+ *   - mockup/static/data/search-index.json (web fetch lazy khi mở tìm kiếm)
+ *   - mockup/src/lib/data/catalog.generated.ts (metadata nhỏ: lộ trình, bài đã có, version)
  *
  * Cách dùng:
  *   node scripts/export-unit.mjs          # xuất tất cả các bài có dữ liệu
- *   node scripts/export-unit.mjs 02       # chỉ xuất Bài 02 (registry vẫn liệt kê đủ bài)
+ *   node scripts/export-unit.mjs 05       # chỉ ghi lại unit05.json (catalog/search vẫn tính đủ bài)
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const appRoot = resolve(here, '..');
 const repoRoot = resolve(appRoot, '..');
-const dataPath = resolve(repoRoot, 'data', 'Mimikara-N2-Goi.md');
+const unitsDir = resolve(repoRoot, 'data', 'units');
+const roadmapPath = resolve(repoRoot, 'data', 'roadmap.md');
+const staticDataDir = resolve(appRoot, 'static', 'data');
+const libDataDir = resolve(appRoot, 'src', 'lib', 'data');
 const onlyArg = process.argv[2] ? String(process.argv[2]).padStart(2, '0') : null;
 
 function stripTicks(s) {
   return String(s).replace(/`/g, '').trim();
+}
+
+function stripQuotes(s) {
+  const v = String(s).trim();
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+    return v.slice(1, -1);
+  }
+  return v;
+}
+
+function parseFrontmatter(raw) {
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (!m) return { meta: {}, body: raw };
+  const meta = {};
+  for (const line of m[1].split(/\r?\n/)) {
+    const mm = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (mm) meta[mm[1]] = stripQuotes(mm[2]);
+  }
+  return { meta, body: raw.slice(m[0].length) };
 }
 
 function parseMarkdown(md) {
@@ -179,21 +204,124 @@ function parseMarkdown(md) {
   return { units: units.filter((u) => u.words.length > 0), roadmap };
 }
 
-const md = readFileSync(dataPath, 'utf8');
-const { units, roadmap } = parseMarkdown(md);
-const availableUnits = units.map((u) => u.no);
-const outDir = resolve(appRoot, 'src', 'lib', 'data');
-mkdirSync(outDir, { recursive: true });
+function buildSearchDocs(units) {
+  const docs = [];
+  for (const unit of units) {
+    for (const w of unit.words) {
+      docs.push({
+        id: `${unit.no}-${w.no}`,
+        unitNo: unit.no,
+        no: w.no,
+        kanji: w.kanji || '',
+        kana: w.kana || '',
+        meaning: w.meaning || w.headingMeaning || '',
+        headingMeaning: w.headingMeaning || '',
+        searchVi: [
+          w.meaning,
+          w.headingMeaning,
+          ...w.senses.flatMap((s) => [s.label, s.note, ...s.examples.map((e) => e.vi)]),
+          ...w.expand.flatMap((e) => [e.label, e.content]),
+        ].join(' '),
+        searchJa: [
+          w.kanji,
+          w.kana,
+          ...w.senses.flatMap((s) => s.examples.flatMap((e) => [e.ja, e.kana])),
+          ...w.expand.map((e) => e.content),
+        ].join(' '),
+      });
+    }
+  }
+  return docs;
+}
 
-const targets = onlyArg ? units.filter((u) => u.no === onlyArg) : units;
-if (targets.length === 0) {
-  console.error(`Không tìm thấy Bài ${onlyArg} trong ${dataPath}`);
+// 1. Đọc tất cả file bài trong data/units
+const unitFiles = readdirSync(unitsDir)
+  .filter((f) => /^bai-\d+\.md$/i.test(f))
+  .sort();
+
+if (unitFiles.length === 0) {
+  console.error(`Không tìm thấy file bài nào trong ${unitsDir}`);
   process.exit(1);
 }
 
+const units = [];
+const seen = new Set();
+for (const file of unitFiles) {
+  const filePath = resolve(unitsDir, file);
+  const { meta, body } = parseFrontmatter(readFileSync(filePath, 'utf8'));
+  const parsed = parseMarkdown(body);
+  if (parsed.units.length !== 1) {
+    console.error(`${file}: cần đúng 1 tiêu đề "## Danh Sách Từ Vựng Chi Tiết — Bài XX...", tìm thấy ${parsed.units.length}`);
+    process.exit(1);
+  }
+  const unit = parsed.units[0];
+  if (meta.unit) {
+    const frontNo = String(meta.unit).padStart(2, '0');
+    if (frontNo !== unit.no) {
+      console.error(`${file}: frontmatter unit="${meta.unit}" không khớp tiêu đề Bài ${unit.no}`);
+      process.exit(1);
+    }
+  }
+  if (meta.nameVi) unit.nameVi = meta.nameVi;
+  if (meta.nameJa) unit.nameJa = meta.nameJa;
+  if (meta.start) unit.start = String(meta.start);
+  if (meta.end) unit.end = String(meta.end);
+  if (unit.words.length === 0) {
+    console.error(`${file}: không parse được từ vựng nào`);
+    process.exit(1);
+  }
+  if (seen.has(unit.no)) {
+    console.error(`Trùng Bài ${unit.no} (${file})`);
+    process.exit(1);
+  }
+  seen.add(unit.no);
+  units.push(unit);
+  console.log(`Đọc ${file}: Bài ${unit.no} — ${unit.nameVi} (${unit.words.length} từ)`);
+}
+
+// 2. Roadmap 13 bài + gộp metadata mới nhất từ frontmatter các bài đã soạn
+const roadmapParsed = parseMarkdown(readFileSync(roadmapPath, 'utf8')).roadmap;
+if (roadmapParsed.length === 0) {
+  console.error(`Không parse được bảng lộ trình trong ${roadmapPath}`);
+  process.exit(1);
+}
+const unitByNo = new Map(units.map((u) => [u.no, u]));
+const roadmap = roadmapParsed.map((item) => {
+  const unit = unitByNo.get(item.no);
+  if (!unit) return item;
+  return {
+    ...item,
+    name: unit.nameJa ? `${unit.nameVi} (${unit.nameJa})` : unit.nameVi,
+    nameVi: unit.nameVi,
+    nameJa: unit.nameJa,
+    start: unit.start || item.start,
+    end: unit.end || item.end,
+  };
+});
+
+// 3. Dữ liệu xuất
+const availableUnits = units.map((u) => u.no);
+const targets = onlyArg ? units.filter((u) => u.no === onlyArg) : units;
+if (targets.length === 0) {
+  console.error(`Không tìm thấy Bài ${onlyArg} trong data/units/`);
+  process.exit(1);
+}
+
+const searchDocs = buildSearchDocs(units);
+const unitsJsonMap = new Map(units.map((u) => [u.no, JSON.stringify({ unit: u }) + '\n']));
+const searchJson = JSON.stringify({ docs: searchDocs }) + '\n';
+const version = createHash('sha256')
+  .update([...unitsJsonMap.values()].join(''), 'utf8')
+  .update(searchJson, 'utf8')
+  .digest('hex')
+  .slice(0, 10);
+
+mkdirSync(staticDataDir, { recursive: true });
+mkdirSync(libDataDir, { recursive: true });
+
 for (const unit of targets) {
-  const outFile = resolve(outDir, `unit${unit.no}.json`);
-  writeFileSync(outFile, JSON.stringify({ unit }, null, 2) + '\n', 'utf8');
+  const outFile = resolve(staticDataDir, `unit${unit.no}.json`);
+  writeFileSync(outFile, unitsJsonMap.get(unit.no), 'utf8');
   const examples = unit.words.reduce(
     (n, w) => n + w.senses.reduce((m, s) => m + s.examples.length, 0),
     0
@@ -201,9 +329,16 @@ for (const unit of targets) {
   console.log(`Đã xuất Bài ${unit.no}: ${unit.words.length} từ, ${examples} ví dụ → ${outFile}`);
 }
 
+const searchFile = resolve(staticDataDir, 'search-index.json');
+writeFileSync(searchFile, searchJson, 'utf8');
+console.log(`Chỉ mục tìm kiếm: ${searchDocs.length} từ → ${searchFile}`);
+
+// 4. Catalog nhỏ cho UI + build-time route entries
 const catalog = [
   '// Tệp sinh tự động bởi scripts/export-unit.mjs — không sửa tay.',
   "import type { RoadmapItem } from '$lib/types';",
+  '',
+  `export const DATA_VERSION = '${version}';`,
   '',
   `export const ROADMAP: RoadmapItem[] = ${JSON.stringify(roadmap, null, 2)};`,
   '',
@@ -214,22 +349,7 @@ const catalog = [
   `export const AVAILABLE_WORDS: number = ${units.reduce((sum, u) => sum + u.words.length, 0)};`,
   '',
 ].join('\n');
-writeFileSync(resolve(outDir, 'catalog.generated.ts'), catalog, 'utf8');
-
-const allUnits = [
-  '// Tệp sinh tự động bởi scripts/export-unit.mjs — không sửa tay.',
-  "import type { Unit } from '$lib/types';",
-  ...units.map((u) => `import unit${u.no} from './unit${u.no}.json';`),
-  '',
-  'type UnitJson = { unit: Unit };',
-  '',
-  'export const ALL_UNITS: Unit[] = [',
-  ...units.map((u) => `  (unit${u.no} as UnitJson).unit,`),
-  '];',
-  '',
-].join('\n');
-writeFileSync(resolve(outDir, 'all-units.generated.ts'), allUnits, 'utf8');
-
-console.log(`Catalog: ${resolve(outDir, 'catalog.generated.ts')} (${availableUnits.join(', ')})`);
-console.log(`Search registry: ${resolve(outDir, 'all-units.generated.ts')}`);
+const catalogFile = resolve(libDataDir, 'catalog.generated.ts');
+writeFileSync(catalogFile, catalog, 'utf8');
+console.log(`Catalog: ${catalogFile} (${availableUnits.join(', ')} · v${version})`);
 console.log(`Roadmap: ${roadmap.length} bài`);

@@ -1,10 +1,11 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import { Dialog } from 'bits-ui';
   import MiniSearch from 'minisearch';
   import { CornerDownLeft, RotateCcw, Search, X } from '@lucide/svelte';
   import { tick } from 'svelte';
-  import type { Unit, Word } from '$lib/types';
-  import { AVAILABLE_UNITS, AVAILABLE_WORDS } from '$lib/data/catalog.generated';
+  import type { SearchDoc } from '$lib/types';
+  import { AVAILABLE_UNITS, AVAILABLE_WORDS, DATA_VERSION } from '$lib/data/catalog.generated';
   import { normalizeText } from '$lib/utils';
 
   let {
@@ -15,56 +16,16 @@
     onSelect: (unitNo: string, no: string) => void;
   } = $props();
 
-  type SearchDoc = {
-    id: string;
-    unitNo: string;
-    no: string;
-    kanji: string;
-    kana: string;
-    meaning: string;
-    headingMeaning: string;
-    searchVi: string;
-    searchJa: string;
-  };
-
-  type SearchEntry = { unitNo: string; key: string; word: Word };
-
   type SearchEngine = {
     mini: MiniSearch<SearchDoc>;
-    entryByKey: Map<string, SearchEntry>;
+    docsByKey: Map<string, SearchDoc>;
     normalizedDocs: { unitNo: string; no: string; haystack: string }[];
   };
 
-  function buildEngine(allUnits: Unit[]): SearchEngine {
-    const docs: SearchDoc[] = [];
-    const entryByKey = new Map<string, SearchEntry>();
-
-    for (const unit of allUnits) {
-      for (const w of unit.words) {
-        const key = `${unit.no}-${w.no}`;
-        docs.push({
-          id: key,
-          unitNo: unit.no,
-          no: w.no,
-          kanji: w.kanji || '',
-          kana: w.kana || '',
-          meaning: w.meaning || w.headingMeaning || '',
-          headingMeaning: w.headingMeaning || '',
-          searchVi: [
-            w.meaning,
-            w.headingMeaning,
-            ...w.senses.flatMap((s) => [s.label, s.note, ...s.examples.map((e) => e.vi)]),
-            ...w.expand.flatMap((e) => [e.label, e.content]),
-          ].join(' '),
-          searchJa: [
-            w.kanji,
-            w.kana,
-            ...w.senses.flatMap((s) => s.examples.flatMap((e) => [e.ja, e.kana])),
-            ...w.expand.map((e) => e.content),
-          ].join(' '),
-        });
-        entryByKey.set(key, { unitNo: unit.no, key, word: w });
-      }
+  function buildEngine(docs: SearchDoc[]): SearchEngine {
+    const docsByKey = new Map<string, SearchDoc>();
+    for (const doc of docs) {
+      docsByKey.set(doc.id, doc);
     }
 
     const mini = new MiniSearch<SearchDoc>({
@@ -89,11 +50,12 @@
       ),
     }));
 
-    return { mini, entryByKey, normalizedDocs };
+    return { mini, docsByKey, normalizedDocs };
   }
 
   let engine = $state.raw<SearchEngine | null>(null);
   let engineLoading = $state(false);
+  let engineError = $state<string | null>(null);
   let query = $state('');
   let activeIndex = $state(0);
   let inputEl = $state<HTMLInputElement | null>(null);
@@ -104,22 +66,39 @@
   const totalWords = AVAILABLE_WORDS;
   const unitCount = AVAILABLE_UNITS.length;
 
-  $effect(() => {
-    if (!open || engine || engineLoading) return;
+  async function fetchSearchIndex() {
     engineLoading = true;
-    import('$lib/data/all-units.generated')
-      .then(({ ALL_UNITS }) => {
-        engine = buildEngine(ALL_UNITS);
-      })
-      .finally(() => {
-        engineLoading = false;
+    engineError = null;
+    try {
+      const res = await fetch(`${base}/data/search-index.json?v=${DATA_VERSION}`, {
+        cache: 'no-cache',
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json()) as { docs?: SearchDoc[] };
+      if (!Array.isArray(data.docs)) throw new Error('Dữ liệu tìm kiếm không hợp lệ');
+      engine = buildEngine(data.docs);
+    } catch {
+      engineError = 'Không tải được dữ liệu tìm kiếm. Kiểm tra kết nối rồi thử lại.';
+    } finally {
+      engineLoading = false;
+    }
+  }
+
+  function retrySearchIndex() {
+    if (engineLoading) return;
+    engineError = null;
+    void fetchSearchIndex();
+  }
+
+  $effect(() => {
+    if (!open || engine || engineLoading || engineError) return;
+    void fetchSearchIndex();
   });
 
   const results = $derived.by(() => {
     const q = trimmed;
     const eng = engine;
-    if (!q || !eng) return [] as SearchEntry[];
+    if (!q || !eng) return [] as SearchDoc[];
     const normalized = normalizeText(q);
     const ids = new Set<string>();
 
@@ -143,8 +122,8 @@
     }
 
     return [...ids]
-      .map((id) => eng.entryByKey.get(id))
-      .filter((entry): entry is SearchEntry => Boolean(entry));
+      .map((id) => eng.docsByKey.get(id))
+      .filter((doc): doc is SearchDoc => Boolean(doc));
   });
 
   $effect(() => {
@@ -194,7 +173,7 @@
     } else if (event.key === 'Enter') {
       event.preventDefault();
       const chosen = results[activeIndex];
-      if (chosen) select(chosen.unitNo, chosen.word.no);
+      if (chosen) select(chosen.unitNo, chosen.no);
     }
   }
 
@@ -285,6 +264,17 @@
               {/each}
             </div>
           </div>
+        {:else if engineError}
+          <div class="px-4 py-10 text-center">
+            <p class="font-display text-[1rem] font-semibold text-ink">Chưa tải được dữ liệu tìm kiếm</p>
+            <p class="mx-auto mt-1.5 max-w-[36ch] text-[0.8rem] leading-relaxed text-ink-3">
+              {engineError}
+            </p>
+            <button type="button" class="search-chip mt-4" onclick={retrySearchIndex}>
+              <RotateCcw size={12} />
+              Thử lại
+            </button>
+          </div>
         {:else if !engine}
           <div class="px-4 py-10 text-center text-[0.82rem] text-ink-3">
             Đang tải dữ liệu tìm kiếm…
@@ -315,8 +305,7 @@
             <span>{results.length} từ</span>
           </div>
           <div role="listbox" aria-label="Kết quả tìm kiếm" class="space-y-0.5">
-            {#each results as entry, i (entry.key)}
-              {@const w = entry.word}
+            {#each results as doc, i (doc.id)}
               <button
                 type="button"
                 id={`search-opt-${i}`}
@@ -325,25 +314,25 @@
                 tabindex="-1"
                 class="search-result"
                 data-active={i === activeIndex ? 'true' : 'false'}
-                onclick={() => select(entry.unitNo, w.no)}
+                onclick={() => select(doc.unitNo, doc.no)}
                 onmouseenter={() => (activeIndex = i)}
               >
-                <span class="search-result-no">{String(w.no).padStart(2, '0')}</span>
+                <span class="search-result-no">{String(doc.no).padStart(2, '0')}</span>
                 <span class="min-w-0 flex-1">
                   <span class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                     <span
                       class="font-jp-serif text-[1.05rem] font-bold leading-tight text-ink"
                       lang="ja"
                     >
-                      {w.kanji && w.kanji !== '—' && w.kanji !== '-' ? w.kanji : w.kana}
+                      {doc.kanji && doc.kanji !== '—' && doc.kanji !== '-' ? doc.kanji : doc.kana}
                     </span>
-                    {#if w.kanji && w.kanji !== '—' && w.kanji !== '-'}
-                      <span class="font-jp-sans text-[0.72rem] text-indigo" lang="ja">{w.kana}</span>
+                    {#if doc.kanji && doc.kanji !== '—' && doc.kanji !== '-'}
+                      <span class="font-jp-sans text-[0.72rem] text-indigo" lang="ja">{doc.kana}</span>
                     {/if}
                   </span>
                   <span class="mt-0.5 flex items-center gap-1.5 text-[0.78rem] text-ink-2">
-                    <span class="search-unit-badge">Bài {entry.unitNo}</span>
-                    <span class="min-w-0 flex-1 truncate">{w.meaning || w.headingMeaning}</span>
+                    <span class="search-unit-badge">Bài {doc.unitNo}</span>
+                    <span class="min-w-0 flex-1 truncate">{doc.meaning || doc.headingMeaning}</span>
                   </span>
                 </span>
                 <CornerDownLeft

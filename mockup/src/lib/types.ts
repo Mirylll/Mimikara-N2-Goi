@@ -44,3 +44,16 @@ export type RoadmapItem = {
   end: string;
   scope: string;
 };
+
+/** Một tài liệu trong `static/data/search-index.json` (chỉ chứa dữ liệu cần cho tìm kiếm). */
+export type SearchDoc = {
+  id: string;
+  unitNo: string;
+  no: string;
+  kanji: string;
+  kana: string;
+  meaning: string;
+  headingMeaning: string;
+  searchVi: string;
+  searchJa: string;
+};

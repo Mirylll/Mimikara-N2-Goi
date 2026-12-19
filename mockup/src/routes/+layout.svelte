@@ -19,7 +19,7 @@
 
   let { children } = $props();
 
-  const activeUnit = $derived(page.data?.unit?.no ?? '01');
+  const activeUnit = $derived(page.params.unit ?? '01');
   const activeWordsCount = $derived(page.data?.unit?.words.length ?? 0);
 
   let scrollProgress = $state(0);

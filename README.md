@@ -12,53 +12,72 @@ Website tra cứu / học từ vựng JLPT N2 theo bộ sách **耳から覚え�
 | Bài 02 | 動詞 A (Động từ A) | 120 / 120 | ✅ Đã soạn đủ (mã 101–220) |
 | Bài 03 | 形容詞 A (Tính từ A) | 50 / 50 | ✅ Đã soạn đủ (mã 221–270) |
 | Bài 04 | 名詞 B + まとめ 1 (Danh từ B + Động từ ghép) | 190 / 190 | ✅ Đã soạn đủ (mã 271–460) |
-| Bài 05 – 13 | Các bài còn lại | 0 / 700 | ⏳ Sắp có |
+| Bài 05 | カタカナ A (Katakana A) | 50 / 50 | ✅ Đã soạn đủ (mã 461–510) |
+| Bài 06 | 副詞 A + 接続詞 (Phó từ A + Liên từ) | 70 / 70 | ✅ Đã soạn đủ (mã 511–580) |
+| Bài 07 | 名詞 C + まとめ 2 (Danh từ C + Tổng hợp 2) | 100 / 100 | ✅ Đã soạn đủ (mã 581–680) |
+| Bài 08 | 動詞 B (Động từ B) | 110 / 110 | ✅ Đã soạn đủ (mã 681–790) |
+| Bài 09 | カタカナ B (Katakana B) | 50 / 50 | ✅ Đã soạn đủ (mã 791–840) |
+| Bài 10 | 形容詞 B (Tính từ B) | 50 / 50 | ✅ Đã soạn đủ (mã 841–890) |
+| Bài 11 | 名詞 D (Danh từ D) | 100 / 100 | ✅ Đã soạn đủ (mã 891–990) |
+| Bài 12 | 動詞 C (Động từ C) | 100 / 100 | ✅ Đã soạn đủ (mã 991–1090) |
+| Bài 13 | 副詞 B + 連体詞 (Phó từ B + Liên thể từ) | 70 / 70 | ✅ Đã soạn đủ (mã 1091–1160) |
 
-> **Tổng hiện có: 460 / 1.160 từ.** Các từ được biên soạn bám theo danh mục từ vựng và cấu trúc bài học của sách; câu ví dụ, phiên âm, nghĩa tiếng Việt và phần mở rộng được viết minh hoạ theo từng từ để phục vụ học tập.
+> **Tổng: 13 bài / 1.160 từ.** Các từ được biên soạn bám theo danh mục từ vựng và cấu trúc bài học của sách; câu ví dụ, phiên âm, nghĩa tiếng Việt và phần mở rộng được viết minh hoạ theo từng từ để phục vụ học tập.
 
 ## Cấu trúc
 
 | Đường dẫn | Mô tả |
 | :--- | :--- |
-| `mockup/` | Website SvelteKit hiện tại — nguồn chính của giao diện mới |
-| `mockup/src/lib/data/unit01.json` … `unit04.json` | Dữ liệu từng bài, sinh tự động từ markdown |
-| `data/Mimikara-N2-Goi.md` | Dữ liệu từ vựng gốc (markdown) |
-| `.github/workflows/deploy.yml` | Build `mockup/` và deploy GitHub Pages |
-| `index.html` + `scripts/build.mjs` | Bản một-file cũ, giữ làm dự phòng trong lúc chuyển Pages sang Actions |
+| `data/units/bai-01.md` … `bai-13.md` | **Nguồn dữ liệu gốc** — mỗi bài một file markdown |
+| `data/roadmap.md` | Bảng lộ trình 13 bài, phạm vi mã số và chuyên đề |
+| `data/README.md` | Hướng dẫn định dạng một file bài |
+| `mockup/` | Website SvelteKit — nguồn chính của giao diện |
+| `mockup/static/data/unitXX.json` | Dữ liệu từng bài (sinh tự động, web tải khi mở bài) |
+| `mockup/static/data/search-index.json` | Chỉ mục tìm kiếm (sinh tự động, chỉ tải khi mở tìm kiếm) |
+| `mockup/src/lib/data/catalog.generated.ts` | Metadata nhỏ: lộ trình, bài đã có, phiên bản dữ liệu |
+| `.github/workflows/deploy.yml` | Export + validate + build `mockup/` và deploy GitHub Pages |
 
 ## Cập nhật dữ liệu
 
-1. Soạn thêm bài / từ vựng trong `data/Mimikara-N2-Goi.md` theo đúng định dạng hiện có:
+1. Soạn/sửa **một bài** trong `data/units/bai-XX.md` theo đúng định dạng trong `data/README.md`:
 
-   - Tiêu đề bài: `## Danh Sách Từ Vựng Chi Tiết — Bài 02 (Unit 02): Động từ A (\`動詞 A\`: \`101\` – \`220\`)`
-   - Tiêu đề từ: ``### 101. `かな` | `漢字` — Nghĩa ngắn``
+   - Frontmatter: `unit`, `nameVi`, `nameJa`, `start`, `end`
+   - Tiêu đề bài: `## Danh Sách Từ Vựng Chi Tiết — Bài 02 (Unit 02): ...`
+   - Mỗi từ: ``### 101. `かな` | `漢字` — Nghĩa ngắn``
    - Các trường: `**Số thứ tự:**`, `**Hiragana:**`, `**Kanji:**`, `**Nghĩa:**`, `**Ví dụ theo nét nghĩa:**`, `**Mở rộng:**`
-   - Mỗi nét nghĩa: `  * **① Mô tả:**` → bên dưới là câu ví dụ `「...」` (có thể bôi đậm từ khoá bằng `**...**`), dòng phiên âm `*(...)*`, dòng dịch `→ ...`
-   - Mở rộng: `  * **類 (Đồng nghĩa):** ...`, `対 (Trái nghĩa)`, `連 (Kết hợp)`, `関 (Liên quan)`, `合 (Từ ghép)`
+   - Mỗi nét nghĩa có câu Nhật, phiên âm `*(...)*`, bản dịch `→ ...`
+   - Mở rộng: `類 (Đồng nghĩa)`, `対 (Trái nghĩa)`, `連 (Kết hợp)`, `関 (Liên quan)`, `合 (Từ ghép)`
 
-2. Xuất lại JSON cho website:
+2. Xuất dữ liệu và kiểm tra:
 
    ```bash
    cd mockup
    npm run export:data
+   npm run validate:data
    ```
 
-3. Commit & push `main` — GitHub Actions build và deploy lại website.
+   `export:data` sinh lại `static/data/unitXX.json`, `search-index.json` và `catalog.generated.ts`. `validate:data` kiểm tra đủ số từ, số thứ tự liên tục, ví dụ/phiên âm/dịch và các trường bắt buộc.
 
-> Nếu vẫn dùng bản một-file cũ, chạy `node scripts/build.mjs` để sinh lại `index.html`.
+3. Commit & push `main` — GitHub Actions tự export, validate, build và deploy lại website.
 
 ## Tính năng
 
-- **Bốn bài đã có** (Bài 01–04) với route riêng: `/`, `/bai/02/`, `/bai/03/`, `/bai/04/`; các bài 05–13 hiện mờ “sắp có” trong lộ trình.
-- Mỗi từ vựng là một thẻ: số thứ tự, Kanji, Hiragana, nghĩa, từng nét nghĩa kèm ví dụ (Nhật – phiên âm – Việt), mở rộng (類 / 対 / 連 / 関 / 合).
-- **Tìm kiếm toàn cục** trên cả 4 bài (460 từ), không phân biệt dấu tiếng Việt (gõ `nguoi` vẫn ra `người`), tìm theo Kanji / Hiragana / nghĩa / ví dụ; kết quả ghi rõ Bài 01–04 và tự chuyển trang, cuộn tới đúng từ.
+- **Đủ 13 bài** với route riêng: `/` là Bài 01, các bài còn lại ở `/bai/02/` … `/bai/13/`.
+- **Dữ liệu tải theo bài**: HTML chỉ là khung giao diện + skeleton; khi mở bài mới tải đúng `unitXX.json`, không nhúng toàn bộ 1.160 từ vào index.
+- **Tìm kiếm toàn cục**: MiniSearch trên 1.160 từ, tải `search-index.json` khi mở dialog; tìm tiếng Việt không dấu, kanji, kana, nghĩa, ví dụ; kết quả ghi rõ bài và tự chuyển trang, cuộn tới đúng từ.
 - **Điều hướng nhanh**: sidebar lộ trình desktop, drawer mobile, nhảy theo nhóm 10 từ, thanh tiến độ đọc.
 - **Tiện ích đọc**: tăng/giảm cỡ chữ (90%–125%), Dark / Light mode — lưu lựa chọn trong trình duyệt.
 - Responsive từ 320px, hỗ trợ bàn phím (`Ctrl/⌘ + K`, `/`), ARIA và `prefers-reduced-motion`.
 
 ## Deploy GitHub Pages
 
-Workflow `.github/workflows/deploy.yml` build SvelteKit trong `mockup/` với base path `/Mimikara-N2-Goi` rồi deploy artifact lên Pages.
+Workflow `.github/workflows/deploy.yml` chạy trong `mockup/`:
+
+1. `npm ci`
+2. `npm run export:data`
+3. `npm run validate:data`
+4. `npm run build` với `BASE_PATH=/Mimikara-N2-Goi`
+5. upload `mockup/build` và deploy bằng `actions/deploy-pages`
 
 Trong **Settings → Pages → Build and deployment**, đặt **Source = GitHub Actions** (thay cho “Deploy from a branch”). Sau đó mỗi lần push `main`, workflow tự build và deploy. Có thể chạy tay bằng **Actions → Deploy to GitHub Pages → Run workflow**.
 
