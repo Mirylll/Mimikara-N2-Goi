@@ -1,5 +1,13 @@
 <script lang="ts">
-  import { ArrowDown, BookOpen, GraduationCap, Layers, Quote, Search } from '@lucide/svelte';
+  import {
+    ArrowDown,
+    BookOpen,
+    GalleryVerticalEnd,
+    GraduationCap,
+    Layers,
+    Quote,
+    Search,
+  } from '@lucide/svelte';
   import type { Unit } from '$lib/types';
   import { TOTAL_UNITS, UNIT_META } from '$lib/data/meta';
 
@@ -8,11 +16,15 @@
     exampleCount,
     expandCount,
     onOpenSearch,
+    onOpenFlashcards,
+    onPrefetchFlashcards,
   }: {
     unit: Unit;
     exampleCount: number;
     expandCount: number;
     onOpenSearch: () => void;
+    onOpenFlashcards: () => void;
+    onPrefetchFlashcards?: () => void;
   } = $props();
 
   const meta = $derived(UNIT_META[unit.no] ?? { vi: unit.nameVi, ja: unit.nameJa });
@@ -74,6 +86,16 @@
             <span class="kbd">Ctrl</span>
             <span class="kbd">K</span>
           </span>
+        </button>
+        <button
+          type="button"
+          class="btn-ghost"
+          onclick={onOpenFlashcards}
+          onpointerenter={() => onPrefetchFlashcards?.()}
+          onfocus={() => onPrefetchFlashcards?.()}
+        >
+          <GalleryVerticalEnd size={15} strokeWidth={2.2} />
+          Flashcard
         </button>
       </div>
     </div>

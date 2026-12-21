@@ -7,8 +7,30 @@
   import { openSearch, stepScale, ui } from '$lib/state.svelte';
   import UnitHero from './UnitHero.svelte';
   import WordCard from './WordCard.svelte';
+  import type FlashcardComponent from './FlashcardDialog.svelte';
 
   let { unit }: { unit: Unit } = $props();
+
+  let flashOpen = $state(false);
+  let FlashcardComp = $state<typeof FlashcardComponent | null>(null);
+  let flashLoading = false;
+
+  function loadFlashcards() {
+    if (FlashcardComp || flashLoading) return;
+    flashLoading = true;
+    void import('./FlashcardDialog.svelte')
+      .then((mod) => {
+        FlashcardComp = mod.default;
+      })
+      .finally(() => {
+        flashLoading = false;
+      });
+  }
+
+  function openFlashcards() {
+    flashOpen = true;
+    loadFlashcards();
+  }
 
   const words = $derived(unit.words);
   const meta = $derived(UNIT_META[unit.no] ?? { vi: unit.nameVi, ja: unit.nameJa });
@@ -79,7 +101,18 @@
   });
 </script>
 
-<UnitHero {unit} {exampleCount} {expandCount} onOpenSearch={openSearch} />
+<UnitHero
+  {unit}
+  {exampleCount}
+  {expandCount}
+  onOpenSearch={openSearch}
+  onOpenFlashcards={openFlashcards}
+  onPrefetchFlashcards={loadFlashcards}
+/>
+
+{#if FlashcardComp}
+  <FlashcardComp bind:open={flashOpen} {unit} />
+{/if}
 
 <section class="mt-8 sm:mt-10" aria-labelledby="list-title">
   <div class="flex flex-wrap items-end justify-between gap-3">
