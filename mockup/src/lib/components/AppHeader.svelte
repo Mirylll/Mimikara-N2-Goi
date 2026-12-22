@@ -17,9 +17,7 @@
   } = $props();
 </script>
 
-<header
-  class="sticky top-0 z-40 border-b border-line/70 bg-paper/80 backdrop-blur-xl supports-[backdrop-filter]:bg-paper/70"
->
+<header class="sticky top-0 z-40 border-b border-line/70 bg-paper/95">
   <div class="mx-auto flex h-16 max-w-[1440px] items-center gap-2.5 px-3 sm:gap-3 sm:px-5 lg:px-7">
     <button
       type="button"

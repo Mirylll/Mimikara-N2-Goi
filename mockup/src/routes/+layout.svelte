@@ -24,6 +24,8 @@
 
   let scrollProgress = $state(0);
   let showTop = $state(false);
+  let maxScroll = 0;
+  let scrollRaf = 0;
 
   // SearchDialog (kèm MiniSearch + bits-ui Dialog) được tải lazy khi cần,
   // để không nằm trong bundle khởi động của mọi trang.
@@ -46,11 +48,22 @@
     if (ui.searchOpen) loadSearchDialog();
   });
 
+  function measureScroll() {
+    maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function updateScrollUI() {
+    scrollRaf = 0;
+    const nextProgress =
+      maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+    scrollProgress = nextProgress;
+    const nextShowTop = window.scrollY > 700;
+    if (showTop !== nextShowTop) showTop = nextShowTop;
+  }
+
   function handleScroll() {
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - window.innerHeight;
-    scrollProgress = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-    showTop = window.scrollY > 700;
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(updateScrollUI);
   }
 
   function closeDrawer() {
@@ -91,12 +104,34 @@
 
   onMount(() => {
     initReadingPrefs();
+    measureScroll();
     handleScroll();
+
+    // Nội dung bài học/font tải xong làm thay đổi chiều cao trang — đo lại một lần
+    // thay vì đọc layout trong mỗi sự kiện scroll.
+    const observer = new ResizeObserver(() => {
+      measureScroll();
+      handleScroll();
+    });
+    observer.observe(document.body);
+
+    const onResize = () => {
+      measureScroll();
+      handleScroll();
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', onResize);
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+    };
   });
 
   afterNavigate(() => {
     ui.drawerOpen = false;
-    requestAnimationFrame(handleScroll);
+    measureScroll();
+    handleScroll();
   });
 
   $effect(() => {
@@ -114,8 +149,8 @@
 
 <div class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px]" aria-hidden="true">
   <div
-    class="h-full bg-vermilion transition-[width] duration-150 ease-out"
-    style={`width: ${scrollProgress}%`}
+    class="h-full w-full origin-left bg-vermilion will-change-transform"
+    style={`transform: scaleX(${scrollProgress / 100})`}
   ></div>
 </div>
 
