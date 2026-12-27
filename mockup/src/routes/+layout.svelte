@@ -7,13 +7,15 @@
   import AppHeader from '$lib/components/AppHeader.svelte';
   import SidebarNav from '$lib/components/SidebarNav.svelte';
   import type SearchDialogComponent from '$lib/components/SearchDialog.svelte';
-  import { ROADMAP } from '$lib/data/catalog.generated';
+  import { AVAILABLE_UNITS, ROADMAP } from '$lib/data/catalog.generated';
   import { loadSearchIndex } from '$lib/data/search';
   import { unitHref } from '$lib/nav';
   import {
     initReadingPrefs,
     openSearch,
     queueTarget,
+    refreshAllFlashProgress,
+    refreshFlashProgress,
     toggleTheme,
     ui,
   } from '$lib/state.svelte';
@@ -109,8 +111,17 @@
 
   onMount(() => {
     initReadingPrefs();
+    refreshAllFlashProgress(AVAILABLE_UNITS);
     measureScroll();
     handleScroll();
+
+    // Đồng bộ tiến độ flashcard nếu người dùng học ở tab khác.
+    const onStorage = (event: StorageEvent) => {
+      if (!event.key || !event.key.startsWith('mk-flash-')) return;
+      const unitNo = event.key.slice('mk-flash-'.length);
+      if (unitNo) refreshFlashProgress(unitNo);
+    };
+    window.addEventListener('storage', onStorage);
 
     // Nội dung bài học/font tải xong làm thay đổi chiều cao trang — đo lại một lần
     // thay vì đọc layout trong mỗi sự kiện scroll.
@@ -129,6 +140,7 @@
     return () => {
       observer.disconnect();
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('storage', onStorage);
       if (scrollRaf) cancelAnimationFrame(scrollRaf);
     };
   });

@@ -43,6 +43,8 @@ export type RoadmapItem = {
   start: string;
   end: string;
   scope: string;
+  /** Tổng số từ của bài (chỉ có ở các bài đã soạn dữ liệu). */
+  words?: number;
 };
 
 /** Dạng mảng gọn của một doc trong `static/data/search-index.json`. */

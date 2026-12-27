@@ -61,3 +61,25 @@ export function queueTarget(unitNo: string, wordNo: string) {
   ui.targetSeq += 1;
   ui.pendingTarget = { unitNo, wordNo, seq: ui.targetSeq };
 }
+
+/** Số từ đã thuộc của từng bài theo flashcard (đọc từ localStorage `mk-flash-XX`). */
+export const flashKnown = $state<Record<string, number>>({});
+
+export function readFlashKnownCount(unitNo: string): number {
+  try {
+    const raw = localStorage.getItem(`mk-flash-${unitNo}`);
+    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
+    if (!Array.isArray(parsed)) return 0;
+    return new Set(parsed.filter((item): item is string => typeof item === 'string')).size;
+  } catch {
+    return 0;
+  }
+}
+
+export function refreshFlashProgress(unitNo: string) {
+  flashKnown[unitNo] = readFlashKnownCount(unitNo);
+}
+
+export function refreshAllFlashProgress(unitNos: readonly string[]) {
+  for (const no of unitNos) refreshFlashProgress(no);
+}

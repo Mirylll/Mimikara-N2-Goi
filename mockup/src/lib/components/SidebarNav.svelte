@@ -3,6 +3,7 @@
   import type { RoadmapItem } from '$lib/types';
   import { TOTAL_UNITS, TOTAL_WORDS, UNIT_META } from '$lib/data/meta';
   import { AVAILABLE_UNITS, AVAILABLE_WORDS } from '$lib/data/catalog.generated';
+  import { flashKnown } from '$lib/state.svelte';
   import { unitHref } from '$lib/nav';
 
   let {
@@ -62,6 +63,11 @@
             <span class="nav-vi block leading-snug">{meta.vi}</span>
             <span class="nav-ja block truncate">{meta.ja}</span>
           </span>
+          {#if (flashKnown[item.no] ?? 0) > 0 && item.words}
+            <span class="nav-known" title={`Đã thuộc ${flashKnown[item.no]}/${item.words} từ`}>
+              {flashKnown[item.no]}/{item.words}
+            </span>
+          {/if}
         </a>
       {:else if availableSet.has(item.no)}
         <a
@@ -75,6 +81,11 @@
             <span class="nav-vi block leading-snug">{meta.vi}</span>
             <span class="nav-ja block truncate">{meta.ja}</span>
           </span>
+          {#if (flashKnown[item.no] ?? 0) > 0 && item.words}
+            <span class="nav-known" title={`Đã thuộc ${flashKnown[item.no]}/${item.words} từ`}>
+              {flashKnown[item.no]}/{item.words}
+            </span>
+          {/if}
           <ChevronRight size={14} strokeWidth={2} class="ml-auto shrink-0 text-ink-3" />
         </a>
       {:else}

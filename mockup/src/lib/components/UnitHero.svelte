@@ -10,6 +10,7 @@
   } from '@lucide/svelte';
   import type { Unit } from '$lib/types';
   import { TOTAL_UNITS, UNIT_META } from '$lib/data/meta';
+  import { flashKnown } from '$lib/state.svelte';
 
   let {
     unit,
@@ -32,6 +33,7 @@
   const jaVertical = $derived(jaParts[0] ?? meta.ja);
   const jaLatin = $derived(jaParts.slice(1).join(' '));
   const firstWordNo = $derived(unit.words[0]?.no ?? '1');
+  const knownCount = $derived(flashKnown[unit.no] ?? 0);
 </script>
 
 <section class="hero-card" aria-labelledby="unit-title">
@@ -96,6 +98,14 @@
         >
           <GalleryVerticalEnd size={15} strokeWidth={2.2} />
           Flashcard
+          {#if knownCount > 0}
+            <span
+              class="ml-1 inline-flex h-5 items-center rounded-full bg-moss-soft px-1.5 text-[10px] font-semibold tabular-nums text-moss"
+              title={`Đã thuộc ${knownCount}/${unit.words.length} từ`}
+            >
+              {knownCount}/{unit.words.length}
+            </span>
+          {/if}
         </button>
       </div>
     </div>

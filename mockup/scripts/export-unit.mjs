@@ -309,6 +309,7 @@ const roadmap = roadmapParsed.map((item) => {
     nameJa: unit.nameJa,
     start: unit.start || item.start,
     end: unit.end || item.end,
+    words: unit.words.length,
   };
 });
 

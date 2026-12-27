@@ -11,6 +11,7 @@
     X,
   } from '@lucide/svelte';
   import type { Example, Unit, Word } from '$lib/types';
+  import { refreshFlashProgress } from '$lib/state.svelte';
   import { parseInline } from '$lib/utils';
 
   let {
@@ -28,6 +29,8 @@
 
   let known = $state<string[]>([]);
   let deck = $state<Word[]>([]);
+  /** Các từ đã từng bị đánh “Chưa nhớ” trong lượt này — chỉ xếp lại cuối hàng đợi một lần. */
+  let requeued = $state<Set<string>>(new Set());
   let index = $state(0);
   let flipped = $state(false);
   let finished = $state(false);
@@ -37,6 +40,8 @@
   let panelEl = $state<HTMLDivElement | null>(null);
   let cardEl = $state<HTMLButtonElement | null>(null);
   let opener: HTMLElement | null = null;
+  let swipeStart: { x: number; y: number; pointerId: number } | null = null;
+  let suppressCardClick = false;
 
   const knownSet = $derived(new Set(known));
   const knownCount = $derived(unit.words.filter((w) => knownSet.has(w.no)).length);
@@ -69,8 +74,10 @@
       : `Mặt trước: ${meaning}. Nhấn để lật thẻ`;
   });
 
-  const knownInDeck = $derived(deck.filter((w) => knownSet.has(w.no)).length);
-  const remainingInDeck = $derived(deck.length - knownInDeck);
+  // Bỏ bản trùng (thẻ được xếp lại cuối hàng đợi khi “Chưa nhớ”) khỏi thống kê tổng kết.
+  const uniqueDeck = $derived([...new Map(deck.map((w) => [w.no, w])).values()]);
+  const knownInDeck = $derived(uniqueDeck.filter((w) => knownSet.has(w.no)).length);
+  const remainingInDeck = $derived(uniqueDeck.length - knownInDeck);
 
   function firstExample(word: Word): Example | null {
     for (const sense of word.senses) {
@@ -97,6 +104,7 @@
     } catch {
       /* bỏ qua khi trình duyệt chặn localStorage */
     }
+    refreshFlashProgress(unit.no);
   }
 
   function readDirection(): Direction {
@@ -122,6 +130,7 @@
   function setFilter(next: Filter) {
     filter = next;
     deck = makeDeck(next);
+    requeued = new Set();
     index = 0;
     flipped = false;
     finished = false;
@@ -136,6 +145,8 @@
     } catch {
       /* bỏ qua */
     }
+    // Trả focus về thẻ để Space tiếp tục lật thẻ thay vì bấm lại nút đổi chiều.
+    focusCard();
   }
 
   function shuffleDeck() {
@@ -146,6 +157,7 @@
       [next[i], next[j]] = [next[j], next[i]];
     }
     deck = next;
+    requeued = new Set();
     index = 0;
     flipped = false;
     finished = false;
@@ -157,6 +169,7 @@
     persistKnown();
     filter = 'all';
     deck = makeDeck('all', []);
+    requeued = new Set();
     index = 0;
     flipped = false;
     finished = false;
@@ -166,6 +179,36 @@
   function flip() {
     if (!current) return;
     flipped = !flipped;
+  }
+
+  function onCardClick() {
+    if (suppressCardClick) {
+      suppressCardClick = false;
+      return;
+    }
+    flip();
+  }
+
+  function onCardPointerDown(event: PointerEvent) {
+    if (event.pointerType === 'mouse') return;
+    swipeStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+    suppressCardClick = false;
+    (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+  }
+
+  function onCardPointerUp(event: PointerEvent) {
+    if (!swipeStart || swipeStart.pointerId !== event.pointerId) return;
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    suppressCardClick = true;
+    if (dx < 0) goNext();
+    else goPrev();
+  }
+
+  function onCardPointerCancel() {
+    swipeStart = null;
   }
 
   function goPrev() {
@@ -208,6 +251,15 @@
       persistKnown();
     }
 
+    // “Chưa nhớ”: xếp thẻ về cuối hàng đợi (mỗi từ chỉ xếp lại một lần mỗi lượt)
+    // để ôn lại ngay trong cùng lượt học mà không lặp vô hạn.
+    if (!remembered && current && !requeued.has(no)) {
+      const nextRequeued = new Set(requeued);
+      nextRequeued.add(no);
+      requeued = nextRequeued;
+      deck = [...deck, current];
+    }
+
     flipped = false;
     if (index >= deck.length - 1) {
       finished = true;
@@ -227,6 +279,8 @@
       setFilter('all');
       return;
     }
+    deck = [...uniqueDeck];
+    requeued = new Set();
     index = 0;
     flipped = false;
     finished = false;
@@ -289,9 +343,11 @@
         opener = trigger instanceof HTMLElement ? trigger : null;
 
         readKnown();
+        refreshFlashProgress(unit.no);
         direction = readDirection();
         filter = 'all';
         deck = makeDeck('all', known);
+        requeued = new Set();
         index = 0;
         flipped = false;
         finished = false;
@@ -423,9 +479,9 @@
             <Check size={28} strokeWidth={2.2} />
           </div>
           <p class="flash-kicker">Hoàn thành lượt ôn</p>
-          <h2 class="flash-summary-title">Đã xem hết {deck.length} thẻ</h2>
+          <h2 class="flash-summary-title">Đã xem hết {uniqueDeck.length} thẻ</h2>
           <p class="flash-summary-text">
-            Đã thuộc {knownInDeck}/{deck.length} thẻ trong bộ này · Tổng cộng {knownCount}/{unit.words.length}
+            Đã thuộc {knownInDeck}/{uniqueDeck.length} thẻ trong bộ này · Tổng cộng {knownCount}/{unit.words.length}
             từ của Bài {unit.no}.
           </p>
           <div class="flash-summary-actions">
@@ -453,7 +509,7 @@
             aria-valuemax={deck.length}
             aria-valuenow={index + 1}
           >
-            <div class="flash-progress-bar" style={`width: ${progressPct}%`}></div>
+            <div class="flash-progress-bar" style={`transform: scaleX(${progressPct / 100})`}></div>
           </div>
         </div>
 
@@ -463,7 +519,10 @@
             type="button"
             class="flashcard-stage"
             class:is-flipped={flipped}
-            onclick={flip}
+            onclick={onCardClick}
+            onpointerdown={onCardPointerDown}
+            onpointerup={onCardPointerUp}
+            onpointercancel={onCardPointerCancel}
             aria-label={cardAriaLabel}
           >
             <span class="flashcard-inner">
@@ -580,6 +639,7 @@
               <span class="hidden sm:inline">
                 · <span class="kbd">←</span> <span class="kbd">→</span> chuyển thẻ
               </span>
+              <span class="sm:hidden"> · Vuốt ngang để chuyển thẻ</span>
               · <span class="kbd">Esc</span> đóng
             </p>
           {/if}
