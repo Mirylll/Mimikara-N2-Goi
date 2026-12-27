@@ -4,27 +4,19 @@
   import { Minus, Plus, Type } from '@lucide/svelte';
   import type { Unit } from '$lib/types';
   import { TOTAL_WORDS, UNIT_META } from '$lib/data/meta';
+  import { createLazyLoader } from '$lib/lazy.svelte';
   import { openSearch, stepScale, ui } from '$lib/state.svelte';
   import UnitHero from './UnitHero.svelte';
   import WordCard from './WordCard.svelte';
-  import type FlashcardComponent from './FlashcardDialog.svelte';
 
   let { unit }: { unit: Unit } = $props();
 
   let flashOpen = $state(false);
-  let FlashcardComp = $state<typeof FlashcardComponent | null>(null);
-  let flashLoading = false;
+  const flashcard = createLazyLoader(() => import('./FlashcardDialog.svelte'));
+  const FlashcardComp = $derived(flashcard.component);
 
   function loadFlashcards() {
-    if (FlashcardComp || flashLoading) return;
-    flashLoading = true;
-    void import('./FlashcardDialog.svelte')
-      .then((mod) => {
-        FlashcardComp = mod.default;
-      })
-      .finally(() => {
-        flashLoading = false;
-      });
+    flashcard.load();
   }
 
   function openFlashcards() {

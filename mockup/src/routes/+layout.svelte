@@ -6,9 +6,10 @@
   import { ArrowUp, X } from '@lucide/svelte';
   import AppHeader from '$lib/components/AppHeader.svelte';
   import SidebarNav from '$lib/components/SidebarNav.svelte';
-  import type SearchDialogComponent from '$lib/components/SearchDialog.svelte';
   import { AVAILABLE_UNITS, ROADMAP } from '$lib/data/catalog.generated';
   import { loadSearchIndex } from '$lib/data/search';
+  import { createLazyLoader } from '$lib/lazy.svelte';
+  import { lockBodyScroll } from '$lib/scroll-lock';
   import { unitHref } from '$lib/nav';
   import {
     initReadingPrefs,
@@ -32,22 +33,14 @@
 
   // SearchDialog (kèm MiniSearch + bits-ui Dialog) được tải lazy khi cần,
   // để không nằm trong bundle khởi động của mọi trang.
-  let SearchDialogComp = $state<typeof SearchDialogComponent | null>(null);
-  let searchDialogLoading = false;
+  const searchDialog = createLazyLoader(() => import('$lib/components/SearchDialog.svelte'));
+  const SearchDialogComp = $derived(searchDialog.component);
 
   function loadSearchDialog() {
     // Prefetch cả dữ liệu tìm kiếm (cache dùng chung, không fetch trùng) để lần mở đầu
     // không phải chờ tải chỉ mục.
     void loadSearchIndex().catch(() => {});
-    if (SearchDialogComp || searchDialogLoading) return;
-    searchDialogLoading = true;
-    void import('$lib/components/SearchDialog.svelte')
-      .then((mod) => {
-        SearchDialogComp = mod.default;
-      })
-      .finally(() => {
-        searchDialogLoading = false;
-      });
+    searchDialog.load();
   }
 
   $effect(() => {
@@ -152,13 +145,8 @@
   });
 
   $effect(() => {
-    if (typeof document === 'undefined') return;
-    const body = document.body;
-    const previous = body.style.overflow;
-    if (ui.drawerOpen) body.style.overflow = 'hidden';
-    return () => {
-      body.style.overflow = previous;
-    };
+    if (!ui.drawerOpen) return;
+    return lockBodyScroll();
   });
 </script>
 

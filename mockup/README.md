@@ -62,7 +62,7 @@ Nguồn gốc nằm ở `../data/units/bai-01.md` … `bai-13.md` (định dạn
 Script `scripts/export-unit.mjs` quét `data/units/*.md` và sinh:
 
 - `static/data/unitXX.json` — nội dung một bài, web gọi khi mở `/bai/XX/`
-- `static/data/search-index.json` — chỉ mục MiniSearch 1.160 từ, chỉ tải khi mở dialog tìm kiếm
+- `static/data/search-index.json` — chỉ mục MiniSearch 1.160 từ dạng mảng gọn (bỏ dữ liệu lặp, ~1,05 MB raw / ~357 KB gzip), prefetch khi hover/focus nút tìm và tải khi mở dialog
 - `src/lib/data/catalog.generated.ts` — metadata nhỏ: lộ trình 13 bài, bài đã có, tổng số từ, `DATA_VERSION` chống cache
 
 `scripts/validate-data.mjs` kiểm tra frontmatter khớp lộ trình, đủ số từ, số thứ tự liên tục, mỗi từ có kana/kanji/nghĩa/nét nghĩa/ví dụ/mở rộng, không có placeholder.
@@ -111,11 +111,15 @@ mockup/
 │  │  │  ├─ UnitHero.svelte       # hero theo từng bài
 │  │  │  ├─ UnitView.svelte       # thân trang dùng chung cho mọi bài
 │  │  │  ├─ WordCard.svelte       # thẻ từ + sense + ví dụ + pill
+│  │  │  ├─ FlashcardDialog.svelte # flashcard toàn màn hình + tiến độ theo bài
 │  │  │  └─ SearchDialog.svelte   # tìm kiếm toàn cục + điều hướng cross-unit
 │  │  ├─ data/
 │  │  │  ├─ load.ts               # loadUnit() fetch static/data/unitXX.json
+│  │  │  ├─ search.ts             # loadSearchIndex() dùng chung cho prefetch/dialog
 │  │  │  └─ catalog.generated.ts  # metadata nhỏ + DATA_VERSION
-│  │  ├─ state.svelte.ts          # theme, cỡ chữ, drawer, search, pending target
+│  │  ├─ lazy.svelte.ts           # helper tải component lazy
+│  │  ├─ scroll-lock.ts           # khoá cuộn body có bộ đếm
+│  │  ├─ state.svelte.ts          # theme, cỡ chữ, drawer, search, tiến độ flashcard
 │  │  ├─ nav.ts                   # unitHref() tôn trọng base path
 │  │  └─ types.ts, utils.ts
 │  └─ routes/
@@ -130,8 +134,9 @@ mockup/
 
 - **Đa bài**: `/` là Bài 01, các bài còn lại ở `/bai/XX/`; sidebar/drawer hiển thị cả 13 bài.
 - **Tải dữ liệu theo bài**: HTML shell ~19 KB/trang, không chứa văn bản từ vựng; mở bài nào tải đúng `unitXX.json` bài đó. Skeleton hiển thị trong lúc tải, có trạng thái lỗi + thử lại.
-- **Tìm kiếm toàn cục**: MiniSearch trên 1.160 từ, `Ctrl/⌘ + K` hoặc `/`; chỉ tải `search-index.json` khi mở dialog; chuẩn hóa tiếng Việt không dấu; kết quả có nhãn bài; chọn kết quả ở bài khác sẽ chuyển trang, cuộn tới thẻ và nhấp sáng.
-- **Đọc dễ**: tăng/giảm cỡ chữ 90%–125%, sáng/tối, lưu `localStorage`; thanh tiến độ đọc; nút lên đầu trang.
+- **Tìm kiếm toàn cục**: MiniSearch trên 1.160 từ, `Ctrl/⌘ + K` hoặc `/`; chỉ mục gọn được prefetch khi hover/focus và tải khi mở dialog; chuẩn hóa tiếng Việt không dấu; kết quả có nhãn bài; chọn kết quả ở bài khác sẽ chuyển trang, cuộn tới thẻ và nhấp sáng.
+- **Flashcard theo bài**: nút kế bên “Tra từ nhanh”; lật thẻ, tự đánh giá Đã nhớ/Chưa nhớ (thẻ chưa nhớ xếp lại cuối hàng đợi một lần), lọc Chưa thuộc, đổi chiều Nhật↔Việt, xáo trộn, đặt lại; lưu tiến độ theo bài (`mk-flash-XX`), hiển thị trên nút Flashcard + roadmap và đồng bộ giữa các tab; phím `Space`/`←`/`→`/`1`/`2`/`Esc`, focus trap, vuốt ngang trên mobile.
+- **Đọc dễ**: tăng/giảm cỡ chữ 90%–125%, sáng/tối, lưu `localStorage`; thanh tiến độ đọc dùng `scaleX`; thẻ ngoài viewport dùng `content-visibility: auto`; nút lên đầu trang.
 - **Nhảy nhanh** theo nhóm 10 từ; deep-link `#word-N` mở đúng từ khi tải trang.
 - **Responsive** 320px → desktop, drawer mobile, tôn trọng `prefers-reduced-motion`, hỗ trợ bàn phím và ARIA.
 - **Chất “sách Nhật”**: giấy ấm, chu sa `#C5422A`, chàm `#2B4A6B`, serif Kanji, hoa văn giấy nhẹ, thẻ từ đánh số kiểu sổ tay.
@@ -144,8 +149,9 @@ Workflow ở `../.github/workflows/deploy.yml`:
 2. `npm ci` trong `mockup/`
 3. `npm run export:data` (đồng bộ JSON từ markdown)
 4. `npm run validate:data`
-5. `npm run build` với `BASE_PATH=/Mimikara-N2-Goi`
-6. upload `mockup/build` và deploy bằng `actions/deploy-pages`
+5. `npm run check` (svelte-check)
+6. `npm run build` với `BASE_PATH=/Mimikara-N2-Goi`
+7. upload `mockup/build` và deploy bằng `actions/deploy-pages`
 
 Cần đặt **Settings → Pages → Source = GitHub Actions** trong repo. Sau đó push `main` là site tự cập nhật.
 
@@ -153,6 +159,7 @@ Cần đặt **Settings → Pages → Source = GitHub Actions** trong repo. Sau 
 
 - `npm run build` prerender đủ `/`, `/bai/02/` … `/bai/13/` và `404.html`.
 - `npm run validate:data` xác nhận 13 bài / 1.160 từ, số thứ tự liên tục, đủ ví dụ và mở rộng.
+- `npm run check` báo 0 lỗi / 0 cảnh báo (`svelte-check`).
 - Tìm kiếm không dấu (`binh thuong` → 平日, `cuoc doi` → 人生, `kho khan` → 苦労), kanji (`人生`), kana (`じんせい`), và điều hướng cross-unit + flash đúng thẻ.
 - Đã kiểm tra sáng/tối, cỡ chữ, drawer, deep-link, responsive 320 / 390 / 520 / 1440, không tràn ngang, không lỗi console.
 - Build với `BASE_PATH=/Mimikara-N2-Goi` cho asset và link tương đối đúng dưới base path.

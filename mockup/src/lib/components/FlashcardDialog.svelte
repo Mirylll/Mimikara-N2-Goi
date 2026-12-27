@@ -11,6 +11,7 @@
     X,
   } from '@lucide/svelte';
   import type { Example, Unit, Word } from '$lib/types';
+  import { lockBodyScroll } from '$lib/scroll-lock';
   import { refreshFlashProgress } from '$lib/state.svelte';
   import { parseInline } from '$lib/utils';
 
@@ -362,11 +363,7 @@
 
   $effect(() => {
     if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previous;
-    };
+    return lockBodyScroll();
   });
 </script>
 
