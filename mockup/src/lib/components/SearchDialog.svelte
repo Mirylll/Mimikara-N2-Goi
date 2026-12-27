@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { base } from '$app/paths';
   import { Dialog } from 'bits-ui';
   import MiniSearch from 'minisearch';
   import { CornerDownLeft, RotateCcw, Search, X } from '@lucide/svelte';
   import { tick } from 'svelte';
   import type { SearchDoc } from '$lib/types';
-  import { AVAILABLE_UNITS, AVAILABLE_WORDS, DATA_VERSION } from '$lib/data/catalog.generated';
+  import { AVAILABLE_UNITS, AVAILABLE_WORDS } from '$lib/data/catalog.generated';
+  import { loadSearchIndex } from '$lib/data/search';
   import { normalizeText } from '$lib/utils';
 
   let {
@@ -19,7 +19,8 @@
   type SearchEngine = {
     mini: MiniSearch<SearchDoc>;
     docsByKey: Map<string, SearchDoc>;
-    normalizedDocs: { unitNo: string; no: string; haystack: string }[];
+    /** Cache chuỗi đã chuẩn hoá cho fallback tìm chuỗi con (chỉ dựng khi cần). */
+    haystacks: Map<string, string>;
   };
 
   function buildEngine(docs: SearchDoc[]): SearchEngine {
@@ -42,15 +43,18 @@
     });
     mini.addAll(docs);
 
-    const normalizedDocs = docs.map((d) => ({
-      unitNo: d.unitNo,
-      no: d.no,
-      haystack: normalizeText(
-        `${d.kanji} ${d.kana} ${d.meaning} ${d.headingMeaning} ${d.searchVi} ${d.searchJa}`
-      ),
-    }));
+    return { mini, docsByKey, haystacks: new Map() };
+  }
 
-    return { mini, docsByKey, normalizedDocs };
+  function haystackOf(engine: SearchEngine, doc: SearchDoc): string {
+    let haystack = engine.haystacks.get(doc.id);
+    if (haystack === undefined) {
+      haystack = normalizeText(
+        `${doc.kanji} ${doc.kana} ${doc.meaning} ${doc.headingMeaning} ${doc.searchVi} ${doc.searchJa}`
+      );
+      engine.haystacks.set(doc.id, haystack);
+    }
+    return haystack;
   }
 
   let engine = $state.raw<SearchEngine | null>(null);
@@ -70,13 +74,7 @@
     engineLoading = true;
     engineError = null;
     try {
-      const res = await fetch(`${base}/data/search-index.json?v=${DATA_VERSION}`, {
-        cache: 'no-cache',
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as { docs?: SearchDoc[] };
-      if (!Array.isArray(data.docs)) throw new Error('Dữ liệu tìm kiếm không hợp lệ');
-      engine = buildEngine(data.docs);
+      engine = buildEngine(await loadSearchIndex());
     } catch {
       engineError = 'Không tải được dữ liệu tìm kiếm. Kiểm tra kết nối rồi thử lại.';
     } finally {
@@ -113,9 +111,9 @@
     }
 
     if (ids.size === 0) {
-      for (const doc of eng.normalizedDocs) {
-        if (doc.haystack.includes(normalized)) {
-          ids.add(`${doc.unitNo}-${doc.no}`);
+      for (const doc of eng.docsByKey.values()) {
+        if (haystackOf(eng, doc).includes(normalized)) {
+          ids.add(doc.id);
           if (ids.size >= 30) break;
         }
       }

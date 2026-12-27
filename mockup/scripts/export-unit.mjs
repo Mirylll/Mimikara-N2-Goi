@@ -204,31 +204,44 @@ function parseMarkdown(md) {
   return { units: units.filter((u) => u.words.length > 0), roadmap };
 }
 
+/**
+ * Mỗi doc là một mảng gọn [unitNo, no, kanji, kana, meaning, headingMeaning, searchVi, searchJa]
+ * để giảm dung lượng JSON. Không lặp lại kanji/kana/meaning trong searchVi/searchJa
+ * (đã có field riêng), bỏ phiên âm ví dụ và ký hiệu ** để index nhẹ hơn.
+ * Nội dung expand chỉ nằm ở searchJa (vẫn khớp cả truy vấn tiếng Việt vì MiniSearch
+ * tìm trên mọi field).
+ */
 function buildSearchDocs(units) {
+  const clean = (value) =>
+    String(value || '')
+      .replace(/\*\*/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  const join = (parts) =>
+    parts
+      .map(clean)
+      .filter(Boolean)
+      .join(' ');
+
   const docs = [];
   for (const unit of units) {
     for (const w of unit.words) {
-      docs.push({
-        id: `${unit.no}-${w.no}`,
-        unitNo: unit.no,
-        no: w.no,
-        kanji: w.kanji || '',
-        kana: w.kana || '',
-        meaning: w.meaning || w.headingMeaning || '',
-        headingMeaning: w.headingMeaning || '',
-        searchVi: [
-          w.meaning,
-          w.headingMeaning,
+      docs.push([
+        unit.no,
+        w.no,
+        w.kanji || '',
+        w.kana || '',
+        w.meaning || w.headingMeaning || '',
+        w.headingMeaning || '',
+        join([
           ...w.senses.flatMap((s) => [s.label, s.note, ...s.examples.map((e) => e.vi)]),
-          ...w.expand.flatMap((e) => [e.label, e.content]),
-        ].join(' '),
-        searchJa: [
-          w.kanji,
-          w.kana,
-          ...w.senses.flatMap((s) => s.examples.flatMap((e) => [e.ja, e.kana])),
+          ...w.expand.map((e) => e.label),
+        ]),
+        join([
+          ...w.senses.flatMap((s) => s.examples.map((e) => e.ja)),
           ...w.expand.map((e) => e.content),
-        ].join(' '),
-      });
+        ]),
+      ]);
     }
   }
   return docs;

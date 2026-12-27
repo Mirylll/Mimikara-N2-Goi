@@ -8,6 +8,7 @@
   import SidebarNav from '$lib/components/SidebarNav.svelte';
   import type SearchDialogComponent from '$lib/components/SearchDialog.svelte';
   import { ROADMAP } from '$lib/data/catalog.generated';
+  import { loadSearchIndex } from '$lib/data/search';
   import { unitHref } from '$lib/nav';
   import {
     initReadingPrefs,
@@ -33,6 +34,9 @@
   let searchDialogLoading = false;
 
   function loadSearchDialog() {
+    // Prefetch cả dữ liệu tìm kiếm (cache dùng chung, không fetch trùng) để lần mở đầu
+    // không phải chờ tải chỉ mục.
+    void loadSearchIndex().catch(() => {});
     if (SearchDialogComp || searchDialogLoading) return;
     searchDialogLoading = true;
     void import('$lib/components/SearchDialog.svelte')

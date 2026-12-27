@@ -45,7 +45,19 @@ export type RoadmapItem = {
   scope: string;
 };
 
-/** Một tài liệu trong `static/data/search-index.json` (chỉ chứa dữ liệu cần cho tìm kiếm). */
+/** Dạng mảng gọn của một doc trong `static/data/search-index.json`. */
+export type SearchDocTuple = [
+  unitNo: string,
+  no: string,
+  kanji: string,
+  kana: string,
+  meaning: string,
+  headingMeaning: string,
+  searchVi: string,
+  searchJa: string,
+];
+
+/** Một tài liệu tìm kiếm đã giải mã (chỉ chứa dữ liệu cần cho tìm kiếm). */
 export type SearchDoc = {
   id: string;
   unitNo: string;

@@ -1,7 +1,7 @@
 // Tệp sinh tự động bởi scripts/export-unit.mjs — không sửa tay.
 import type { RoadmapItem } from '$lib/types';
 
-export const DATA_VERSION = '98e1241692';
+export const DATA_VERSION = '8b356ea90a';
 
 export const ROADMAP: RoadmapItem[] = [
   {
