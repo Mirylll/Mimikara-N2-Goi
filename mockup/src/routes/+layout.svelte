@@ -22,8 +22,8 @@
   const activeUnit = $derived(page.params.unit ?? '01');
   const activeWordsCount = $derived(page.data?.unit?.words.length ?? 0);
 
-  let scrollProgress = $state(0);
   let showTop = $state(false);
+  let progressBarEl = $state<HTMLDivElement | null>(null);
   let maxScroll = 0;
   let scrollRaf = 0;
 
@@ -54,10 +54,11 @@
 
   function updateScrollUI() {
     scrollRaf = 0;
-    const nextProgress =
-      maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
-    scrollProgress = nextProgress;
-    const nextShowTop = window.scrollY > 700;
+    const y = window.scrollY;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+    // Ghi trực tiếp vào DOM để mỗi frame không kích hoạt reactive update của Svelte.
+    if (progressBarEl) progressBarEl.style.transform = `scaleX(${ratio})`;
+    const nextShowTop = y > 700;
     if (showTop !== nextShowTop) showTop = nextShowTop;
   }
 
@@ -147,10 +148,13 @@
 
 <svelte:window onscroll={handleScroll} onkeydown={handleWindowKeydown} />
 
+<div class="bg-canvas" aria-hidden="true"></div>
+
 <div class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px]" aria-hidden="true">
   <div
+    bind:this={progressBarEl}
     class="h-full w-full origin-left bg-vermilion will-change-transform"
-    style={`transform: scaleX(${scrollProgress / 100})`}
+    style="transform: scaleX(0)"
   ></div>
 </div>
 

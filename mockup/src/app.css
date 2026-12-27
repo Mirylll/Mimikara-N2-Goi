@@ -148,10 +148,18 @@ html[data-theme='dark'] {
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Nền gradient tách thành lớp fixed riêng: trình duyệt chỉ vẽ một lần và
+     không phải repaint như `background-attachment: fixed` khi cuộn. */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-image:
       radial-gradient(900px 520px at 8% -6%, color-mix(in srgb, var(--vermilion) 6%, transparent), transparent 60%),
       radial-gradient(800px 500px at 98% 2%, color-mix(in srgb, var(--indigo) 7%, transparent), transparent 58%);
-    background-attachment: fixed;
   }
 
   body::before {
@@ -261,11 +269,19 @@ html[data-theme='dark'] {
   box-shadow: var(--shadow-card);
   padding: 1.5rem 1.5rem 1.35rem;
   scroll-margin-top: calc(var(--header-h) + 28px);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
   transition:
     border-color 0.22s ease,
     box-shadow 0.22s ease,
     transform 0.22s ease,
     background-color 0.22s ease;
+}
+
+/* Khi nhảy nhanh tới một từ xa, render toàn bộ thẻ để chiều cao trang chính xác
+   (content-visibility: auto dùng chiều cao ước lượng cho thẻ chưa hiển thị). */
+.word-list.is-jumping .word-card {
+  content-visibility: visible;
 }
 
 .word-card::before {

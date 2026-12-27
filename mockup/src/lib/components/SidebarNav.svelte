@@ -34,8 +34,8 @@
     </div>
     <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-paper-3">
       <div
-        class="h-full rounded-full bg-vermilion transition-[width] duration-500"
-        style="width: {percent}%"
+        class="h-full w-full origin-left rounded-full bg-vermilion transition-transform duration-500"
+        style="transform: scaleX({percent / 100})"
       ></div>
     </div>
     <p class="mt-2 text-[11px] leading-relaxed text-ink-3">

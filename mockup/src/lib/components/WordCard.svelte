@@ -17,7 +17,7 @@
   const meaning = $derived(word.meaning || word.headingMeaning);
 </script>
 
-<div class="reveal" style={`--i: ${Math.min(index, 9)}`}>
+<div class={index < 8 ? 'reveal' : undefined} style={index < 8 ? `--i: ${index}` : undefined}>
   <article
     id={`word-${word.no}`}
     class="word-card"

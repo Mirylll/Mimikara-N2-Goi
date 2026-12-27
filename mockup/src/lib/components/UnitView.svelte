@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { replaceState } from '$app/navigation';
   import { Minus, Plus, Type } from '@lucide/svelte';
   import type { Unit } from '$lib/types';
@@ -58,15 +58,31 @@
   });
 
   let targetNo = $state<string | null>(null);
+  let renderAll = $state(false);
   let flashTimer: ReturnType<typeof setTimeout> | undefined;
+  let renderTimer: ReturnType<typeof setTimeout> | undefined;
+  let scrollEndHandler: (() => void) | null = null;
 
-  function scrollToWord(no: string, updateHash = true) {
+  async function scrollToWord(no: string, updateHash = true) {
     const el = document.getElementById(`word-${no}`);
     if (!el) return;
-    const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Tạm tắt content-visibility để đích cuộn không bị lệch do chiều cao ước lượng.
+    renderAll = true;
+    await tick();
     el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+
+    if (scrollEndHandler) window.removeEventListener('scrollend', scrollEndHandler);
+    const stopRenderAll = () => {
+      scrollEndHandler = null;
+      renderAll = false;
+    };
+    scrollEndHandler = stopRenderAll;
+    window.addEventListener('scrollend', stopRenderAll, { once: true });
+    if (renderTimer) clearTimeout(renderTimer);
+    renderTimer = setTimeout(stopRenderAll, 1500);
+
     targetNo = no;
     if (flashTimer) clearTimeout(flashTimer);
     flashTimer = setTimeout(() => {
@@ -97,6 +113,8 @@
     return () => {
       if (hashTimer) clearTimeout(hashTimer);
       if (flashTimer) clearTimeout(flashTimer);
+      if (renderTimer) clearTimeout(renderTimer);
+      if (scrollEndHandler) window.removeEventListener('scrollend', scrollEndHandler);
     };
   });
 </script>
@@ -182,7 +200,7 @@
     </div>
   </div>
 
-  <div class="mt-5 space-y-4 sm:space-y-5">
+  <div class="word-list mt-5 space-y-4 sm:space-y-5" class:is-jumping={renderAll}>
     {#each words as word, index (word.no)}
       <WordCard {word} index={index} flashing={targetNo === word.no} />
     {/each}
