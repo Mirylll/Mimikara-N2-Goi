@@ -11,9 +11,10 @@
     X,
   } from '@lucide/svelte';
   import type { Example, Unit, Word } from '$lib/types';
+  import { containsKanji, getFuriganaTokens, hasFurigana } from '$lib/furigana';
   import { lockBodyScroll } from '$lib/scroll-lock';
   import { refreshFlashProgress } from '$lib/state.svelte';
-  import { parseInline } from '$lib/utils';
+  import FuriganaInline from './FuriganaInline.svelte';
 
   let {
     open = $bindable(false),
@@ -52,16 +53,20 @@
     deck.length ? Math.min(100, ((index + 1) / deck.length) * 100) : 0
   );
 
+  const hasKanji = $derived(
+    Boolean(current?.kanji) &&
+      current?.kanji !== '—' &&
+      current?.kanji !== '-' &&
+      containsKanji(current?.kanji ?? '')
+  );
   const jaWord = $derived.by(() => {
     if (!current) return '';
-    const hasKanji = Boolean(current.kanji) && current.kanji !== '—' && current.kanji !== '-';
     return hasKanji ? current.kanji : current.kana;
   });
-  const hasKanji = $derived(
-    Boolean(current?.kanji) && current?.kanji !== '—' && current?.kanji !== '-'
-  );
+  const wordTokens = $derived(current ? getFuriganaTokens(jaWord, current.kana) : null);
   const meaning = $derived(current ? current.meaning || current.headingMeaning : '');
   const example = $derived<Example | null>(current ? firstExample(current) : null);
+  const exampleHasRuby = $derived(example ? hasFurigana(example.ja, example.kana) : false);
   const displayNo = $derived(current ? String(current.no).padStart(2, '0') : '');
   const cardAriaLabel = $derived.by(() => {
     if (!current) return 'Thẻ flashcard';
@@ -530,8 +535,14 @@
                 </span>
                 <span class="flash-face-body">
                   {#if direction === 'jp-vi'}
-                    <span class="flash-word-ja" lang="ja">{jaWord}</span>
-                    {#if hasKanji}
+                    <span class="flash-word-ja" class:has-ruby={Boolean(wordTokens)} lang="ja">
+                      {#if wordTokens}
+                        <FuriganaInline ja={jaWord} kana={current.kana} />
+                      {:else}
+                        {jaWord}
+                      {/if}
+                    </span>
+                    {#if hasKanji && !wordTokens}
                       <span class="flash-word-kana" lang="ja">{current.kana}</span>
                     {/if}
                   {:else}
@@ -551,8 +562,14 @@
                 <span class="flash-face-body flash-back-body">
                   {#if direction === 'vi-jp'}
                     <span class="flash-back-word">
-                      <span class="flash-word-ja" lang="ja">{jaWord}</span>
-                      {#if hasKanji}
+                      <span class="flash-word-ja" class:has-ruby={Boolean(wordTokens)} lang="ja">
+                        {#if wordTokens}
+                          <FuriganaInline ja={jaWord} kana={current.kana} />
+                        {:else}
+                          {jaWord}
+                        {/if}
+                      </span>
+                      {#if hasKanji && !wordTokens}
                         <span class="flash-word-kana" lang="ja">{current.kana}</span>
                       {/if}
                     </span>
@@ -563,11 +580,9 @@
                   {#if example}
                     <span class="flash-example">
                       <span class="flash-example-ja" lang="ja">
-                        {#each parseInline(example.ja) as seg}
-                          {#if seg.strong}<strong>{seg.text}</strong>{:else}{seg.text}{/if}
-                        {/each}
+                        <FuriganaInline ja={example.ja} kana={example.kana} />
                       </span>
-                      {#if example.kana}
+                      {#if example.kana && !exampleHasRuby}
                         <span class="flash-example-kana" lang="ja">{example.kana}</span>
                       {/if}
                       {#if example.vi}

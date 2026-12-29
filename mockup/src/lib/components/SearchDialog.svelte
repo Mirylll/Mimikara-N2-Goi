@@ -5,8 +5,11 @@
   import { tick } from 'svelte';
   import type { SearchDoc } from '$lib/types';
   import { AVAILABLE_UNITS, AVAILABLE_WORDS } from '$lib/data/catalog.generated';
+  import { loadUnit } from '$lib/data/load';
   import { loadSearchIndex } from '$lib/data/search';
+  import { containsKanji, hasFurigana } from '$lib/furigana';
   import { normalizeText } from '$lib/utils';
+  import FuriganaInline from './FuriganaInline.svelte';
 
   let {
     open = $bindable(false),
@@ -176,6 +179,7 @@
   }
 
   function select(unitNo: string, no: string) {
+    void loadUnit(fetch, unitNo).catch(() => {});
     pending = { unitNo, no };
     open = false;
   }
@@ -304,6 +308,8 @@
           </div>
           <div role="listbox" aria-label="Kết quả tìm kiếm" class="space-y-0.5">
             {#each results as doc, i (doc.id)}
+              {@const docHasKanji = Boolean(doc.kanji) && doc.kanji !== '—' && doc.kanji !== '-' && containsKanji(doc.kanji)}
+              {@const docRuby = docHasKanji && hasFurigana(doc.kanji, doc.kana)}
               <button
                 type="button"
                 id={`search-opt-${i}`}
@@ -313,18 +319,25 @@
                 class="search-result"
                 data-active={i === activeIndex ? 'true' : 'false'}
                 onclick={() => select(doc.unitNo, doc.no)}
-                onmouseenter={() => (activeIndex = i)}
+                onmouseenter={() => {
+                  activeIndex = i;
+                  void loadUnit(fetch, doc.unitNo).catch(() => {});
+                }}
               >
                 <span class="search-result-no">{String(doc.no).padStart(2, '0')}</span>
                 <span class="min-w-0 flex-1">
                   <span class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                     <span
-                      class="font-jp-serif text-[1.05rem] font-bold leading-tight text-ink"
+                      class="search-result-word font-jp-serif text-[1.05rem] font-bold leading-tight text-ink"
                       lang="ja"
                     >
-                      {doc.kanji && doc.kanji !== '—' && doc.kanji !== '-' ? doc.kanji : doc.kana}
+                      {#if docRuby}
+                        <FuriganaInline ja={doc.kanji} kana={doc.kana} />
+                      {:else}
+                        {docHasKanji ? doc.kanji : doc.kana}
+                      {/if}
                     </span>
-                    {#if doc.kanji && doc.kanji !== '—' && doc.kanji !== '-'}
+                    {#if docHasKanji && !docRuby}
                       <span class="font-jp-sans text-[0.72rem] text-indigo" lang="ja">{doc.kana}</span>
                     {/if}
                   </span>

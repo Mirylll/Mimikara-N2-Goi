@@ -1,6 +1,8 @@
 <script lang="ts">
   import type { Word } from '$lib/types';
-  import { parseInline, splitTopLevelCommas } from '$lib/utils';
+  import { containsKanji, getFuriganaTokens, hasFurigana } from '$lib/furigana';
+  import { splitTopLevelCommas } from '$lib/utils';
+  import FuriganaInline from './FuriganaInline.svelte';
 
   let {
     word,
@@ -12,15 +14,28 @@
     flashing?: boolean;
   } = $props();
 
-  const hasKanji = $derived(Boolean(word.kanji) && word.kanji !== '—' && word.kanji !== '-');
+  const hasKanji = $derived(
+    Boolean(word.kanji) && word.kanji !== '—' && word.kanji !== '-' && containsKanji(word.kanji)
+  );
+  const displayJa = $derived(hasKanji ? word.kanji : word.kana);
+  const wordTokens = $derived(getFuriganaTokens(displayJa, word.kana));
   const displayNo = $derived(String(word.no).padStart(2, '0'));
   const meaning = $derived(word.meaning || word.headingMeaning);
+
+  // Ước lượng chiều cao thẻ để content-visibility có intrinsic size sát thực tế hơn,
+  // giảm lệch vị trí và công việc layout khi thẻ lần đầu vào viewport.
+  const cardEstimate = $derived.by(() => {
+    const exampleCount = word.senses.reduce((sum, sense) => sum + sense.examples.length, 0);
+    const senseHeaders = word.senses.filter((sense) => sense.label || sense.note).length;
+    return 185 + exampleCount * 84 + senseHeaders * 50 + word.expand.length * 43;
+  });
 </script>
 
 <div class={index < 8 ? 'reveal' : undefined} style={index < 8 ? `--i: ${index}` : undefined}>
   <article
     id={`word-${word.no}`}
     class="word-card"
+    style={`--card-estimate: ${cardEstimate}px`}
     data-flash={flashing ? 'true' : 'false'}
     aria-labelledby={`word-title-${word.no}`}
   >
@@ -32,10 +47,18 @@
 
     <div class="min-w-0 flex-1">
       <h3 id={`word-title-${word.no}`} class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-        <span class="word-kanji text-[1.75rem] sm:text-[1.95rem]" lang="ja">
-          {hasKanji ? word.kanji : word.kana}
+        <span
+          class="word-kanji text-[1.75rem] sm:text-[1.95rem]"
+          class:has-ruby={Boolean(wordTokens)}
+          lang="ja"
+        >
+          {#if wordTokens}
+            <FuriganaInline ja={displayJa} kana={word.kana} />
+          {:else}
+            {displayJa}
+          {/if}
         </span>
-        {#if hasKanji}
+        {#if hasKanji && !wordTokens}
           <span class="word-kana text-[0.86rem]" lang="ja">{word.kana}</span>
         {/if}
       </h3>
@@ -62,11 +85,12 @@
               {#if sense.examples.length}
                 <ol class="examples-list">
                   {#each sense.examples as ex, ei}
+                    {@const exHasRuby = hasFurigana(ex.ja, ex.kana)}
                     <li class="example-item flex gap-2.5">
                       <span class="ex-no" aria-hidden="true">{ei + 1}</span>
                       <div class="min-w-0 flex-1">
-                        <p class="ex-ja" lang="ja">{#each parseInline(ex.ja) as seg}{#if seg.strong}<strong>{seg.text}</strong>{:else}{seg.text}{/if}{/each}</p>
-                        {#if ex.kana}
+                        <p class="ex-ja" lang="ja"><FuriganaInline ja={ex.ja} kana={ex.kana} /></p>
+                        {#if ex.kana && !exHasRuby}
                           <p class="ex-kana" lang="ja">{ex.kana}</p>
                         {/if}
                         {#if ex.vi}

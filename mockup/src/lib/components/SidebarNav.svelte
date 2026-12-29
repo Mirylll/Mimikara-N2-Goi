@@ -3,6 +3,7 @@
   import type { RoadmapItem } from '$lib/types';
   import { TOTAL_UNITS, TOTAL_WORDS, UNIT_META } from '$lib/data/meta';
   import { AVAILABLE_UNITS, AVAILABLE_WORDS } from '$lib/data/catalog.generated';
+  import { loadUnit } from '$lib/data/load';
   import { flashKnown } from '$lib/state.svelte';
   import { unitHref } from '$lib/nav';
 
@@ -21,6 +22,11 @@
   const availableSet = new Set(AVAILABLE_UNITS);
   const percent = $derived(Math.min(100, (Number(activeUnit) / TOTAL_UNITS) * 100));
   const currentIndex = $derived(Math.max(1, roadmap.findIndex((r) => r.no === activeUnit) + 1));
+
+  function prefetchUnit(no: string) {
+    if (no === activeUnit) return;
+    void loadUnit(fetch, no).catch(() => {});
+  }
 </script>
 
 <div class="flex h-full flex-col">
@@ -75,6 +81,9 @@
           class="nav-item is-available"
           aria-label={`Mở Bài ${item.no} — ${meta.vi}`}
           onclick={() => onNavigate?.()}
+          onpointerenter={() => prefetchUnit(item.no)}
+          onpointerdown={() => prefetchUnit(item.no)}
+          onfocus={() => prefetchUnit(item.no)}
         >
           <span class="nav-no">{item.no}</span>
           <span class="min-w-0 flex-1">

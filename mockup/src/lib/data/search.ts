@@ -25,7 +25,7 @@ function decodeDoc(row: SearchDocTuple): SearchDoc {
 export function loadSearchIndex(): Promise<SearchDoc[]> {
   if (!indexPromise) {
     indexPromise = fetch(`${base}/data/search-index.json?v=${DATA_VERSION}`, {
-      cache: 'no-cache',
+      cache: 'force-cache',
     })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);

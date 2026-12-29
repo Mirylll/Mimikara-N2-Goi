@@ -110,13 +110,15 @@ mockup/
 │  │  │  ├─ UnitPage.svelte       # fetch dữ liệu bài + skeleton/error
 │  │  │  ├─ UnitHero.svelte       # hero theo từng bài
 │  │  │  ├─ UnitView.svelte       # thân trang dùng chung cho mọi bài
-│  │  │  ├─ WordCard.svelte       # thẻ từ + sense + ví dụ + pill
+│  │  │  ├─ WordCard.svelte       # thẻ từ + sense + ví dụ + pill + furigana
+│  │  │  ├─ FuriganaInline.svelte # render ruby từ token furigana
 │  │  │  ├─ FlashcardDialog.svelte # flashcard toàn màn hình + tiến độ theo bài
 │  │  │  └─ SearchDialog.svelte   # tìm kiếm toàn cục + điều hướng cross-unit
 │  │  ├─ data/
-│  │  │  ├─ load.ts               # loadUnit() fetch static/data/unitXX.json
+│  │  │  ├─ load.ts               # loadUnit() cache promise + prefetch dữ liệu bài
 │  │  │  ├─ search.ts             # loadSearchIndex() dùng chung cho prefetch/dialog
 │  │  │  └─ catalog.generated.ts  # metadata nhỏ + DATA_VERSION
+│  │  ├─ furigana.ts              # căn phiên âm lên cụm kanji (có memoize/fallback)
 │  │  ├─ lazy.svelte.ts           # helper tải component lazy
 │  │  ├─ scroll-lock.ts           # khoá cuộn body có bộ đếm
 │  │  ├─ state.svelte.ts          # theme, cỡ chữ, drawer, search, tiến độ flashcard
@@ -136,7 +138,8 @@ mockup/
 - **Tải dữ liệu theo bài**: HTML shell ~19 KB/trang, không chứa văn bản từ vựng; mở bài nào tải đúng `unitXX.json` bài đó. Skeleton hiển thị trong lúc tải, có trạng thái lỗi + thử lại.
 - **Tìm kiếm toàn cục**: MiniSearch trên 1.160 từ, `Ctrl/⌘ + K` hoặc `/`; chỉ mục gọn được prefetch khi hover/focus và tải khi mở dialog; chuẩn hóa tiếng Việt không dấu; kết quả có nhãn bài; chọn kết quả ở bài khác sẽ chuyển trang, cuộn tới thẻ và nhấp sáng.
 - **Flashcard theo bài**: nút kế bên “Tra từ nhanh”; lật thẻ, tự đánh giá Đã nhớ/Chưa nhớ (thẻ chưa nhớ xếp lại cuối hàng đợi một lần), lọc Chưa thuộc, đổi chiều Nhật↔Việt, xáo trộn, đặt lại; lưu tiến độ theo bài (`mk-flash-XX`), hiển thị trên nút Flashcard + roadmap và đồng bộ giữa các tab; phím `Space`/`←`/`→`/`1`/`2`/`Esc`, focus trap, vuốt ngang trên mobile.
-- **Đọc dễ**: tăng/giảm cỡ chữ 90%–125%, sáng/tối, lưu `localStorage`; thanh tiến độ đọc dùng `scaleX`; thẻ ngoài viewport dùng `content-visibility: auto`; nút lên đầu trang.
+- **Furigana trên đầu kanji**: `furigana.ts` căn phiên âm lên từng cụm kanji (khớp ~98,6% câu ví dụ, giữ `**highlight**`); áp dụng cho tiêu đề từ, ví dụ, flashcard, kết quả tìm kiếm; câu lệch phiên âm tự fallback dòng kana.
+- **Đọc dễ & mượt**: tăng/giảm cỡ chữ 90%–125%, sáng/tối, lưu `localStorage`; thanh tiến độ đọc dùng `scaleX`; thẻ ngoài viewport dùng `content-visibility: auto` với `contain-intrinsic-size` ước lượng theo nội dung; dữ liệu bài cache promise + prefetch khi hover/focus; `ResizeObserver` đo chiều cao trang theo rAF và trì hoãn lúc cuộn; noise gộp vào `.bg-canvas`; nút lên đầu trang.
 - **Nhảy nhanh** theo nhóm 10 từ; deep-link `#word-N` mở đúng từ khi tải trang.
 - **Responsive** 320px → desktop, drawer mobile, tôn trọng `prefers-reduced-motion`, hỗ trợ bàn phím và ARIA.
 - **Chất “sách Nhật”**: giấy ấm, chu sa `#C5422A`, chàm `#2B4A6B`, serif Kanji, hoa văn giấy nhẹ, thẻ từ đánh số kiểu sổ tay.

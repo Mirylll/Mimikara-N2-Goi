@@ -30,6 +30,9 @@
   let progressBarEl = $state<HTMLDivElement | null>(null);
   let maxScroll = 0;
   let scrollRaf = 0;
+  let measureRaf = 0;
+  let measureTimer: ReturnType<typeof setTimeout> | undefined;
+  let lastScrollAt = -Infinity;
 
   // SearchDialog (kèm MiniSearch + bits-ui Dialog) được tải lazy khi cần,
   // để không nằm trong bundle khởi động của mọi trang.
@@ -53,6 +56,7 @@
 
   function updateScrollUI() {
     scrollRaf = 0;
+    lastScrollAt = performance.now();
     const y = window.scrollY;
     const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
     // Ghi trực tiếp vào DOM để mỗi frame không kích hoạt reactive update của Svelte.
@@ -64,6 +68,40 @@
   function handleScroll() {
     if (scrollRaf) return;
     scrollRaf = requestAnimationFrame(updateScrollUI);
+  }
+
+  function runMeasure() {
+    measureRaf = 0;
+    measureScroll();
+    handleScroll();
+  }
+
+  /**
+   * Đo lại chiều cao trang (đọc layout) theo rAF/debounce và tránh đo khi đang cuộn.
+   * `content-visibility: auto` làm chiều cao trang thay đổi liên tục lúc cuộn, nên
+   * ResizeObserver không được đọc `scrollHeight` ngay trong mỗi callback.
+   */
+  function scheduleMeasure() {
+    if (measureRaf || measureTimer) return;
+    const idleFor = performance.now() - lastScrollAt;
+    if (idleFor >= 140 && !scrollRaf) {
+      measureRaf = requestAnimationFrame(() => {
+        measureRaf = 0;
+        if (performance.now() - lastScrollAt < 120 || scrollRaf) {
+          scheduleMeasure();
+          return;
+        }
+        runMeasure();
+      });
+      return;
+    }
+    measureTimer = setTimeout(
+      () => {
+        measureTimer = undefined;
+        scheduleMeasure();
+      },
+      Math.max(140 - idleFor, 100)
+    );
   }
 
   function closeDrawer() {
@@ -116,17 +154,15 @@
     };
     window.addEventListener('storage', onStorage);
 
-    // Nội dung bài học/font tải xong làm thay đổi chiều cao trang — đo lại một lần
-    // thay vì đọc layout trong mỗi sự kiện scroll.
+    // Nội dung bài học/font tải xong làm thay đổi chiều cao trang — gom lại đo một lần
+    // bằng rAF và trì hoãn tới khi người dùng ngừng cuộn.
     const observer = new ResizeObserver(() => {
-      measureScroll();
-      handleScroll();
+      scheduleMeasure();
     });
     observer.observe(document.body);
 
     const onResize = () => {
-      measureScroll();
-      handleScroll();
+      scheduleMeasure();
     };
     window.addEventListener('resize', onResize, { passive: true });
 
@@ -135,13 +171,14 @@
       window.removeEventListener('resize', onResize);
       window.removeEventListener('storage', onStorage);
       if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      if (measureRaf) cancelAnimationFrame(measureRaf);
+      if (measureTimer) clearTimeout(measureTimer);
     };
   });
 
   afterNavigate(() => {
     ui.drawerOpen = false;
-    measureScroll();
-    handleScroll();
+    scheduleMeasure();
   });
 
   $effect(() => {
