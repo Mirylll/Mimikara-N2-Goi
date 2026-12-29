@@ -1,6 +1,9 @@
 <script lang="ts">
   import { RotateCcw } from '@lucide/svelte';
+  import { browser } from '$app/environment';
+  import { base } from '$app/paths';
   import type { Unit } from '$lib/types';
+  import { DATA_VERSION } from '$lib/data/catalog.generated';
   import { loadUnit } from '$lib/data/load';
   import { UNIT_META } from '$lib/data/meta';
   import { unitHref } from '$lib/nav';
@@ -48,6 +51,16 @@
 
 <svelte:head>
   <title>Mimikara N2 · Bài {unitNo} — {meta.vi}</title>
+  {#if !browser}
+    <!-- Chỉ chèn lúc prerender để trình duyệt tải sớm JSON; khi chuyển bài phía client
+         dữ liệu đã được prefetch/cache theo promise nên không cần preload lại. -->
+    <link
+      rel="preload"
+      as="fetch"
+      crossorigin="anonymous"
+      href={`${base}/data/unit${unitNo}.json?v=${DATA_VERSION}`}
+    />
+  {/if}
 </svelte:head>
 
 {#if unit}

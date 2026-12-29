@@ -66,10 +66,10 @@ Website tra cứu / học từ vựng JLPT N2 theo bộ sách **耳から覚え�
 
 - **Đủ 13 bài** với route riêng: `/` là Bài 01, các bài còn lại ở `/bai/02/` … `/bai/13/`.
 - **Dữ liệu tải theo bài**: HTML chỉ là khung giao diện + skeleton; khi mở bài mới tải đúng `unitXX.json`, không nhúng toàn bộ 1.160 từ vào index.
-- **Tìm kiếm toàn cục**: MiniSearch trên 1.160 từ; chỉ mục gọn được prefetch khi hover/focus nút tìm và dùng chung promise khi mở dialog; tìm tiếng Việt không dấu, kanji, kana, nghĩa, ví dụ; kết quả ghi rõ bài và tự chuyển trang, cuộn tới đúng từ.
+- **Tìm kiếm toàn cục**: MiniSearch trên 1.160 từ; chỉ mục gọn được prefetch khi hover/focus nút tìm và dùng chung promise khi mở dialog; debounce ~70ms khi gõ để không chạy lại tìm kiếm/ render ở từng phím; tìm tiếng Việt không dấu, kanji, kana, nghĩa, ví dụ; kết quả ghi rõ bài và tự chuyển trang, cuộn tới đúng từ.
 - **Flashcard theo bài**: nút kế bên “Tra từ nhanh”; lật thẻ, tự đánh giá Đã nhớ/Chưa nhớ (thẻ chưa nhớ được xếp lại cuối hàng đợi), lọc Chưa thuộc, đổi chiều Nhật↔Việt, xáo trộn, đặt lại; lưu tiến độ theo bài trong `localStorage`, hiển thị trên nút Flashcard và lộ trình; hỗ trợ phím `Space`/`←`/`→`/`1`/`2`/`Esc`, focus trap và vuốt ngang trên mobile.
 - **Furigana trên đầu kanji**: phiên âm hiển thị bằng `<ruby>` phía trên từng cụm kanji ở tiêu đề từ, câu ví dụ, flashcard và kết quả tìm kiếm; câu không căn khớp tự giữ dòng kana fallback.
-- **Điều hướng nhanh**: sidebar lộ trình desktop, drawer mobile, nhảy theo nhóm 10 từ, thanh tiến độ đọc; dữ liệu bài được cache theo promise và prefetch khi hover/focus lộ trình hoặc kết quả tìm kiếm.
+- **Điều hướng nhanh**: sidebar lộ trình desktop, drawer mobile, nhảy theo nhóm 10 từ, thanh tiến độ đọc; dữ liệu bài được cache theo promise, preload JSON của bài hiện tại và font JP quan trọng trong HTML, prefetch khi hover/focus lộ trình hoặc kết quả tìm kiếm và tự tải trước bài kế tiếp lúc trang rảnh (bỏ qua khi bật tiết kiệm dữ liệu / mạng 2G).
 - **Tiện ích đọc**: tăng/giảm cỡ chữ (90%–125%), Dark / Light mode — lưu lựa chọn trong trình duyệt.
 - Responsive từ 320px, hỗ trợ bàn phím (`Ctrl/⌘ + K`, `/`), ARIA và `prefers-reduced-motion`.
 

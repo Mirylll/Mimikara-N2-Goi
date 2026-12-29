@@ -258,6 +258,10 @@ html[data-theme='dark'] {
     0 6px 16px -8px color-mix(in srgb, var(--vermilion) 80%, transparent);
 }
 
+.word-list {
+  container-type: inline-size;
+}
+
 .word-card {
   position: relative;
   border: 1px solid var(--line);
@@ -279,6 +283,35 @@ html[data-theme='dark'] {
    (content-visibility: auto dùng chiều cao ước lượng cho thẻ chưa hiển thị). */
 .word-list.is-jumping .word-card {
   content-visibility: visible;
+}
+
+/* Ước lượng chiều cao theo bề rộng thực của danh sách: màn càng hẹp, ví dụ và
+   pill xuống dòng càng nhiều nên thẻ càng cao. */
+@container (max-width: 400px) {
+  .word-card {
+    contain-intrinsic-size: auto
+      calc(
+        155px + var(--est-ex, 0) * 170px + var(--est-sh, 0) * 22px + var(--est-exp, 0) * 70px
+      );
+  }
+}
+
+@container (min-width: 401px) and (max-width: 480px) {
+  .word-card {
+    contain-intrinsic-size: auto
+      calc(
+        160px + var(--est-ex, 0) * 155px + var(--est-sh, 0) * 20px + var(--est-exp, 0) * 62px
+      );
+  }
+}
+
+@container (min-width: 481px) and (max-width: 780px) {
+  .word-card {
+    contain-intrinsic-size: auto
+      calc(
+        160px + var(--est-ex, 0) * 115px + var(--est-sh, 0) * 20px + var(--est-exp, 0) * 47px
+      );
+  }
 }
 
 .word-card::before {
@@ -921,8 +954,7 @@ html[data-theme='dark'] .hero-grid {
   position: fixed;
   inset: 0;
   z-index: 65;
-  background: color-mix(in srgb, #0b0a08 34%, transparent);
-  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, #0b0a08 42%, transparent);
   animation: fade-in 0.2s ease both;
 }
 
@@ -1137,8 +1169,7 @@ html[data-theme='dark'] .hero-grid {
 /* ---------- search dialog ---------- */
 
 .search-overlay {
-  background: color-mix(in srgb, #0b0a08 42%, transparent);
-  backdrop-filter: blur(4px);
+  background: color-mix(in srgb, #0b0a08 52%, transparent);
   animation: fade-in 0.18s ease both;
 }
 

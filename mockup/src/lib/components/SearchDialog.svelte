@@ -64,9 +64,12 @@
   let engineLoading = $state(false);
   let engineError = $state<string | null>(null);
   let query = $state('');
+  let inputValue = $state('');
   let activeIndex = $state(0);
   let inputEl = $state<HTMLInputElement | null>(null);
   let pending = $state<{ unitNo: string; no: string } | null>(null);
+  let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+  const SEARCH_DEBOUNCE_MS = 70;
 
   const suggestions = ['binh thuong', 'cuoc doi', 'kho khan', '人生', 'じんせい', 'that thuong'];
   const trimmed = $derived(query.trim());
@@ -127,29 +130,51 @@
       .filter((doc): doc is SearchDoc => Boolean(doc));
   });
 
+  function cancelDebounce() {
+    if (debounceTimer) {
+      clearTimeout(debounceTimer);
+      debounceTimer = undefined;
+    }
+  }
+
   $effect(() => {
     if (open) {
+      cancelDebounce();
       query = '';
+      inputValue = '';
       activeIndex = 0;
       tick().then(() => inputEl?.focus());
     }
   });
 
+  $effect(() => () => cancelDebounce());
+
   function clearQuery() {
+    cancelDebounce();
     query = '';
+    inputValue = '';
     activeIndex = 0;
     tick().then(() => inputEl?.focus());
   }
 
   function applySuggestion(value: string) {
+    cancelDebounce();
     query = value;
+    inputValue = value;
     activeIndex = 0;
     tick().then(() => inputEl?.focus());
   }
 
   function onInput(event: Event) {
-    query = (event.currentTarget as HTMLInputElement).value;
+    const value = (event.currentTarget as HTMLInputElement).value;
+    inputValue = value;
     activeIndex = 0;
+    cancelDebounce();
+    // Gõ nhanh không chạy lại MiniSearch + render kết quả ở từng phím.
+    debounceTimer = setTimeout(() => {
+      debounceTimer = undefined;
+      query = value;
+    }, SEARCH_DEBOUNCE_MS);
   }
 
   function scrollActiveIntoView() {
@@ -173,6 +198,15 @@
       }
     } else if (event.key === 'Enter') {
       event.preventDefault();
+      if (debounceTimer) {
+        cancelDebounce();
+        query = inputValue;
+        tick().then(() => {
+          const chosen = results[activeIndex];
+          if (chosen) select(chosen.unitNo, chosen.no);
+        });
+        return;
+      }
       const chosen = results[activeIndex];
       if (chosen) select(chosen.unitNo, chosen.no);
     }
@@ -212,7 +246,7 @@
         <Search size={18} strokeWidth={2.1} class="shrink-0 text-vermilion" />
         <input
           bind:this={inputEl}
-          value={query}
+          value={inputValue}
           oninput={onInput}
           onkeydown={onInputKeydown}
           type="search"
@@ -224,7 +258,7 @@
           aria-label="Từ khóa tìm kiếm"
           class="min-w-0 flex-1 bg-transparent text-[0.95rem] font-medium text-ink outline-none placeholder:text-ink-3"
         />
-        {#if query}
+        {#if inputValue}
           <button
             type="button"
             class="icon-btn h-8 min-w-8 px-0"

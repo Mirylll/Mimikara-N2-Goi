@@ -7,10 +7,14 @@
   import AppHeader from '$lib/components/AppHeader.svelte';
   import SidebarNav from '$lib/components/SidebarNav.svelte';
   import { AVAILABLE_UNITS, ROADMAP } from '$lib/data/catalog.generated';
+  import { loadUnit } from '$lib/data/load';
   import { loadSearchIndex } from '$lib/data/search';
   import { createLazyLoader } from '$lib/lazy.svelte';
   import { lockBodyScroll } from '$lib/scroll-lock';
   import { unitHref } from '$lib/nav';
+  import serifJpUrl from '$lib/assets/fonts/noto-serif-jp-700.woff2?url';
+  import sansJp400Url from '$lib/assets/fonts/noto-sans-jp-400.woff2?url';
+  import sansJp700Url from '$lib/assets/fonts/noto-sans-jp-700.woff2?url';
   import {
     initReadingPrefs,
     openSearch,
@@ -48,6 +52,44 @@
 
   $effect(() => {
     if (ui.searchOpen) loadSearchDialog();
+  });
+
+  // Sau khi trang ổn định, tải trước bài kế tiếp (trừ khi tiết kiệm dữ liệu)
+  // để lần chuyển bài không phải chờ JSON.
+  $effect(() => {
+    const current = activeUnit;
+    const index = AVAILABLE_UNITS.indexOf(current);
+    const nextUnit = index >= 0 ? AVAILABLE_UNITS[index + 1] : undefined;
+    const conn = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+    if (
+      !nextUnit ||
+      conn?.saveData ||
+      conn?.effectiveType === 'slow-2g' ||
+      conn?.effectiveType === '2g'
+    ) {
+      return;
+    }
+
+    const prefetch = () => {
+      void loadUnit(fetch, nextUnit).catch(() => {});
+    };
+    let idleId: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (typeof requestIdleCallback === 'function') {
+      idleId = requestIdleCallback(prefetch, { timeout: 2500 });
+    } else {
+      timer = setTimeout(prefetch, 1200);
+    }
+    return () => {
+      if (idleId !== undefined && typeof cancelIdleCallback === 'function') {
+        cancelIdleCallback(idleId);
+      }
+      if (timer) clearTimeout(timer);
+    };
   });
 
   function measureScroll() {
@@ -186,6 +228,12 @@
     return lockBodyScroll();
   });
 </script>
+
+<svelte:head>
+  <link rel="preload" href={serifJpUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href={sansJp400Url} as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href={sansJp700Url} as="font" type="font/woff2" crossorigin="anonymous" />
+</svelte:head>
 
 <svelte:window onscroll={handleScroll} onkeydown={handleWindowKeydown} />
 

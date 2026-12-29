@@ -24,18 +24,23 @@
 
   // Ước lượng chiều cao thẻ để content-visibility có intrinsic size sát thực tế hơn,
   // giảm lệch vị trí và công việc layout khi thẻ lần đầu vào viewport.
-  const cardEstimate = $derived.by(() => {
+  // Giá trị mặc định dùng cho màn rộng; CSS container query chọn công thức hẹp hơn
+  // (chữ xuống dòng nhiều hơn) theo bề rộng thực của danh sách.
+  const counts = $derived.by(() => {
     const exampleCount = word.senses.reduce((sum, sense) => sum + sense.examples.length, 0);
     const senseHeaders = word.senses.filter((sense) => sense.label || sense.note).length;
-    return 185 + exampleCount * 84 + senseHeaders * 50 + word.expand.length * 43;
+    return { exampleCount, senseHeaders, expandCount: word.expand.length };
   });
+  const cardEstimate = $derived(
+    185 + counts.exampleCount * 105 + counts.senseHeaders * 25 + counts.expandCount * 35
+  );
 </script>
 
 <div class={index < 8 ? 'reveal' : undefined} style={index < 8 ? `--i: ${index}` : undefined}>
   <article
     id={`word-${word.no}`}
     class="word-card"
-    style={`--card-estimate: ${cardEstimate}px`}
+    style={`--card-estimate: ${cardEstimate}px; --est-ex: ${counts.exampleCount}; --est-sh: ${counts.senseHeaders}; --est-exp: ${counts.expandCount}`}
     data-flash={flashing ? 'true' : 'false'}
     aria-labelledby={`word-title-${word.no}`}
   >
