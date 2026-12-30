@@ -205,11 +205,12 @@ function parseMarkdown(md) {
 }
 
 /**
- * Mỗi doc là một mảng gọn [unitNo, no, kanji, kana, meaning, headingMeaning, searchVi, searchJa]
- * để giảm dung lượng JSON. Không lặp lại kanji/kana/meaning trong searchVi/searchJa
- * (đã có field riêng), bỏ phiên âm ví dụ và ký hiệu ** để index nhẹ hơn.
- * Nội dung expand chỉ nằm ở searchJa (vẫn khớp cả truy vấn tiếng Việt vì MiniSearch
- * tìm trên mọi field).
+ * Mỗi doc là một mảng gọn
+ * [unitNo, no, kanji, kana, meaning, headingMeaning, extra, exampleVi, exampleJa].
+ *
+ * Tách rõ dữ liệu đầu mục (`extra`: nhãn/nghĩa phụ + nội dung mở rộng) khỏi câu ví dụ
+ * (`exampleVi`/`exampleJa`) để tìm kiếm ưu tiên khớp đầu mục và không trộn kết quả
+ * chỉ khớp trong ví dụ vào danh sách chính. Bỏ ký hiệu `**` và phiên âm ví dụ cho gọn.
  */
 function buildSearchDocs(units) {
   const clean = (value) =>
@@ -234,13 +235,11 @@ function buildSearchDocs(units) {
         w.meaning || w.headingMeaning || '',
         w.headingMeaning || '',
         join([
-          ...w.senses.flatMap((s) => [s.label, s.note, ...s.examples.map((e) => e.vi)]),
-          ...w.expand.map((e) => e.label),
+          ...w.senses.flatMap((s) => [s.label, s.note]),
+          ...w.expand.flatMap((e) => [e.type, e.label, e.content]),
         ]),
-        join([
-          ...w.senses.flatMap((s) => s.examples.map((e) => e.ja)),
-          ...w.expand.map((e) => e.content),
-        ]),
+        join(w.senses.flatMap((s) => s.examples.map((e) => e.vi))),
+        join(w.senses.flatMap((s) => s.examples.map((e) => e.ja))),
       ]);
     }
   }

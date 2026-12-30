@@ -13,8 +13,9 @@ function decodeDoc(row: SearchDocTuple): SearchDoc {
     kana: row[3],
     meaning: row[4],
     headingMeaning: row[5],
-    searchVi: row[6],
-    searchJa: row[7],
+    extra: row[6],
+    exampleVi: row[7],
+    exampleJa: row[8],
   };
 }
 

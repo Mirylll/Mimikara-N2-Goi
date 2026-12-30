@@ -19,11 +19,19 @@
     onSelect: (unitNo: string, no: string) => void;
   } = $props();
 
+  const HEAD_FIELDS = ['kanji', 'kana', 'meaning', 'headingMeaning', 'extra'];
+  const EXAMPLE_FIELDS = ['exampleVi', 'exampleJa'];
+  const JAPANESE_RE = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
+  const MAX_HEAD_RESULTS = 30;
+  const MAX_EXAMPLE_RESULTS = 10;
+
   type SearchEngine = {
     mini: MiniSearch<SearchDoc>;
+    docs: SearchDoc[];
     docsByKey: Map<string, SearchDoc>;
     /** Cache chuỗi đã chuẩn hoá cho fallback tìm chuỗi con (chỉ dựng khi cần). */
-    haystacks: Map<string, string>;
+    headHaystacks: Map<string, string>;
+    exampleHaystacks: Map<string, string>;
   };
 
   function buildEngine(docs: SearchDoc[]): SearchEngine {
@@ -34,30 +42,177 @@
 
     const mini = new MiniSearch<SearchDoc>({
       idField: 'id',
-      fields: ['kanji', 'kana', 'meaning', 'headingMeaning', 'searchVi', 'searchJa'],
+      fields: [...HEAD_FIELDS, ...EXAMPLE_FIELDS],
       storeFields: ['unitNo', 'no'],
       processTerm: (term) => normalizeText(term),
       searchOptions: {
         prefix: true,
         fuzzy: (term) => (term.length >= 5 ? 0.15 : false),
         combineWith: 'AND',
-        boost: { kanji: 3, kana: 3, meaning: 1.6, headingMeaning: 1.5, searchVi: 0.6, searchJa: 0.5 },
+        boost: {
+          kanji: 3,
+          kana: 3,
+          meaning: 1.6,
+          headingMeaning: 1.5,
+          extra: 0.8,
+          exampleVi: 0.4,
+          exampleJa: 0.3,
+        },
       },
     });
     mini.addAll(docs);
 
-    return { mini, docsByKey, haystacks: new Map() };
+    return {
+      mini,
+      docs,
+      docsByKey,
+      headHaystacks: new Map(),
+      exampleHaystacks: new Map(),
+    };
   }
 
-  function haystackOf(engine: SearchEngine, doc: SearchDoc): string {
-    let haystack = engine.haystacks.get(doc.id);
+  function headHaystackOf(engine: SearchEngine, doc: SearchDoc): string {
+    let haystack = engine.headHaystacks.get(doc.id);
     if (haystack === undefined) {
       haystack = normalizeText(
-        `${doc.kanji} ${doc.kana} ${doc.meaning} ${doc.headingMeaning} ${doc.searchVi} ${doc.searchJa}`
+        `${doc.kanji} ${doc.kana} ${doc.meaning} ${doc.headingMeaning} ${doc.extra}`
       );
-      engine.haystacks.set(doc.id, haystack);
+      engine.headHaystacks.set(doc.id, haystack);
     }
     return haystack;
+  }
+
+  function exampleHaystackOf(engine: SearchEngine, doc: SearchDoc): string {
+    let haystack = engine.exampleHaystacks.get(doc.id);
+    if (haystack === undefined) {
+      haystack = normalizeText(`${doc.exampleVi} ${doc.exampleJa}`);
+      engine.exampleHaystacks.set(doc.id, haystack);
+    }
+    return haystack;
+  }
+
+  function displayKanji(doc: SearchDoc): string {
+    return doc.kanji && doc.kanji !== '—' && doc.kanji !== '-' ? doc.kanji : '';
+  }
+
+  /**
+   * Truy vấn kanji/kana: tìm chuỗi con trực tiếp trong kanji & kana để `人` ra đủ
+   * 人 / 人間 / 主人 / 他人... (MiniSearch chỉ khớp đầu token nên bỏ sót từ ghép).
+   * Ưu tiên khớp chính xác > đầu từ > giữa từ.
+   */
+  function matchKanjiKana(engine: SearchEngine, raw: string): SearchDoc[] {
+    const query = raw.trim();
+    if (!query || !JAPANESE_RE.test(query)) return [];
+    const isKanjiQuery = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/.test(query);
+    const isKanaQuery = /[\u3040-\u30ff]/.test(query);
+    const scored: { doc: SearchDoc; score: number }[] = [];
+
+    for (const doc of engine.docs) {
+      let score = 0;
+      if (isKanjiQuery) {
+        const kanji = displayKanji(doc);
+        if (kanji === query) score = Math.max(score, 120);
+        else if (kanji.startsWith(query)) score = Math.max(score, 90);
+        else if (kanji.includes(query)) score = Math.max(score, 60);
+      }
+      if (isKanaQuery) {
+        if (doc.kana === query) score = Math.max(score, 115);
+        else if (doc.kana.startsWith(query)) score = Math.max(score, 85);
+        else if (doc.kana.includes(query)) score = Math.max(score, 55);
+      }
+      if (score > 0) scored.push({ doc, score });
+    }
+
+    scored.sort(
+      (a, b) =>
+        b.score - a.score ||
+        a.doc.unitNo.localeCompare(b.doc.unitNo) ||
+        Number(a.doc.no) - Number(b.doc.no)
+    );
+    return scored.slice(0, MAX_HEAD_RESULTS).map((item) => item.doc);
+  }
+
+  /** Tìm trong đầu mục (kanji, kana, nghĩa, heading, nhóm mở rộng). */
+  function searchHead(engine: SearchEngine, raw: string, normalized: string): SearchDoc[] {
+    const direct = matchKanjiKana(engine, raw);
+    if (direct.length > 0) return direct;
+
+    const options = {
+      fields: HEAD_FIELDS,
+      prefix: normalized.length >= 2,
+      fuzzy: (term: string) => (term.length >= 5 ? 0.15 : false),
+      combineWith: 'AND' as const,
+      boost: { kanji: 3, kana: 3, meaning: 1.6, headingMeaning: 1.5, extra: 0.8 },
+    };
+    let hits = engine.mini.search(normalized, options);
+    if (hits.length === 0) {
+      hits = engine.mini.search(normalized, {
+        ...options,
+        combineWith: 'OR',
+        fuzzy: 0.25,
+      });
+    }
+
+    const docs: SearchDoc[] = [];
+    const seen = new Set<string>();
+    for (const hit of hits) {
+      const id = String(hit.id);
+      if (seen.has(id)) continue;
+      const doc = engine.docsByKey.get(id);
+      if (!doc) continue;
+      seen.add(id);
+      docs.push(doc);
+      if (docs.length >= MAX_HEAD_RESULTS) break;
+    }
+    if (docs.length > 0) return docs;
+
+    for (const doc of engine.docs) {
+      if (headHaystackOf(engine, doc).includes(normalized)) {
+        docs.push(doc);
+        if (docs.length >= MAX_HEAD_RESULTS) break;
+      }
+    }
+    return docs;
+  }
+
+  /** Fallback: chỉ chạy khi đầu mục không có kết quả, tìm trong câu ví dụ. */
+  function searchExamples(engine: SearchEngine, normalized: string): SearchDoc[] {
+    const options = {
+      fields: EXAMPLE_FIELDS,
+      prefix: true,
+      fuzzy: (term: string) => (term.length >= 5 ? 0.15 : false),
+      combineWith: 'AND' as const,
+      boost: { exampleVi: 1, exampleJa: 1 },
+    };
+    let hits = engine.mini.search(normalized, options);
+    if (hits.length === 0) {
+      hits = engine.mini.search(normalized, {
+        ...options,
+        combineWith: 'OR',
+        fuzzy: 0.25,
+      });
+    }
+
+    const docs: SearchDoc[] = [];
+    const seen = new Set<string>();
+    for (const hit of hits) {
+      const id = String(hit.id);
+      if (seen.has(id)) continue;
+      const doc = engine.docsByKey.get(id);
+      if (!doc) continue;
+      seen.add(id);
+      docs.push(doc);
+      if (docs.length >= MAX_EXAMPLE_RESULTS) break;
+    }
+    if (docs.length > 0) return docs;
+
+    for (const doc of engine.docs) {
+      if (exampleHaystackOf(engine, doc).includes(normalized)) {
+        docs.push(doc);
+        if (docs.length >= MAX_EXAMPLE_RESULTS) break;
+      }
+    }
+    return docs;
   }
 
   let engine = $state.raw<SearchEngine | null>(null);
@@ -99,36 +254,25 @@
     void fetchSearchIndex();
   });
 
-  const results = $derived.by(() => {
+  const searchState = $derived.by(() => {
     const q = trimmed;
     const eng = engine;
-    if (!q || !eng) return [] as SearchDoc[];
-    const normalized = normalizeText(q);
-    const ids = new Set<string>();
+    if (!q || !eng) return { head: [] as SearchDoc[], examples: [] as SearchDoc[] };
+    const normalized = normalizeText(q).trim();
+    if (!normalized) return { head: [] as SearchDoc[], examples: [] as SearchDoc[] };
 
-    let hits = eng.mini.search(normalized);
-    if (hits.length === 0) {
-      hits = eng.mini.search(normalized, { combineWith: 'OR', fuzzy: 0.25 });
-    }
-
-    for (const hit of hits) {
-      ids.add(String(hit.id));
-      if (ids.size >= 30) break;
-    }
-
-    if (ids.size === 0) {
-      for (const doc of eng.docsByKey.values()) {
-        if (haystackOf(eng, doc).includes(normalized)) {
-          ids.add(doc.id);
-          if (ids.size >= 30) break;
-        }
-      }
-    }
-
-    return [...ids]
-      .map((id) => eng.docsByKey.get(id))
-      .filter((doc): doc is SearchDoc => Boolean(doc));
+    const head = searchHead(eng, q, normalized);
+    if (head.length > 0) return { head, examples: [] as SearchDoc[] };
+    // Tách riêng kết quả khớp trong câu ví dụ để `人` không lẫn các từ chỉ
+    // tình cờ có chữ 人 trong ví dụ (ví dụ 例える với 「人生は…」).
+    const examples = searchExamples(eng, normalized);
+    return { head: [] as SearchDoc[], examples };
   });
+
+  const headResults = $derived(searchState.head);
+  const exampleResults = $derived(searchState.examples);
+  const isExampleOnly = $derived(headResults.length === 0 && exampleResults.length > 0);
+  const results = $derived(isExampleOnly ? exampleResults : headResults);
 
   function cancelDebounce() {
     if (debounceTimer) {
@@ -286,8 +430,8 @@
               Tìm nhanh trong {totalWords} từ của {unitCount} bài
             </p>
             <p class="mx-auto mt-1.5 max-w-[38ch] text-[0.8rem] leading-relaxed text-ink-3">
-              Gõ tiếng Việt không dấu, kanji hoặc kana. Kết quả khớp cả nghĩa, ví dụ và nhóm mở
-              rộng.
+              Gõ tiếng Việt không dấu, kanji hoặc kana. Ưu tiên khớp từ vựng; nếu không có mới tìm
+              trong câu ví dụ.
             </p>
             <div class="mt-4 flex flex-wrap items-center justify-center gap-1.5">
               <span class="mr-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-3">
@@ -337,9 +481,14 @@
           <div
             class="flex items-center justify-between px-3 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-[0.15em] text-ink-3"
           >
-            <span>Kết quả phù hợp</span>
+            <span>{isExampleOnly ? 'Khớp trong ví dụ' : 'Kết quả phù hợp'}</span>
             <span>{results.length} từ</span>
           </div>
+          {#if isExampleOnly}
+            <p class="px-3 pb-2 text-[0.75rem] leading-relaxed text-ink-3">
+              Không có từ nào khớp đầu mục. Đây là các từ có câu ví dụ chứa “{trimmed}”.
+            </p>
+          {/if}
           <div role="listbox" aria-label="Kết quả tìm kiếm" class="space-y-0.5">
             {#each results as doc, i (doc.id)}
               {@const docHasKanji = Boolean(doc.kanji) && doc.kanji !== '—' && doc.kanji !== '-' && containsKanji(doc.kanji)}

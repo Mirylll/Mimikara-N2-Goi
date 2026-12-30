@@ -55,8 +55,9 @@ export type SearchDocTuple = [
   kana: string,
   meaning: string,
   headingMeaning: string,
-  searchVi: string,
-  searchJa: string,
+  extra: string,
+  exampleVi: string,
+  exampleJa: string,
 ];
 
 /** Một tài liệu tìm kiếm đã giải mã (chỉ chứa dữ liệu cần cho tìm kiếm). */
@@ -68,6 +69,15 @@ export type SearchDoc = {
   kana: string;
   meaning: string;
   headingMeaning: string;
-  searchVi: string;
-  searchJa: string;
+  /** Nhãn/nghĩa phụ và nội dung nhóm mở rộng (thuộc đầu mục). */
+  extra: string;
+  /** Câu ví dụ tiếng Việt (chỉ dùng cho fallback "Khớp trong ví dụ"). */
+  exampleVi: string;
+  /** Câu ví dụ tiếng Nhật (chỉ dùng cho fallback "Khớp trong ví dụ"). */
+  exampleJa: string;
+};
+
+export type SearchResult = {
+  doc: SearchDoc;
+  match: 'head' | 'example';
 };
